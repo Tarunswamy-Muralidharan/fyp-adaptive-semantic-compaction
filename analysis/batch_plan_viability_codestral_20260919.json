@@ -1,0 +1,325 @@
+{
+  "_note": "2026-09-19 viability cells for the new tasks on Codestral (PREREG_ZEROCOST_CODESTRAL_20260919.md section 2). One episode per (task, arm), seed 0, prompt v2 + tool shim + prompt dumps, watchdog 300k. Estimates from recorded Codestral totals: T31C C0 128.7k (8 hops) scaled ~(12/8)^2 for T32C; compacted arms at the 300k watchdog worst case. Cap enforced by eval/batch.py --cap-usd. T20B is excluded: T20 never completed on Codestral (13 runs). C3_consts_fullread and C4_consts_visited are the two arms that pass T23 on the oracle (knob_sweep_20260919T141556Z.json); they run before the recency arms. 2026-09-20: corpora re-geometried (Amendment 1); C0 cells re-estimated at their 600k watchdog. 2026-09-21 (Amendment 2): C3 threshold-summariser cells added on T22/T30C/T31C/T32C/T23 plus a same-day T22 C4_consts_visited replicate, so the certificate policy and a summarising policy are compared on the same task, the same model and the same token accounting (the compressor's own tokens are billed). No such comparison exists in the corpus.",
+  "cells": [
+    {
+      "id": "T32C_C0",
+      "task": "T32C",
+      "condition": "C0",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "600000"
+      },
+      "est_prompt_tokens": 600000,
+      "est_completion_tokens": 8000
+    },
+    {
+      "id": "T32C_K4",
+      "task": "T32C",
+      "arm": "K4_shipped_kraw4",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 4000
+    },
+    {
+      "id": "T32C_C7",
+      "task": "T32C",
+      "arm": "C7_full",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 4000
+    },
+    {
+      "id": "T32C_C1k8",
+      "task": "T32C",
+      "arm": "C1_k8_obs",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 4000
+    },
+    {
+      "id": "T23_C0",
+      "task": "T23",
+      "condition": "C0",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "600000"
+      },
+      "est_prompt_tokens": 600000,
+      "est_completion_tokens": 8000
+    },
+    {
+      "id": "T23_K4",
+      "task": "T23",
+      "arm": "K4_shipped_kraw4",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    },
+    {
+      "id": "T23_C7",
+      "task": "T23",
+      "arm": "C7_full",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    },
+    {
+      "id": "T23_C1k8",
+      "task": "T23",
+      "arm": "C1_k8_obs",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    },
+    {
+      "id": "T23_C3fr",
+      "task": "T23",
+      "arm": "C3_consts_fullread",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    },
+    {
+      "id": "T23_C4cv",
+      "task": "T23",
+      "arm": "C4_consts_visited",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    },
+    {
+      "id": "T22_C3",
+      "task": "T22",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T30C_C3",
+      "task": "T30C",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T31C_C3",
+      "task": "T31C",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T32C_C3",
+      "task": "T32C",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T23_C3",
+      "task": "T23",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T22_C4cv",
+      "task": "T22",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "arm": "C4_consts_visited"
+    }
+  ]
+}

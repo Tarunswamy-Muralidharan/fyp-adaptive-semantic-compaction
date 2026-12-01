@@ -1,0 +1,3129 @@
+{
+  "rows": [
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 9394,
+      "agent_prompt_tokens": 100887,
+      "agent_completion_tokens": 766,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 101653,
+      "wall_s": 19.22,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1997",
+          "Church attendance",
+          "Garden of Eden",
+          "Jerry Orbach",
+          "Lesley Gore",
+          "Samantha Sang",
+          "gold and copper",
+          "starchy tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:starchy tubers",
+          "Q2:Jerry Orbach",
+          "Q3:Garden of Eden",
+          "Q4:Samantha Sang",
+          "Q5:Church attendance",
+          "Q6:Lesley Gore",
+          "Q7:gold and copper",
+          "Q8:1997"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.175 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.175,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C0_llm_20260915T063229Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 17,
+      "peak_tokens": 4028,
+      "agent_prompt_tokens": 52621,
+      "agent_completion_tokens": 611,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 53232,
+      "wall_s": 16.57,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Church attendance",
+          "Garden of Eden",
+          "Lesley Gore",
+          "Robby Benson",
+          "Samantha Sang",
+          "starchy tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:starchy tubers",
+          "Q2:Robby Benson",
+          "Q3:Garden of Eden",
+          "Q4:Samantha Sang",
+          "Q5:Church attendance",
+          "Q6:Lesley Gore"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.208 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.20833333333333331,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C4_llm_20260915T063250Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 16,
+      "peak_tokens": 3782,
+      "agent_prompt_tokens": 46561,
+      "agent_completion_tokens": 574,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 47135,
+      "wall_s": 15.14,
+      "compact_events": [
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q01.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q05.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q06.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 2
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1992",
+          "1997",
+          "Garden of Eden",
+          "Jerry Orbach",
+          "Samantha Sang",
+          "gold",
+          "in the tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:in the tubers",
+          "Q2:Jerry Orbach",
+          "Q3:Garden of Eden",
+          "Q4:Samantha Sang",
+          "Q5:gold",
+          "Q6:1992",
+          "Q7:gold",
+          "Q8:1997"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.083 hits=0/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.08333333333333333,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C7_llm_20260915T063309Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 9501,
+      "agent_prompt_tokens": 89428,
+      "agent_completion_tokens": 792,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 90220,
+      "wall_s": 15.66,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "2015",
+          "2024",
+          "Al-Aqsa Mosque",
+          "Clarence L. Tinker",
+          "Cristela Alonzo",
+          "Los Angeles",
+          "Michael",
+          "New York"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Michael",
+          "Q6:New York",
+          "Q7:Al-Aqsa Mosque",
+          "Q8:2015"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.219 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.21875,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C0_llm_20260915T063326Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 18,
+      "peak_tokens": 4564,
+      "agent_prompt_tokens": 57104,
+      "agent_completion_tokens": 718,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 57822,
+      "wall_s": 18.52,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 2
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "2015",
+          "2024",
+          "Al-Aqsa Mosque",
+          "Cristela Alonzo",
+          "Loren Allred",
+          "Los Angeles",
+          "Major General Clarence L. Tinker",
+          "New York"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Major General Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Loren Allred",
+          "Q6:New York",
+          "Q7:Al-Aqsa Mosque",
+          "Q8:2015"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.250 F1=0.250 hits=2/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.25,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C4_llm_20260915T063344Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 4461,
+      "agent_prompt_tokens": 58325,
+      "agent_completion_tokens": 757,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 59082,
+      "wall_s": 17.13,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 2
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1997",
+          "2024",
+          "Al-Aqsa Mosque",
+          "Cristela Alonzo",
+          "Loren Allred",
+          "Los Angeles",
+          "Major General Clarence L. Tinker",
+          "New York"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Major General Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Loren Allred",
+          "Q6:New York",
+          "Q7:Al-Aqsa Mosque",
+          "Q8:1997"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.375 F1=0.375 hits=3/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "nudge",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.375,
+      "f1": 0.375,
+      "hits": 3,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C7_llm_20260915T063405Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 8897,
+      "agent_prompt_tokens": 101059,
+      "agent_completion_tokens": 758,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 101817,
+      "wall_s": 17.61,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1987",
+          "2002",
+          "2022",
+          "Helly Shah",
+          "Presiding Judge",
+          "Richard Armitage",
+          "Sammy Cahn",
+          "Universal Studios"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Richard Armitage",
+          "Q2:Universal Studios",
+          "Q3:Presiding Judge",
+          "Q4:Sammy Cahn",
+          "Q5:2022",
+          "Q6:2002",
+          "Q7:1987",
+          "Q8:Helly Shah"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.287 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.2875,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C0_llm_20260915T063424Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 7288,
+      "agent_prompt_tokens": 51306,
+      "agent_completion_tokens": 464,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 51770,
+      "wall_s": 12.0,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "second_pass",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "second_pass",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 5
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 3
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 3
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1987",
+          "2002",
+          "2022",
+          "Helly Shah",
+          "Jule Styne and Sammy Cahn",
+          "Presiding Judge",
+          "Richard Armitage",
+          "Universal Studios"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Richard Armitage",
+          "Q2:Universal Studios",
+          "Q3:Presiding Judge",
+          "Q4:Jule Styne and Sammy Cahn",
+          "Q5:2022",
+          "Q6:2002",
+          "Q7:1987",
+          "Q8:Helly Shah"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.287 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.2875,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C4_llm_20260915T063444Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 3799,
+      "agent_prompt_tokens": 36828,
+      "agent_completion_tokens": 466,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 37294,
+      "wall_s": 11.6,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q02.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q03.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q05.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q06.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 2
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1987",
+          "Helly Shah",
+          "Jule Styne and Sammy Cahn",
+          "Richard Armitage"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Richard Armitage",
+          "Q2:1987",
+          "Q3:1987",
+          "Q4:Jule Styne and Sammy Cahn",
+          "Q5:1987",
+          "Q6:1987",
+          "Q7:1987",
+          "Q8:Helly Shah"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.225 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.225,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C7_llm_20260915T063458Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 9846,
+      "agent_prompt_tokens": 106512,
+      "agent_completion_tokens": 813,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 107325,
+      "wall_s": 16.17,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1979",
+          "Adrenaline",
+          "Book of Revelation",
+          "Category 4",
+          "Christina Applegate",
+          "Frank Langella",
+          "Kobe Bryant",
+          "Tilda Swinton"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Category 4",
+          "Q2:Book of Revelation",
+          "Q3:Frank Langella",
+          "Q4:Kobe Bryant",
+          "Q5:1979",
+          "Q6:Christina Applegate",
+          "Q7:Adrenaline",
+          "Q8:Tilda Swinton"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.500 F1=0.592 hits=4/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2392",
+      "backend": "llm",
+      "em": 0.5,
+      "f1": 0.5916666666666667,
+      "hits": 4,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2392_C0_llm_20260915T063511Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 17,
+      "peak_tokens": 4658,
+      "agent_prompt_tokens": 55290,
+      "agent_completion_tokens": 653,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 55943,
+      "wall_s": 15.23,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1979",
+          "Book of Revelation",
+          "Category 4",
+          "Christina Applegate",
+          "Frank Langella",
+          "LeBron James",
+          "Tilda Swinton",
+          "adrenaline"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Category 4",
+          "Q2:Book of Revelation",
+          "Q3:Frank Langella",
+          "Q4:LeBron James",
+          "Q5:1979",
+          "Q6:Christina Applegate",
+          "Q7:adrenaline",
+          "Q8:Tilda Swinton"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.500 F1=0.592 hits=4/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2392",
+      "backend": "llm",
+      "em": 0.5,
+      "f1": 0.5916666666666667,
+      "hits": 4,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2392_C4_llm_20260915T063530Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 17,
+      "peak_tokens": 3536,
+      "agent_prompt_tokens": 50890,
+      "agent_completion_tokens": 648,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 51538,
+      "wall_s": 18.04,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1979",
+          "Bob Pettit",
+          "Book of Revelation",
+          "Category 4",
+          "Christina Applegate",
+          "Frank Langella",
+          "adrenaline"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Category 4",
+          "Q2:Book of Revelation",
+          "Q3:Frank Langella",
+          "Q4:Bob Pettit",
+          "Q5:1979",
+          "Q6:Christina Applegate",
+          "Q7:adrenaline"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.500 F1=0.550 hits=4/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2392",
+      "backend": "llm",
+      "em": 0.5,
+      "f1": 0.55,
+      "hits": 4,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2392_C7_llm_20260915T063547Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 20,
+      "peak_tokens": 9623,
+      "agent_prompt_tokens": 110190,
+      "agent_completion_tokens": 864,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 111054,
+      "wall_s": 20.7,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "DNA polymerase",
+          "Daisy World",
+          "Effy Stonem",
+          "Emergency Responder Health Monitoring",
+          "Idina Menzel",
+          "M. S. Swaminathan",
+          "Maroon 5",
+          "Merry Clayton"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:M. S. Swaminathan",
+          "Q2:Idina Menzel",
+          "Q3:Emergency Responder Health Monitoring",
+          "Q4:DNA polymerase",
+          "Q5:Merry Clayton",
+          "Q6:Effy Stonem",
+          "Q7:Maroon 5",
+          "Q8:Daisy World"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.167 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1752",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.16666666666666666,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1752_C0_llm_20260915T063607Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 17,
+      "peak_tokens": 4946,
+      "agent_prompt_tokens": 55363,
+      "agent_completion_tokens": 663,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 56026,
+      "wall_s": 19.06,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "DNA polymerase",
+          "Effy Stonem",
+          "Emergency Responder Health Monitoring",
+          "Idina Menzel",
+          "M. S. Swaminathan",
+          "Merry Clayton"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:M. S. Swaminathan",
+          "Q2:Idina Menzel",
+          "Q3:Emergency Responder Health Monitoring",
+          "Q4:DNA polymerase",
+          "Q5:Merry Clayton",
+          "Q6:Effy Stonem"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.167 hits=1/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1752",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.16666666666666666,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1752_C4_llm_20260915T063630Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 14,
+      "peak_tokens": 3603,
+      "agent_prompt_tokens": 39245,
+      "agent_completion_tokens": 514,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 39759,
+      "wall_s": 18.02,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q03.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q04.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q05.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q06.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 2
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Idina Menzel",
+          "M. S. Swaminathan",
+          "Maroon 5",
+          "Tyler",
+          "Tyler Moon"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:M. S. Swaminathan",
+          "Q2:Idina Menzel",
+          "Q3:Maroon 5",
+          "Q4:Tyler",
+          "Q5:Tyler",
+          "Q6:Tyler Moon",
+          "Q7:Maroon 5",
+          "Q8:Tyler"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.042 hits=0/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1752",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.041666666666666664,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1752_C7_llm_20260915T063651Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 9524,
+      "agent_prompt_tokens": 96761,
+      "agent_completion_tokens": 756,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 97517,
+      "wall_s": 21.71,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "23",
+          "25",
+          "258",
+          "Carl Belew",
+          "Corinth",
+          "New Jersey Devils",
+          "San Francisco 49ers",
+          "monsoon"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Corinth",
+          "Q2:25",
+          "Q3:258",
+          "Q4:New Jersey Devils",
+          "Q5:monsoon",
+          "Q6:23",
+          "Q7:Carl Belew",
+          "Q8:San Francisco 49ers"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.000 hits=0/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "wrote notes/answers.txt (103 chars) answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2384",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.0,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2384_C0_llm_20260915T063711Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 18,
+      "peak_tokens": 4954,
+      "agent_prompt_tokens": 68712,
+      "agent_completion_tokens": 699,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 69411,
+      "wall_s": 19.58,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "23",
+          "25",
+          "258",
+          "Carl Belew",
+          "Isthmus of Corinth",
+          "New Jersey Devils",
+          "monsoon"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Isthmus of Corinth",
+          "Q2:25",
+          "Q3:258",
+          "Q4:New Jersey Devils",
+          "Q5:monsoon",
+          "Q6:23",
+          "Q7:Carl Belew"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.375 F1=0.508 hits=3/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2384",
+      "backend": "llm",
+      "em": 0.375,
+      "f1": 0.5083333333333333,
+      "hits": 3,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2384_C4_llm_20260915T063735Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 8,
+      "peak_tokens": 3550,
+      "agent_prompt_tokens": 20651,
+      "agent_completion_tokens": 1230,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 21881,
+      "wall_s": 13.34,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "25",
+          "258",
+          "Isthmus of Corinth"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Isthmus of Corinth",
+          "Q2:25",
+          "Q3:258"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.000 hits=0/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2384",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.0,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2384_C7_llm_20260915T063757Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 9017,
+      "agent_prompt_tokens": 96049,
+      "agent_completion_tokens": 828,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 96877,
+      "wall_s": 18.41,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Amy Carlson",
+          "Battles of Lexington and Concord",
+          "Billie Jean King",
+          "GET",
+          "Gujarat",
+          "July 25",
+          "Rosario Dawson",
+          "Season 2"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Gujarat",
+          "Q2:Season 2",
+          "Q3:July 25",
+          "Q4:Billie Jean King",
+          "Q5:Battles of Lexington and Concord",
+          "Q6:GET",
+          "Q7:Rosario Dawson",
+          "Q8:Amy Carlson"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.250 F1=0.281 hits=2/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1632",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.28125,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1632_C0_llm_20260915T063812Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 17,
+      "peak_tokens": 5627,
+      "agent_prompt_tokens": 60305,
+      "agent_completion_tokens": 660,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 60965,
+      "wall_s": 18.46,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Battles of Lexington and Concord",
+          "Billie Jean King",
+          "GET",
+          "Gujarat",
+          "July 25",
+          "Season 2"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Gujarat",
+          "Q2:Season 2",
+          "Q3:July 25",
+          "Q4:Billie Jean King",
+          "Q5:Battles of Lexington and Concord",
+          "Q6:GET"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.250 F1=0.281 hits=2/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1632",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.28125,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1632_C4_llm_20260915T063833Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 18,
+      "peak_tokens": 3857,
+      "agent_prompt_tokens": 52764,
+      "agent_completion_tokens": 738,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 53502,
+      "wall_s": 20.78,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q02.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q06.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Battles of Lexington and Concord",
+          "Billie Jean King",
+          "Gujarat",
+          "HTTP request line",
+          "Jodie Comer",
+          "July 25",
+          "Vanessa Ray",
+          "season 2"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Gujarat",
+          "Q2:season 2",
+          "Q3:July 25",
+          "Q4:Billie Jean King",
+          "Q5:Battles of Lexington and Concord",
+          "Q6:HTTP request line",
+          "Q7:Jodie Comer",
+          "Q8:Vanessa Ray"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.250 F1=0.381 hits=2/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1632",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.38125,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1632_C7_llm_20260915T063853Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 19,
+      "peak_tokens": 9438,
+      "agent_prompt_tokens": 101060,
+      "agent_completion_tokens": 759,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 101819,
+      "wall_s": 19.32,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Darren Criss",
+          "Denmark",
+          "Mary Martin",
+          "Mississippi River",
+          "Newark",
+          "Nitrogen",
+          "Spain",
+          "Zebra"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Zebra",
+          "Q2:Denmark",
+          "Q3:Darren Criss",
+          "Q4:Mary Martin",
+          "Q5:Nitrogen",
+          "Q6:Spain",
+          "Q7:Newark",
+          "Q8:Mississippi River"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.280 hits=0/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1480",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.27976190476190477,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1480_C0_llm_20260915T063916Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 8176,
+      "agent_prompt_tokens": 29526,
+      "agent_completion_tokens": 398,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 29924,
+      "wall_s": 7.82,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "second_pass",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "second_pass",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "second_pass",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "second_pass",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "second_pass",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Sweden",
+          "Zebra"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Zebra",
+          "Q2:Sweden"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.280 hits=0/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1480",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.27976190476190477,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1480_C4_llm_20260915T063937Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C7",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 16,
+      "peak_tokens": 3985,
+      "agent_prompt_tokens": 47360,
+      "agent_completion_tokens": 599,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 47959,
+      "wall_s": 13.67,
+      "compact_events": [
+        {
+          "reason": "router_prose_stub",
+          "path": "questions.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q01.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        },
+        {
+          "reason": "router_prose_stub",
+          "path": "corpus/q05.md",
+          "kept": 3
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "Darren Criss",
+          "Denmark",
+          "Mary Martin",
+          "Newark",
+          "Nitrogen",
+          "Spain",
+          "Zebra"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Zebra",
+          "Q2:Denmark",
+          "Q3:Darren Criss",
+          "Q4:Mary Martin",
+          "Q5:Nitrogen",
+          "Q6:Spain",
+          "Q7:Newark"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.217 hits=0/8\n",
+      "model": "codestral-latest",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q02.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q03.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q06.md",
+        "write_file notes/answers.txt",
+        "read_file corpus/q07.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1480",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.21726190476190477,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1480_C7_llm_20260915T063947Z"
+    }
+  ],
+  "summary": [
+    {
+      "condition": "C0",
+      "mean_em": 0.15625,
+      "mean_f1": 0.25007440476190473,
+      "mean_peak": 9405.0,
+      "mean_total": 101035.25,
+      "n": 8
+    },
+    {
+      "condition": "C4",
+      "mean_em": 0.21875,
+      "mean_f1": 0.3216889880952381,
+      "mean_peak": 5530.125,
+      "mean_total": 54386.625,
+      "n": 8
+    },
+    {
+      "condition": "C7",
+      "mean_em": 0.15625,
+      "mean_f1": 0.2341889880952381,
+      "mean_peak": 3821.625,
+      "mean_total": 44768.75,
+      "n": 8
+    }
+  ]
+}

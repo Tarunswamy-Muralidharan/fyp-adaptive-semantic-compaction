@@ -1,0 +1,868 @@
+{
+  "arms": {
+    "A0_baseline": {
+      "k_raw": 2,
+      "ingest_chars": 1600
+    },
+    "C1_code_harvest": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "code_harvest": true
+    },
+    "C2_consts_only": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "code_harvest": true,
+      "code_harvest_defs": false
+    },
+    "C3_consts_fullread": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "code_harvest": true,
+      "code_harvest_defs": false,
+      "code_harvest_full_read": true
+    },
+    "C4_consts_visited": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "code_harvest": true,
+      "code_harvest_defs": false,
+      "visited_set": true
+    },
+    "V1_shipped_visited": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "visited_set": true
+    },
+    "K4_shipped_kraw4": {
+      "k_raw": 4,
+      "ingest_chars": 1600
+    },
+    "C7_off": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600
+    },
+    "C7_undo_only": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "c7_undo": true,
+      "raw_tail_obs_only": true
+    },
+    "C7_undo_kmax8": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "c7_undo": true,
+      "raw_tail_obs_only": true,
+      "c7_k_max": 8
+    },
+    "C7_safe_narrow": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "c7_undo": true,
+      "raw_tail_obs_only": true,
+      "c7_k_start": 4
+    },
+    "C7_router_only": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "c7_router": true
+    },
+    "C7_loopbreak": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "c7_undo": true,
+      "raw_tail_obs_only": true,
+      "c7_k_start": 4,
+      "c7_loop_notice": true
+    },
+    "C7_full": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "c7_router": true,
+      "c7_undo": true,
+      "raw_tail_obs_only": true,
+      "c7_k_start": 4
+    },
+    "V2_shipped_hint": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "pointer_hint": true
+    },
+    "V4_shipped_noconcat": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "concat_render": false
+    },
+    "V6_shipped_obsraw": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true
+    },
+    "V7_obsraw_noconcat": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true,
+      "concat_render": false
+    },
+    "V5_hint_noconcat": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "pointer_hint": true,
+      "concat_render": false
+    },
+    "V3_shipped_hint_vis": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "pointer_hint": true,
+      "visited_set": true
+    },
+    "C5_consts_vis_kraw4": {
+      "k_raw": 4,
+      "ingest_chars": 1600,
+      "code_harvest": true,
+      "code_harvest_defs": false,
+      "visited_set": true
+    },
+    "C6_consts_vis_kraw8": {
+      "k_raw": 8,
+      "ingest_chars": 1600,
+      "code_harvest": true,
+      "code_harvest_defs": false,
+      "visited_set": true
+    },
+    "K4_window4": {
+      "k_raw": 2,
+      "win_k": 4
+    },
+    "K2_window2": {
+      "k_raw": 2,
+      "win_k": 2
+    },
+    "K1_window1": {
+      "k_raw": 2,
+      "win_k": 1
+    },
+    "K32_shipped": {
+      "k_raw": 2,
+      "win_k": 32
+    },
+    "K32_consts": {
+      "k_raw": 2,
+      "win_k": 32,
+      "code_harvest": true,
+      "code_harvest_defs": false
+    },
+    "A1_kraw1": {
+      "k_raw": 1,
+      "ingest_chars": 1600
+    },
+    "A2_kraw0": {
+      "k_raw": 0,
+      "ingest_chars": 1600
+    },
+    "A3_ingest800": {
+      "k_raw": 2,
+      "ingest_chars": 800
+    },
+    "A4_ingest400": {
+      "k_raw": 2,
+      "ingest_chars": 400
+    },
+    "A5_ingest200": {
+      "k_raw": 2,
+      "ingest_chars": 200
+    },
+    "A6_kraw0_ingest400": {
+      "k_raw": 0,
+      "ingest_chars": 400
+    },
+    "A7_kraw0_ingest200": {
+      "k_raw": 0,
+      "ingest_chars": 200
+    },
+    "A8_kraw0_visited": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true
+    },
+    "A9_visited_extract": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true,
+      "last_extract_chars": 400
+    },
+    "B1_graded_2k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        2000,
+        800,
+        300
+      ]
+    },
+    "B2_graded_1k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        1000,
+        400
+      ]
+    },
+    "B4_graded_plain": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        1000,
+        400
+      ],
+      "plain_extract": true
+    },
+    "B3_graded_4k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        4000,
+        1500,
+        600
+      ]
+    },
+    "A10_hint": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true,
+      "last_extract_chars": 400,
+      "pointer_hint": true
+    },
+    "K1_obs": {
+      "k_raw": 1,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true
+    },
+    "K2_obs": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true
+    },
+    "K3_obs": {
+      "k_raw": 3,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true
+    },
+    "K4_obs": {
+      "k_raw": 4,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true
+    },
+    "K5_obs": {
+      "k_raw": 5,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true
+    },
+    "K6_obs": {
+      "k_raw": 6,
+      "ingest_chars": 1600,
+      "raw_tail_obs_only": true
+    },
+    "C7_undo_kmax12": {
+      "policy": "C7",
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "c7_undo": true,
+      "raw_tail_obs_only": true,
+      "c7_k_max": 12
+    },
+    "C1_k8_obs": {
+      "policy": "C1",
+      "win_k": 8,
+      "raw_tail_obs_only": true
+    },
+    "C1_k4_obs": {
+      "policy": "C1",
+      "win_k": 4,
+      "raw_tail_obs_only": true
+    },
+    "C1_k6_obs": {
+      "policy": "C1",
+      "win_k": 6,
+      "raw_tail_obs_only": true
+    },
+    "C1_k10_obs": {
+      "policy": "C1",
+      "win_k": 10,
+      "raw_tail_obs_only": true
+    },
+    "C1_k12_obs": {
+      "policy": "C1",
+      "win_k": 12,
+      "raw_tail_obs_only": true
+    },
+    "C1_k16_obs": {
+      "policy": "C1",
+      "win_k": 16,
+      "raw_tail_obs_only": true
+    },
+    "C1_k24_obs": {
+      "policy": "C1",
+      "win_k": 24,
+      "raw_tail_obs_only": true
+    },
+    "C1_k32_obs": {
+      "policy": "C1",
+      "win_k": 32,
+      "raw_tail_obs_only": true
+    }
+  },
+  "rows": [
+    {
+      "task": "T32C",
+      "arm": "C1_k8_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 8,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 44242,
+      "total_tokens": 918656,
+      "steps": 30,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143247Z"
+    },
+    {
+      "task": "T32C",
+      "arm": "C1_k4_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 4,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 22204,
+      "total_tokens": 505894,
+      "steps": 30,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143247Z"
+    },
+    {
+      "task": "T32C",
+      "arm": "C1_k6_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 6,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 33223,
+      "total_tokens": 723294,
+      "steps": 30,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143248Z"
+    },
+    {
+      "task": "T32C",
+      "arm": "C1_k10_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 10,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 55261,
+      "total_tokens": 1091980,
+      "steps": 30,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143248Z"
+    },
+    {
+      "task": "T32C",
+      "arm": "C1_k12_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 12,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 66280,
+      "total_tokens": 1243266,
+      "steps": 30,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143249Z"
+    },
+    {
+      "task": "T32C",
+      "arm": "C1_k16_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 16,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 88318,
+      "total_tokens": 1479724,
+      "steps": 30,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143249Z"
+    },
+    {
+      "task": "T32C",
+      "arm": "C1_k24_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 24,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 132394,
+      "total_tokens": 1688184,
+      "steps": 30,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143250Z"
+    },
+    {
+      "task": "T32C",
+      "arm": "C1_k32_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 32,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 133768,
+      "total_tokens": 1690960,
+      "steps": 30,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C1_oracle_s0_20260920T143250Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k8_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 8,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 13225,
+      "total_tokens": 456250,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143251Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k4_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 4,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 7062,
+      "total_tokens": 244989,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143256Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k6_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 6,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 10301,
+      "total_tokens": 353513,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143259Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k10_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 10,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 16514,
+      "total_tokens": 553143,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143302Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k12_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 12,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 19438,
+      "total_tokens": 643289,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143305Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k16_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 16,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 25125,
+      "total_tokens": 808163,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143308Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k24_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 24,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 36791,
+      "total_tokens": 1064866,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143310Z"
+    },
+    {
+      "task": "T23",
+      "arm": "C1_k32_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 32,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 47733,
+      "total_tokens": 1224109,
+      "steps": 48,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C1_oracle_s0_20260920T143313Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k8_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 8,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 44236,
+      "total_tokens": 584844,
+      "steps": 22,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143316Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k4_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 4,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 22198,
+      "total_tokens": 338258,
+      "steps": 22,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143317Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k6_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 6,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 33217,
+      "total_tokens": 472570,
+      "steps": 22,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143317Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k10_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 10,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 55255,
+      "total_tokens": 675080,
+      "steps": 22,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143317Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k12_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 12,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 66274,
+      "total_tokens": 743278,
+      "steps": 22,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143318Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k16_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 16,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 88312,
+      "total_tokens": 813560,
+      "steps": 22,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143318Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k24_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 24,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 92218,
+      "total_tokens": 818493,
+      "steps": 22,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143319Z"
+    },
+    {
+      "task": "T31C",
+      "arm": "C1_k32_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 32,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 92218,
+      "total_tokens": 818493,
+      "steps": 22,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C1_oracle_s0_20260920T143319Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k8_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 8,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 28636,
+      "total_tokens": 133270,
+      "steps": 14,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143319Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k4_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 4,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 14382,
+      "total_tokens": 96037,
+      "steps": 14,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143325Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k6_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 6,
+        "raw_tail_obs_only": true
+      },
+      "success": false,
+      "peak_tokens": 21508,
+      "total_tokens": 121780,
+      "steps": 14,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143328Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k10_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 10,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 28766,
+      "total_tokens": 134006,
+      "steps": 14,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143331Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k12_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 12,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 29004,
+      "total_tokens": 134414,
+      "steps": 14,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143336Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k16_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 16,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 29035,
+      "total_tokens": 134445,
+      "steps": 14,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143341Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k24_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 24,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 29035,
+      "total_tokens": 134445,
+      "steps": 14,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143347Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C1_k32_obs",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "policy": "C1",
+        "win_k": 32,
+        "raw_tail_obs_only": true
+      },
+      "success": true,
+      "peak_tokens": 29035,
+      "total_tokens": 134445,
+      "steps": 14,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C1_oracle_s0_20260920T143352Z"
+    }
+  ]
+}

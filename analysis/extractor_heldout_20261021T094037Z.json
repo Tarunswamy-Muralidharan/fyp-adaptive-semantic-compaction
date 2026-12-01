@@ -1,0 +1,6148 @@
+{
+ "written": "20261021T094037Z",
+ "registration": "analysis/PREREG_FREECHECKS_20261021.md (H1)",
+ "manifest": "analysis/heldout_corpus_manifest_20261021.json",
+ "python": "3.14.6",
+ "files": 153,
+ "files_unparsable": [],
+ "files_with_constants": 76,
+ "summary": {
+  "constants": 612,
+  "multiline": 41,
+  "regex_whole": 356,
+  "regex_partial": 134,
+  "regex_missed": 122,
+  "page_stmt_whole": 609,
+  "page_stmt_cut_by_page_edge": 0,
+  "page_stmt_missed": 3,
+  "page_stmt_wrong": 0,
+  "pages": 726,
+  "pages_that_parse_on_their_own": 122
+ },
+ "page_stmt_whole_share": 0.9950980392156863,
+ "wrong_reassigned": 0,
+ "wrong_other": 0,
+ "verdict_H1": "prediction met",
+ "rows": [
+  {
+   "file": "__future__.py",
+   "name": "CO_NESTED",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_GENERATOR_ALLOWED",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_DIVISION",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "0x20000            # division",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_ABSOLUTE_IMPORT",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_WITH_STATEMENT",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "0x80000      # with statement",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_PRINT_FUNCTION",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0x100000     # print function",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_UNICODE_LITERALS",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0x200000   # unicode string literals",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_BARRY_AS_BDFL",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "0x400000",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_GENERATOR_STOP",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "__future__.py",
+   "name": "CO_FUTURE_ANNOTATIONS",
+   "multiline": false,
+   "value_chars": 9,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_android_support.py",
+   "name": "MAX_BYTES_PER_WRITE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "4000",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_android_support.py",
+   "name": "MAX_CHARS_PER_WRITE",
+   "multiline": false,
+   "value_chars": 24,
+   "regex": "whole",
+   "regex_value": "MAX_BYTES_PER_WRITE // 4",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_android_support.py",
+   "name": "MAX_BYTES_PER_SECOND",
+   "multiline": false,
+   "value_chars": 11,
+   "regex": "whole",
+   "regex_value": "1024 * 1024",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_android_support.py",
+   "name": "BUCKET_SIZE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "whole",
+   "regex_value": "128 * 1024",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_android_support.py",
+   "name": "PER_MESSAGE_OVERHEAD",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "28",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_ast_unparse.py",
+   "name": "_INFSTR",
+   "multiline": false,
+   "value_chars": 42,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_ast_unparse.py",
+   "name": "_SINGLE_QUOTES",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "whole",
+   "regex_value": "(\"'\", '\"')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_ast_unparse.py",
+   "name": "_MULTI_QUOTES",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "('\"\"\"', \"'''\")",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_ast_unparse.py",
+   "name": "_ALL_QUOTES",
+   "multiline": false,
+   "value_chars": 33,
+   "regex": "whole",
+   "regex_value": "(*_SINGLE_QUOTES, *_MULTI_QUOTES)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_colorize.py",
+   "name": "COLORIZE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "True",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "IMPORT_MAPPING",
+   "multiline": true,
+   "value_chars": 1363,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "NAME_MAPPING",
+   "multiline": true,
+   "value_chars": 2071,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "PYTHON2_EXCEPTIONS",
+   "multiline": true,
+   "value_chars": 1057,
+   "regex": "partial",
+   "regex_value": "(",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "MULTIPROCESSING_EXCEPTIONS",
+   "multiline": true,
+   "value_chars": 92,
+   "regex": "partial",
+   "regex_value": "(",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "REVERSE_IMPORT_MAPPING",
+   "multiline": false,
+   "value_chars": 49,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "REVERSE_NAME_MAPPING",
+   "multiline": false,
+   "value_chars": 47,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "PYTHON3_OSERROR_EXCEPTIONS",
+   "multiline": true,
+   "value_chars": 354,
+   "regex": "partial",
+   "regex_value": "(",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_compat_pickle.py",
+   "name": "PYTHON3_IMPORTERROR_EXCEPTIONS",
+   "multiline": true,
+   "value_chars": 30,
+   "regex": "partial",
+   "regex_value": "(",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_opcode_metadata.py",
+   "name": "HAVE_ARGUMENT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "43",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_opcode_metadata.py",
+   "name": "MIN_INSTRUMENTED_OPCODE",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "234",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_osx_support.py",
+   "name": "_UNIVERSAL_CONFIG_VARS",
+   "multiline": true,
+   "value_chars": 248,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_osx_support.py",
+   "name": "_COMPILER_CONFIG_VARS",
+   "multiline": false,
+   "value_chars": 38,
+   "regex": "whole",
+   "regex_value": "('BLDSHARED', 'LDSHARED', 'CC', 'CXX')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_osx_support.py",
+   "name": "_INITPRE",
+   "multiline": false,
+   "value_chars": 23,
+   "regex": "whole",
+   "regex_value": "'_OSX_SUPPORT_INITIAL_'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_osx_support.py",
+   "name": "_SYSTEM_VERSION",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "None",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_osx_support.py",
+   "name": "_SYSTEM_VERSION_TUPLE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "None",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_py_warnings.py",
+   "name": "_DEPRECATED_MSG",
+   "multiline": false,
+   "value_chars": 66,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "MINYEAR",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "MAXYEAR",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "9999",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_MAXORDINAL",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "3652059  # date.max.toordinal()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_DAYS_IN_MONTH",
+   "multiline": false,
+   "value_chars": 52,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_DAYS_BEFORE_MONTH",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_DI400Y",
+   "multiline": false,
+   "value_chars": 22,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_DI100Y",
+   "multiline": false,
+   "value_chars": 22,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_DI4Y",
+   "multiline": false,
+   "value_chars": 20,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_MONTHNAMES",
+   "multiline": true,
+   "value_chars": 111,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_DAYNAMES",
+   "multiline": false,
+   "value_chars": 55,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_FRACTION_CORRECTION",
+   "multiline": false,
+   "value_chars": 30,
+   "regex": "whole",
+   "regex_value": "[100000, 10000, 1000, 100, 10]",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "UTC",
+   "multiline": false,
+   "value_chars": 30,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydatetime.py",
+   "name": "_EPOCH",
+   "multiline": false,
+   "value_chars": 41,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_DOWN",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "whole",
+   "regex_value": "'ROUND_DOWN'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_HALF_UP",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "'ROUND_HALF_UP'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_HALF_EVEN",
+   "multiline": false,
+   "value_chars": 17,
+   "regex": "whole",
+   "regex_value": "'ROUND_HALF_EVEN'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_CEILING",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "'ROUND_CEILING'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_FLOOR",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "'ROUND_FLOOR'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_UP",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "whole",
+   "regex_value": "'ROUND_UP'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_HALF_DOWN",
+   "multiline": false,
+   "value_chars": 17,
+   "regex": "whole",
+   "regex_value": "'ROUND_HALF_DOWN'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "ROUND_05UP",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "whole",
+   "regex_value": "'ROUND_05UP'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "HAVE_THREADS",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "True",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "HAVE_CONTEXTVAR",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "True",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pydecimal.py",
+   "name": "MIN_ETINY",
+   "multiline": false,
+   "value_chars": 23,
+   "regex": "whole",
+   "regex_value": "MIN_EMIN - (MAX_PREC-1)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pyio.py",
+   "name": "DEFAULT_BUFFER_SIZE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "128 * 1024  # bytes",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pyio.py",
+   "name": "_CHECK_ERRORS",
+   "multiline": false,
+   "value_chars": 54,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pylong.py",
+   "name": "_LOG_10_BASE_256",
+   "multiline": false,
+   "value_chars": 37,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_pylong.py",
+   "name": "_DIV_LIMIT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "4000",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "_strptime.py",
+   "name": "_CACHE_MAX_SIZE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "annotationlib.py",
+   "name": "_NAME_ERROR_MSG",
+   "multiline": false,
+   "value_chars": 35,
+   "regex": "whole",
+   "regex_value": "\"name '{name:.200}' is not defined\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "annotationlib.py",
+   "name": "_SLOTS",
+   "multiline": true,
+   "value_chars": 291,
+   "regex": "partial",
+   "regex_value": "(",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "annotationlib.py",
+   "name": "_BASE_GET_ANNOTATIONS",
+   "multiline": false,
+   "value_chars": 40,
+   "regex": "whole",
+   "regex_value": "type.__dict__[\"__annotations__\"].__get__",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "argparse.py",
+   "name": "SUPPRESS",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "'==SUPPRESS=='",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "argparse.py",
+   "name": "OPTIONAL",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "'?'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "argparse.py",
+   "name": "ZERO_OR_MORE",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "'*'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "argparse.py",
+   "name": "ONE_OR_MORE",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "'+'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "argparse.py",
+   "name": "PARSER",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "'A...'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "argparse.py",
+   "name": "REMAINDER",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "'...'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "argparse.py",
+   "name": "_UNRECOGNIZED_ARGS_ATTR",
+   "multiline": false,
+   "value_chars": 20,
+   "regex": "whole",
+   "regex_value": "'_unrecognized_args'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "base64.py",
+   "name": "_B32_ENCODE_DOCSTRING",
+   "multiline": true,
+   "value_chars": 81,
+   "regex": "partial",
+   "regex_value": "'''",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "base64.py",
+   "name": "_B32_DECODE_DOCSTRING",
+   "multiline": true,
+   "value_chars": 393,
+   "regex": "partial",
+   "regex_value": "'''",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "base64.py",
+   "name": "_B32_DECODE_MAP01_DOCSTRING",
+   "multiline": true,
+   "value_chars": 442,
+   "regex": "partial",
+   "regex_value": "'''",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "base64.py",
+   "name": "_A85START",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "b\"<~\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "base64.py",
+   "name": "_A85END",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "b\"~>\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "base64.py",
+   "name": "MAXLINESIZE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "partial",
+   "regex_value": "76 # Excluding the CRLF",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "base64.py",
+   "name": "MAXBINSIZE",
+   "multiline": false,
+   "value_chars": 18,
+   "regex": "whole",
+   "regex_value": "(MAXLINESIZE//4)*3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "bdb.py",
+   "name": "GENERATOR_AND_COROUTINE_FLAGS",
+   "multiline": false,
+   "value_chars": 48,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "bz2.py",
+   "name": "_MODE_READ",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "bz2.py",
+   "name": "_MODE_WRITE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "calendar.py",
+   "name": "EPOCH",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "1970",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "calendar.py",
+   "name": "_EPOCH_ORD",
+   "multiline": false,
+   "value_chars": 38,
+   "regex": "whole",
+   "regex_value": "datetime.date(EPOCH, 1, 1).toordinal()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "cmd.py",
+   "name": "PROMPT",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "'(Cmd) '",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "cmd.py",
+   "name": "IDENTCHARS",
+   "multiline": true,
+   "value_chars": 116,
+   "regex": "partial",
+   "regex_value": "('ABCDEFGHIJKLMNOPQRSTUVWXYZ'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM_UTF8",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "b'\\xef\\xbb\\xbf'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM_LE",
+   "multiline": false,
+   "value_chars": 11,
+   "regex": "partial",
+   "regex_value": "BOM_UTF16_LE = b'\\xff\\xfe'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM_UTF16_LE",
+   "multiline": false,
+   "value_chars": 11,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "missed",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM_BE",
+   "multiline": false,
+   "value_chars": 11,
+   "regex": "partial",
+   "regex_value": "BOM_UTF16_BE = b'\\xfe\\xff'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM_UTF16_BE",
+   "multiline": false,
+   "value_chars": 11,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "missed",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM_UTF32_LE",
+   "multiline": false,
+   "value_chars": 19,
+   "regex": "whole",
+   "regex_value": "b'\\xff\\xfe\\x00\\x00'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM_UTF32_BE",
+   "multiline": false,
+   "value_chars": 19,
+   "regex": "whole",
+   "regex_value": "b'\\x00\\x00\\xfe\\xff'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM32_LE",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "whole",
+   "regex_value": "BOM_UTF16_LE",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM32_BE",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "whole",
+   "regex_value": "BOM_UTF16_BE",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM64_LE",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "whole",
+   "regex_value": "BOM_UTF32_LE",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "codecs.py",
+   "name": "BOM64_BE",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "whole",
+   "regex_value": "BOM_UTF32_BE",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "colorsys.py",
+   "name": "ONE_THIRD",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "1.0/3.0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "colorsys.py",
+   "name": "ONE_SIXTH",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "1.0/6.0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "colorsys.py",
+   "name": "TWO_THIRD",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "2.0/3.0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "configparser.py",
+   "name": "DEFAULTSECT",
+   "multiline": false,
+   "value_chars": 9,
+   "regex": "whole",
+   "regex_value": "\"DEFAULT\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "configparser.py",
+   "name": "MAX_INTERPOLATION_DEPTH",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "10",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "configparser.py",
+   "name": "UNNAMED_SECTION",
+   "multiline": false,
+   "value_chars": 17,
+   "regex": "whole",
+   "regex_value": "_UnnamedSection()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "configparser.py",
+   "name": "_UNSET",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "object()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "copyreg.py",
+   "name": "_HEAPTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "1<<9",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_HAS_DEFAULT_FACTORY",
+   "multiline": false,
+   "value_chars": 28,
+   "regex": "whole",
+   "regex_value": "_HAS_DEFAULT_FACTORY_CLASS()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "MISSING",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "_MISSING_TYPE()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "KW_ONLY",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "_KW_ONLY_TYPE()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_EMPTY_METADATA",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "whole",
+   "regex_value": "types.MappingProxyType({})",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_FIELD",
+   "multiline": false,
+   "value_chars": 21,
+   "regex": "whole",
+   "regex_value": "_FIELD_BASE('_FIELD')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_FIELD_CLASSVAR",
+   "multiline": false,
+   "value_chars": 30,
+   "regex": "whole",
+   "regex_value": "_FIELD_BASE('_FIELD_CLASSVAR')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_FIELD_INITVAR",
+   "multiline": false,
+   "value_chars": 29,
+   "regex": "whole",
+   "regex_value": "_FIELD_BASE('_FIELD_INITVAR')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_FIELDS",
+   "multiline": false,
+   "value_chars": 22,
+   "regex": "whole",
+   "regex_value": "'__dataclass_fields__'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_PARAMS",
+   "multiline": false,
+   "value_chars": 22,
+   "regex": "whole",
+   "regex_value": "'__dataclass_params__'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_POST_INIT_NAME",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "'__post_init__'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_MODULE_IDENTIFIER_RE",
+   "multiline": false,
+   "value_chars": 42,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_ATOMIC_TYPES",
+   "multiline": true,
+   "value_chars": 378,
+   "regex": "partial",
+   "regex_value": "frozenset({",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dataclasses.py",
+   "name": "_ANY_MARKER",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "object()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "CONVERT_VALUE",
+   "multiline": false,
+   "value_chars": 22,
+   "regex": "whole",
+   "regex_value": "opmap['CONVERT_VALUE']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "SET_FUNCTION_ATTRIBUTE",
+   "multiline": false,
+   "value_chars": 31,
+   "regex": "whole",
+   "regex_value": "opmap['SET_FUNCTION_ATTRIBUTE']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "FUNCTION_ATTR_FLAGS",
+   "multiline": false,
+   "value_chars": 64,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "ENTER_EXECUTOR",
+   "multiline": false,
+   "value_chars": 23,
+   "regex": "whole",
+   "regex_value": "opmap['ENTER_EXECUTOR']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_GLOBAL",
+   "multiline": false,
+   "value_chars": 20,
+   "regex": "whole",
+   "regex_value": "opmap['LOAD_GLOBAL']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_SMALL_INT",
+   "multiline": false,
+   "value_chars": 23,
+   "regex": "whole",
+   "regex_value": "opmap['LOAD_SMALL_INT']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "BINARY_OP",
+   "multiline": false,
+   "value_chars": 18,
+   "regex": "whole",
+   "regex_value": "opmap['BINARY_OP']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "JUMP_BACKWARD",
+   "multiline": false,
+   "value_chars": 22,
+   "regex": "whole",
+   "regex_value": "opmap['JUMP_BACKWARD']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "FOR_ITER",
+   "multiline": false,
+   "value_chars": 17,
+   "regex": "whole",
+   "regex_value": "opmap['FOR_ITER']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "SEND",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "opmap['SEND']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_ATTR",
+   "multiline": false,
+   "value_chars": 18,
+   "regex": "whole",
+   "regex_value": "opmap['LOAD_ATTR']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_SUPER_ATTR",
+   "multiline": false,
+   "value_chars": 24,
+   "regex": "whole",
+   "regex_value": "opmap['LOAD_SUPER_ATTR']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "CALL_INTRINSIC_1",
+   "multiline": false,
+   "value_chars": 25,
+   "regex": "whole",
+   "regex_value": "opmap['CALL_INTRINSIC_1']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "CALL_INTRINSIC_2",
+   "multiline": false,
+   "value_chars": 25,
+   "regex": "whole",
+   "regex_value": "opmap['CALL_INTRINSIC_2']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_COMMON_CONSTANT",
+   "multiline": false,
+   "value_chars": 29,
+   "regex": "whole",
+   "regex_value": "opmap['LOAD_COMMON_CONSTANT']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_SPECIAL",
+   "multiline": false,
+   "value_chars": 21,
+   "regex": "whole",
+   "regex_value": "opmap['LOAD_SPECIAL']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_FAST_LOAD_FAST",
+   "multiline": false,
+   "value_chars": 28,
+   "regex": "whole",
+   "regex_value": "opmap['LOAD_FAST_LOAD_FAST']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "LOAD_FAST_BORROW_LOAD_FAST_BORROW",
+   "multiline": false,
+   "value_chars": 42,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "STORE_FAST_LOAD_FAST",
+   "multiline": false,
+   "value_chars": 29,
+   "regex": "whole",
+   "regex_value": "opmap['STORE_FAST_LOAD_FAST']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "STORE_FAST_STORE_FAST",
+   "multiline": false,
+   "value_chars": 30,
+   "regex": "whole",
+   "regex_value": "opmap['STORE_FAST_STORE_FAST']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "IS_OP",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "opmap['IS_OP']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "CONTAINS_OP",
+   "multiline": false,
+   "value_chars": 20,
+   "regex": "whole",
+   "regex_value": "opmap['CONTAINS_OP']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "END_ASYNC_FOR",
+   "multiline": false,
+   "value_chars": 22,
+   "regex": "whole",
+   "regex_value": "opmap['END_ASYNC_FOR']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "CACHE",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "opmap[\"CACHE\"]",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "COMPILER_FLAG_NAMES",
+   "multiline": true,
+   "value_chars": 349,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "UNKNOWN",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "whole",
+   "regex_value": "_Unknown()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "_OPNAME_WIDTH",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "20",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "_OPARG_WIDTH",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "5",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "_NO_LINENO",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "'  --'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "_INT_BITS",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "32",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "dis.py",
+   "name": "_INT_OVERFLOW",
+   "multiline": false,
+   "value_chars": 20,
+   "regex": "whole",
+   "regex_value": "2 ** (_INT_BITS - 1)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "OPTIONFLAGS_BY_NAME",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "{}",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "DONT_ACCEPT_TRUE_FOR_1",
+   "multiline": false,
+   "value_chars": 45,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "DONT_ACCEPT_BLANKLINE",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "NORMALIZE_WHITESPACE",
+   "multiline": false,
+   "value_chars": 43,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "ELLIPSIS",
+   "multiline": false,
+   "value_chars": 31,
+   "regex": "whole",
+   "regex_value": "register_optionflag('ELLIPSIS')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "SKIP",
+   "multiline": false,
+   "value_chars": 27,
+   "regex": "whole",
+   "regex_value": "register_optionflag('SKIP')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "IGNORE_EXCEPTION_DETAIL",
+   "multiline": false,
+   "value_chars": 46,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "COMPARISON_FLAGS",
+   "multiline": true,
+   "value_chars": 213,
+   "regex": "partial",
+   "regex_value": "(DONT_ACCEPT_TRUE_FOR_1 |",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "REPORT_UDIFF",
+   "multiline": false,
+   "value_chars": 35,
+   "regex": "whole",
+   "regex_value": "register_optionflag('REPORT_UDIFF')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "REPORT_CDIFF",
+   "multiline": false,
+   "value_chars": 35,
+   "regex": "whole",
+   "regex_value": "register_optionflag('REPORT_CDIFF')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "REPORT_NDIFF",
+   "multiline": false,
+   "value_chars": 35,
+   "regex": "whole",
+   "regex_value": "register_optionflag('REPORT_NDIFF')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "REPORT_ONLY_FIRST_FAILURE",
+   "multiline": false,
+   "value_chars": 48,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "FAIL_FAST",
+   "multiline": false,
+   "value_chars": 32,
+   "regex": "whole",
+   "regex_value": "register_optionflag('FAIL_FAST')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "REPORTING_FLAGS",
+   "multiline": true,
+   "value_chars": 158,
+   "regex": "partial",
+   "regex_value": "(REPORT_UDIFF |",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "BLANKLINE_MARKER",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "'<BLANKLINE>'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "doctest.py",
+   "name": "ELLIPSIS_MARKER",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "'...'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "enum.py",
+   "name": "EJECT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "missed",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "filecmp.py",
+   "name": "BUFSIZE",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "8*1024",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "filecmp.py",
+   "name": "DEFAULT_IGNORES",
+   "multiline": true,
+   "value_chars": 75,
+   "regex": "partial",
+   "regex_value": "[",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "fractions.py",
+   "name": "_RATIONAL_FORMAT",
+   "multiline": true,
+   "value_chars": 741,
+   "regex": "partial",
+   "regex_value": "re.compile(r\"\"\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "fractions.py",
+   "name": "_GENERAL_FORMAT_SPECIFICATION_MATCHER",
+   "multiline": true,
+   "value_chars": 430,
+   "regex": "partial",
+   "regex_value": "re.compile(r\"\"\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "fractions.py",
+   "name": "_FLOAT_FORMAT_SPECIFICATION_MATCHER",
+   "multiline": true,
+   "value_chars": 556,
+   "regex": "partial",
+   "regex_value": "re.compile(r\"\"\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ftplib.py",
+   "name": "MSG_OOB",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ftplib.py",
+   "name": "FTP_PORT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "21",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ftplib.py",
+   "name": "MAXLINE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "8192",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ftplib.py",
+   "name": "CRLF",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "'\\r\\n'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ftplib.py",
+   "name": "B_CRLF",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "b'\\r\\n'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "functools.py",
+   "name": "WRAPPER_ASSIGNMENTS",
+   "multiline": true,
+   "value_chars": 111,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "functools.py",
+   "name": "WRAPPER_UPDATES",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "('__dict__',)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "functools.py",
+   "name": "_NOT_FOUND",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "object()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "graphlib.py",
+   "name": "_NODE_OUT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "-1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "graphlib.py",
+   "name": "_NODE_DONE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "-2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "gzip.py",
+   "name": "READ",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "'rb'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "gzip.py",
+   "name": "WRITE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "'wb'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "gzip.py",
+   "name": "_COMPRESS_LEVEL_FAST",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "gzip.py",
+   "name": "_COMPRESS_LEVEL_TRADEOFF",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "6",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "gzip.py",
+   "name": "_COMPRESS_LEVEL_BEST",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "9",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "gzip.py",
+   "name": "READ_BUFFER_SIZE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "whole",
+   "regex_value": "128 * 1024",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "gzip.py",
+   "name": "_WRITE_BUFFER_SIZE",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "whole",
+   "regex_value": "4 * io.DEFAULT_BUFFER_SIZE",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "imaplib.py",
+   "name": "CRLF",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "b'\\r\\n'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "imaplib.py",
+   "name": "IMAP4_PORT",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "143",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "imaplib.py",
+   "name": "IMAP4_SSL_PORT",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "993",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "imaplib.py",
+   "name": "_MAXLINE",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "1000000",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "TPFLAGS_IS_ABSTRACT",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "1 << 20",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "GEN_CREATED",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "'GEN_CREATED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "GEN_RUNNING",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "'GEN_RUNNING'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "GEN_SUSPENDED",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "'GEN_SUSPENDED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "GEN_CLOSED",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "whole",
+   "regex_value": "'GEN_CLOSED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "CORO_CREATED",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "'CORO_CREATED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "CORO_RUNNING",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "'CORO_RUNNING'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "CORO_SUSPENDED",
+   "multiline": false,
+   "value_chars": 16,
+   "regex": "whole",
+   "regex_value": "'CORO_SUSPENDED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "CORO_CLOSED",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "'CORO_CLOSED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "AGEN_CREATED",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "'AGEN_CREATED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "AGEN_RUNNING",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "'AGEN_RUNNING'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "AGEN_SUSPENDED",
+   "multiline": false,
+   "value_chars": 16,
+   "regex": "whole",
+   "regex_value": "'AGEN_SUSPENDED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "AGEN_CLOSED",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "'AGEN_CLOSED'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "_POSITIONAL_ONLY",
+   "multiline": false,
+   "value_chars": 30,
+   "regex": "whole",
+   "regex_value": "_ParameterKind.POSITIONAL_ONLY",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "_POSITIONAL_OR_KEYWORD",
+   "multiline": false,
+   "value_chars": 36,
+   "regex": "whole",
+   "regex_value": "_ParameterKind.POSITIONAL_OR_KEYWORD",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "_VAR_POSITIONAL",
+   "multiline": false,
+   "value_chars": 29,
+   "regex": "whole",
+   "regex_value": "_ParameterKind.VAR_POSITIONAL",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "_KEYWORD_ONLY",
+   "multiline": false,
+   "value_chars": 27,
+   "regex": "whole",
+   "regex_value": "_ParameterKind.KEYWORD_ONLY",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "inspect.py",
+   "name": "_VAR_KEYWORD",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "whole",
+   "regex_value": "_ParameterKind.VAR_KEYWORD",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "io.py",
+   "name": "SEEK_SET",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "io.py",
+   "name": "SEEK_CUR",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "io.py",
+   "name": "SEEK_END",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ipaddress.py",
+   "name": "IPV4LENGTH",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "32",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ipaddress.py",
+   "name": "IPV6LENGTH",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "128",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "lzma.py",
+   "name": "_MODE_READ",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "lzma.py",
+   "name": "_MODE_WRITE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "modulefinder.py",
+   "name": "_SEARCH_ERROR",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "modulefinder.py",
+   "name": "_PY_SOURCE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "modulefinder.py",
+   "name": "_PY_COMPILED",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "modulefinder.py",
+   "name": "_C_EXTENSION",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "modulefinder.py",
+   "name": "_PKG_DIRECTORY",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "5",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "modulefinder.py",
+   "name": "_C_BUILTIN",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "6",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "modulefinder.py",
+   "name": "_PY_FROZEN",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "7",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "opcode.py",
+   "name": "EXTENDED_ARG",
+   "multiline": false,
+   "value_chars": 21,
+   "regex": "whole",
+   "regex_value": "opmap['EXTENDED_ARG']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "optparse.py",
+   "name": "NO_DEFAULT",
+   "multiline": false,
+   "value_chars": 17,
+   "regex": "whole",
+   "regex_value": "(\"NO\", \"DEFAULT\")",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "optparse.py",
+   "name": "SUPPRESS_HELP",
+   "multiline": false,
+   "value_chars": 17,
+   "regex": "whole",
+   "regex_value": "\"SUPPRESS\"+\"HELP\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "optparse.py",
+   "name": "SUPPRESS_USAGE",
+   "multiline": false,
+   "value_chars": 18,
+   "regex": "whole",
+   "regex_value": "\"SUPPRESS\"+\"USAGE\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "os.py",
+   "name": "SEEK_SET",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "os.py",
+   "name": "SEEK_CUR",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "os.py",
+   "name": "SEEK_END",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pdb.py",
+   "name": "TESTCMD",
+   "multiline": false,
+   "value_chars": 20,
+   "regex": "whole",
+   "regex_value": "'import x; x.main()'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "HIGHEST_PROTOCOL",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "5",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "DEFAULT_PROTOCOL",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "5",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "MARK",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "STOP",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'.'   # every pickle ends with STOP",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "POP",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'0'   # discard topmost stack item",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "POP_MARK",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "DUP",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'2'   # duplicate top stack item",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "FLOAT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "INT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BININT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'J'   # push four-byte signed int",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BININT1",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'K'   # push 1-byte unsigned int",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "LONG",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BININT2",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'M'   # push 2-byte unsigned int",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "NONE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'N'   # push None",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "PERSID",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINPERSID",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "REDUCE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "STRING",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINSTRING",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "SHORT_BINSTRING",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "UNICODE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINUNICODE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "APPEND",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BUILD",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "GLOBAL",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "DICT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'd'   # build a dict from stack items",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "EMPTY_DICT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'}'   # push empty dict",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "APPENDS",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "GET",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINGET",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "INST",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'i'   # build & push class instance",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "LONG_BINGET",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "LIST",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "EMPTY_LIST",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b']'   # push empty list",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "OBJ",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b'o'   # build & push class instance",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "PUT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINPUT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "LONG_BINPUT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "SETITEM",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b's'   # add key+value pair to dict",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "TUPLE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "EMPTY_TUPLE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b')'   # push empty tuple",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "SETITEMS",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINFLOAT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "TRUE",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "FALSE",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "PROTO",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x80'  # identify pickle protocol",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "NEWOBJ",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "EXT1",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "EXT2",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x83'  # ditto, but 2-byte index",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "EXT4",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x84'  # ditto, but 4-byte index",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "TUPLE1",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x85'  # build 1-tuple from stack top",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "TUPLE2",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "TUPLE3",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "NEWTRUE",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x88'  # push True",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "NEWFALSE",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x89'  # push False",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "LONG1",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x8a'  # push long from < 256 bytes",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "LONG4",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x8b'  # push really big long",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINBYTES",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "SHORT_BINBYTES",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "SHORT_BINUNICODE",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINUNICODE8",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x8d'  # push very long string",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BINBYTES8",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x8e'  # push very long bytes string",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "EMPTY_SET",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x8f'  # push empty set on the stack",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "ADDITEMS",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "FROZENSET",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "NEWOBJ_EX",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "STACK_GLOBAL",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "MEMOIZE",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "FRAME",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "BYTEARRAY8",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x96'  # push bytearray",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "NEXT_BUFFER",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x97'  # push next out-of-band buffer",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickle.py",
+   "name": "READONLY_BUFFER",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "b'\\x98'  # make top of stack readonly",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickletools.py",
+   "name": "UP_TO_NEWLINE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "-1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickletools.py",
+   "name": "TAKEN_FROM_ARGUMENT1",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "partial",
+   "regex_value": "-2   # num bytes is 1-byte unsigned int",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickletools.py",
+   "name": "TAKEN_FROM_ARGUMENT4",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickletools.py",
+   "name": "TAKEN_FROM_ARGUMENT4U",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pickletools.py",
+   "name": "TAKEN_FROM_ARGUMENT8U",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pkgutil.py",
+   "name": "_NAME_PATTERN",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "None",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "platform.py",
+   "name": "_WIN32_CLIENT_RELEASES",
+   "multiline": true,
+   "value_chars": 280,
+   "regex": "partial",
+   "regex_value": "[",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "platform.py",
+   "name": "_WIN32_SERVER_RELEASES",
+   "multiline": true,
+   "value_chars": 368,
+   "regex": "partial",
+   "regex_value": "[",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "plistlib.py",
+   "name": "_MIN_READ_BUF_SIZE",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "1 << 20",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "plistlib.py",
+   "name": "PLISTHEADER",
+   "multiline": true,
+   "value_chars": 151,
+   "regex": "partial",
+   "regex_value": "b\"\"\"\\",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "plistlib.py",
+   "name": "_BINARY_FORMAT",
+   "multiline": false,
+   "value_chars": 32,
+   "regex": "whole",
+   "regex_value": "{1: 'B', 2: 'H', 4: 'L', 8: 'Q'}",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "plistlib.py",
+   "name": "_FORMATS",
+   "multiline": true,
+   "value_chars": 244,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "poplib.py",
+   "name": "POP3_PORT",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "110",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "poplib.py",
+   "name": "POP3_SSL_PORT",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "995",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "poplib.py",
+   "name": "CRLF",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "CR+LF",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "poplib.py",
+   "name": "_MAXLINE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "2048",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pty.py",
+   "name": "STDIN_FILENO",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pty.py",
+   "name": "STDOUT_FILENO",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pty.py",
+   "name": "STDERR_FILENO",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "pty.py",
+   "name": "CHILD",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "quopri.py",
+   "name": "ESCAPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "b'='",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "quopri.py",
+   "name": "MAXLINESIZE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "76",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "quopri.py",
+   "name": "HEX",
+   "multiline": false,
+   "value_chars": 19,
+   "regex": "whole",
+   "regex_value": "b'0123456789ABCDEF'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "quopri.py",
+   "name": "EMPTYSTRING",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "b''",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "random.py",
+   "name": "NV_MAGICCONST",
+   "multiline": false,
+   "value_chars": 27,
+   "regex": "whole",
+   "regex_value": "4 * _exp(-0.5) / _sqrt(2.0)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "random.py",
+   "name": "LOG4",
+   "multiline": false,
+   "value_chars": 9,
+   "regex": "whole",
+   "regex_value": "_log(4.0)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "random.py",
+   "name": "SG_MAGICCONST",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "1.0 + _log(4.5)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "random.py",
+   "name": "BPF",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "partial",
+   "regex_value": "53        # Number of bits in a float",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "random.py",
+   "name": "RECIP_BPF",
+   "multiline": false,
+   "value_chars": 9,
+   "regex": "whole",
+   "regex_value": "2 ** -BPF",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "random.py",
+   "name": "_ONE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "secrets.py",
+   "name": "DEFAULT_ENTROPY",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "selectors.py",
+   "name": "EVENT_READ",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "(1 << 0)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "selectors.py",
+   "name": "EVENT_WRITE",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "(1 << 1)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "_WINDOWS",
+   "multiline": false,
+   "value_chars": 15,
+   "regex": "whole",
+   "regex_value": "os.name == 'nt'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "COPY_BUFSIZE",
+   "multiline": false,
+   "value_chars": 39,
+   "regex": "whole",
+   "regex_value": "1024 * 1024 if _WINDOWS else 256 * 1024",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "_USE_CP_SENDFILE",
+   "multiline": true,
+   "value_chars": 102,
+   "regex": "partial",
+   "regex_value": "(hasattr(os, \"sendfile\")",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "_USE_CP_COPY_FILE_RANGE",
+   "multiline": false,
+   "value_chars": 30,
+   "regex": "whole",
+   "regex_value": "hasattr(os, \"copy_file_range\")",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "_HAS_FCOPYFILE",
+   "multiline": false,
+   "value_chars": 38,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "_WIN_DEFAULT_PATHEXT",
+   "multiline": false,
+   "value_chars": 39,
+   "regex": "whole",
+   "regex_value": "\".COM;.EXE;.BAT;.CMD;.VBS;.JS;.WS;.MSC\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "_ARCHIVE_FORMATS",
+   "multiline": true,
+   "value_chars": 94,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "shutil.py",
+   "name": "_UNPACK_FORMATS",
+   "multiline": true,
+   "value_chars": 132,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "site.py",
+   "name": "PREFIXES",
+   "multiline": false,
+   "value_chars": 29,
+   "regex": "whole",
+   "regex_value": "[sys.prefix, sys.exec_prefix]",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "site.py",
+   "name": "ENABLE_USER_SITE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "None",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "site.py",
+   "name": "USER_SITE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "None",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "site.py",
+   "name": "USER_BASE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "None",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "smtplib.py",
+   "name": "SMTP_PORT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "25",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "smtplib.py",
+   "name": "SMTP_SSL_PORT",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "465",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "smtplib.py",
+   "name": "CRLF",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "\"\\r\\n\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "smtplib.py",
+   "name": "_MAXLINE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "smtplib.py",
+   "name": "_MAXCHALLENGE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "smtplib.py",
+   "name": "OLDSTYLE_AUTH",
+   "multiline": false,
+   "value_chars": 30,
+   "regex": "whole",
+   "regex_value": "re.compile(r\"auth=(.*)\", re.I)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "smtplib.py",
+   "name": "LMTP_PORT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "2003",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "socket.py",
+   "name": "EBADF",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "whole",
+   "regex_value": "getattr(errno, 'EBADF', 9)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "socket.py",
+   "name": "EAGAIN",
+   "multiline": false,
+   "value_chars": 28,
+   "regex": "whole",
+   "regex_value": "getattr(errno, 'EAGAIN', 11)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "socket.py",
+   "name": "EWOULDBLOCK",
+   "multiline": false,
+   "value_chars": 33,
+   "regex": "whole",
+   "regex_value": "getattr(errno, 'EWOULDBLOCK', 11)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "socket.py",
+   "name": "_LOCALHOST",
+   "multiline": false,
+   "value_chars": 11,
+   "regex": "whole",
+   "regex_value": "'127.0.0.1'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "socket.py",
+   "name": "_LOCALHOST_V6",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "'::1'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "socket.py",
+   "name": "_GLOBAL_DEFAULT_TIMEOUT",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "object()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ssl.py",
+   "name": "_PROTOCOL_NAMES",
+   "multiline": false,
+   "value_chars": 63,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ssl.py",
+   "name": "CHANNEL_BINDING_TYPES",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "['tls-unique']",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ssl.py",
+   "name": "HAS_NEVER_CHECK_COMMON_NAME",
+   "multiline": false,
+   "value_chars": 45,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ssl.py",
+   "name": "_RESTRICTED_SERVER_CIPHERS",
+   "multiline": false,
+   "value_chars": 16,
+   "regex": "whole",
+   "regex_value": "_DEFAULT_CIPHERS",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ssl.py",
+   "name": "PEM_HEADER",
+   "multiline": false,
+   "value_chars": 29,
+   "regex": "whole",
+   "regex_value": "\"-----BEGIN CERTIFICATE-----\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "ssl.py",
+   "name": "PEM_FOOTER",
+   "multiline": false,
+   "value_chars": 27,
+   "regex": "whole",
+   "regex_value": "\"-----END CERTIFICATE-----\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_MODE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_INO",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_DEV",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_NLINK",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_UID",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "4",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_GID",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "5",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_SIZE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "6",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_ATIME",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "7",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_MTIME",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "8",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "ST_CTIME",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "9",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFDIR",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0o040000  # directory",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFCHR",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0o020000  # character device",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFBLK",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0o060000  # block device",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFREG",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0o100000  # regular file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFIFO",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0o010000  # fifo (named pipe)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFLNK",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0o120000  # symbolic link",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFSOCK",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "partial",
+   "regex_value": "0o140000  # socket file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFDOOR",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFPORT",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IFWHT",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_ISUID",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o4000  # set UID bit",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_ISGID",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o2000  # set GID bit",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_ENFMT",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "partial",
+   "regex_value": "S_ISGID # file locking enforcement",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_ISVTX",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o1000  # sticky bit",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IREAD",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0400  # Unix V7 synonym for S_IRUSR",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IWRITE",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0200 # Unix V7 synonym for S_IWUSR",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IEXEC",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0100  # Unix V7 synonym for S_IXUSR",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IRWXU",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0700  # mask for owner permissions",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IRUSR",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0400  # read by owner",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IWUSR",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0200  # write by owner",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IXUSR",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0100  # execute by owner",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IRWXG",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0070  # mask for group permissions",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IRGRP",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0040  # read by group",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IWGRP",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0020  # write by group",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IXGRP",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0010  # execute by group",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IRWXO",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IROTH",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0004  # read by others",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IWOTH",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0002  # write by others",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "S_IXOTH",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "partial",
+   "regex_value": "0o0001  # execute by others",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_SETTABLE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x0000ffff  # owner settable flags",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_NODUMP",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x00000001  # do not dump file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_IMMUTABLE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x00000002  # file may not be changed",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_APPEND",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_OPAQUE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_NOUNLINK",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_COMPRESSED",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x00000020 # macOS: file is compressed",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_TRACKED",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_DATAVAULT",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "UF_HIDDEN",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_SETTABLE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0xffff0000  # superuser settable flags",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_ARCHIVED",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x00010000  # file may be archived",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_IMMUTABLE",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x00020000  # file may not be changed",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_APPEND",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_RESTRICTED",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_NOUNLINK",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_SNAPSHOT",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x00200000  # file is a snapshot file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_FIRMLINK",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "partial",
+   "regex_value": "0x00800000  # macOS: file is a firmlink",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "SF_DATALESS",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_ARCHIVE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "32",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_COMPRESSED",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "2048",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_DEVICE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "64",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_DIRECTORY",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "16",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_ENCRYPTED",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "16384",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_HIDDEN",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_INTEGRITY_STREAM",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "32768",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_NORMAL",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "128",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_NOT_CONTENT_INDEXED",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "8192",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_NO_SCRUB_DATA",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "131072",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_OFFLINE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "4096",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_READONLY",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_REPARSE_POINT",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "1024",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_SPARSE_FILE",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "512",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_SYSTEM",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "4",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_TEMPORARY",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "256",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "stat.py",
+   "name": "FILE_ATTRIBUTE_VIRTUAL",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "65536",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "statistics.py",
+   "name": "_SQRT2",
+   "multiline": false,
+   "value_chars": 9,
+   "regex": "whole",
+   "regex_value": "sqrt(2.0)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "subprocess.py",
+   "name": "PIPE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "-1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "subprocess.py",
+   "name": "STDOUT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "-2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "subprocess.py",
+   "name": "DEVNULL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "-3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "subprocess.py",
+   "name": "_USE_POSIX_SPAWN",
+   "multiline": false,
+   "value_chars": 18,
+   "regex": "whole",
+   "regex_value": "_use_posix_spawn()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "subprocess.py",
+   "name": "_HAVE_POSIX_SPAWN_CLOSEFROM",
+   "multiline": false,
+   "value_chars": 36,
+   "regex": "whole",
+   "regex_value": "hasattr(os, 'POSIX_SPAWN_CLOSEFROM')",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "NUL",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "BLOCKSIZE",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "RECORDSIZE",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "partial",
+   "regex_value": "BLOCKSIZE * 20     # length of records",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "GNU_MAGIC",
+   "multiline": false,
+   "value_chars": 12,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "POSIX_MAGIC",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "LENGTH_NAME",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "LENGTH_LINK",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "LENGTH_PREFIX",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "REGTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"0\"                  # regular file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "AREGTYPE",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "partial",
+   "regex_value": "b\"\\0\"                # regular file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "LNKTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "SYMTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"2\"                  # symbolic link",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "CHRTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "BLKTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "DIRTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"5\"                  # directory",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "FIFOTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "CONTTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"7\"                 # contiguous file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "GNUTYPE_LONGNAME",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"L\"         # GNU tar longname",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "GNUTYPE_LONGLINK",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"K\"         # GNU tar longlink",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "GNUTYPE_SPARSE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"S\"           # GNU tar sparse file",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "XHDTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "XGLTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "SOLARIS_XHDTYPE",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "partial",
+   "regex_value": "b\"X\"          # Solaris extended header",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "USTAR_FORMAT",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "GNU_FORMAT",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "partial",
+   "regex_value": "1                  # GNU tar format",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "PAX_FORMAT",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "DEFAULT_FORMAT",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "whole",
+   "regex_value": "PAX_FORMAT",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "SUPPORTED_TYPES",
+   "multiline": true,
+   "value_chars": 212,
+   "regex": "partial",
+   "regex_value": "(REGTYPE, AREGTYPE, LNKTYPE,",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "REGULAR_TYPES",
+   "multiline": true,
+   "value_chars": 62,
+   "regex": "partial",
+   "regex_value": "(REGTYPE, AREGTYPE,",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "GNU_TYPES",
+   "multiline": true,
+   "value_chars": 65,
+   "regex": "partial",
+   "regex_value": "(GNUTYPE_LONGNAME, GNUTYPE_LONGLINK,",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "PAX_FIELDS",
+   "multiline": true,
+   "value_chars": 83,
+   "regex": "partial",
+   "regex_value": "(\"path\", \"linkpath\", \"size\", \"mtime\",",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "PAX_NAME_FIELDS",
+   "multiline": false,
+   "value_chars": 38,
+   "regex": "whole",
+   "regex_value": "{\"path\", \"linkpath\", \"uname\", \"gname\"}",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "PAX_NUMBER_FIELDS",
+   "multiline": true,
+   "value_chars": 111,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "_FILTER_ERRORS",
+   "multiline": false,
+   "value_chars": 36,
+   "regex": "whole",
+   "regex_value": "(FilterError, OSError, ExtractError)",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "_NAMED_FILTERS",
+   "multiline": true,
+   "value_chars": 94,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tarfile.py",
+   "name": "_KEEP",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "object()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tempfile.py",
+   "name": "TMP_MAX",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "20",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "threading.py",
+   "name": "TIMEOUT_MAX",
+   "multiline": false,
+   "value_chars": 19,
+   "regex": "whole",
+   "regex_value": "_thread.TIMEOUT_MAX",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "threading.py",
+   "name": "_SHUTTING_DOWN",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "False",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "ENDMARKER",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "NAME",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "NUMBER",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "STRING",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "NEWLINE",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "4",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "INDENT",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "5",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "DEDENT",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "6",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "LPAR",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "7",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "RPAR",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "8",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "LSQB",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "9",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "RSQB",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "10",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "COLON",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "11",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "COMMA",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "12",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "SEMI",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "13",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "PLUS",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "14",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "MINUS",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "15",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "STAR",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "16",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "SLASH",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "17",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "VBAR",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "18",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "AMPER",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "19",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "LESS",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "20",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "GREATER",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "21",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "EQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "22",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "DOT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "23",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "PERCENT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "24",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "LBRACE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "25",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "RBRACE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "26",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "EQEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "27",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "NOTEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "28",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "LESSEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "29",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "GREATEREQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "30",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "TILDE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "31",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "CIRCUMFLEX",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "32",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "LEFTSHIFT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "33",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "RIGHTSHIFT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "34",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "DOUBLESTAR",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "35",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "PLUSEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "36",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "MINEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "37",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "STAREQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "38",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "SLASHEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "39",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "PERCENTEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "40",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "AMPEREQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "41",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "VBAREQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "42",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "CIRCUMFLEXEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "43",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "LEFTSHIFTEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "44",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "RIGHTSHIFTEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "45",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "DOUBLESTAREQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "46",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "DOUBLESLASH",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "47",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "DOUBLESLASHEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "48",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "ATEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "50",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "RARROW",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "51",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "ELLIPSIS",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "52",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "COLONEQUAL",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "53",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "EXCLAMATION",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "54",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "TYPE_IGNORE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "56",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "TYPE_COMMENT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "57",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "SOFT_KEYWORD",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "58",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "FSTRING_START",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "59",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "FSTRING_MIDDLE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "60",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "FSTRING_END",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "61",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "TSTRING_START",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "62",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "TSTRING_MIDDLE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "63",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "TSTRING_END",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "64",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "COMMENT",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "65",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "ERRORTOKEN",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "67",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "ENCODING",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "68",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "N_TOKENS",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "69",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "NT_OFFSET",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "256",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "token.py",
+   "name": "EXACT_TOKEN_TYPES",
+   "multiline": true,
+   "value_chars": 932,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "trace.py",
+   "name": "PRAGMA_NOCOVER",
+   "multiline": false,
+   "value_chars": 18,
+   "regex": "whole",
+   "regex_value": "\"#pragma NO COVER\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "traceback.py",
+   "name": "BUILTIN_EXCEPTION_LIMIT",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "object()",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "traceback.py",
+   "name": "_RECURSIVE_CUTOFF",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "partial",
+   "regex_value": "3 # Also hardcoded in traceback.c.",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "traceback.py",
+   "name": "_WIDE_CHAR_SPECIFIERS",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "\"WF\"",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "traceback.py",
+   "name": "_MAX_CANDIDATE_ITEMS",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "750",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "traceback.py",
+   "name": "_MAX_STRING_SIZE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "40",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "traceback.py",
+   "name": "_MOVE_COST",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "traceback.py",
+   "name": "_CASE_COST",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tty.py",
+   "name": "IFLAG",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "0",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tty.py",
+   "name": "OFLAG",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tty.py",
+   "name": "CFLAG",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "2",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tty.py",
+   "name": "LFLAG",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "3",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tty.py",
+   "name": "ISPEED",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "4",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "tty.py",
+   "name": "OSPEED",
+   "multiline": false,
+   "value_chars": 1,
+   "regex": "whole",
+   "regex_value": "5",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "turtle.py",
+   "name": "_CFG",
+   "multiline": true,
+   "value_chars": 670,
+   "regex": "partial",
+   "regex_value": "{\"width\" : 0.5,               # Screen",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "turtle.py",
+   "name": "_LANGUAGE",
+   "multiline": false,
+   "value_chars": 16,
+   "regex": "whole",
+   "regex_value": "_CFG[\"language\"]",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "typing.py",
+   "name": "_TYPING_INTERNALS",
+   "multiline": true,
+   "value_chars": 196,
+   "regex": "partial",
+   "regex_value": "frozenset({",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "typing.py",
+   "name": "_SPECIAL_NAMES",
+   "multiline": true,
+   "value_chars": 329,
+   "regex": "partial",
+   "regex_value": "frozenset({",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "typing.py",
+   "name": "EXCLUDED_ATTRIBUTES",
+   "multiline": false,
+   "value_chars": 64,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "typing.py",
+   "name": "_PROTO_ALLOWLIST",
+   "multiline": true,
+   "value_chars": 347,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "typing.py",
+   "name": "_ASSERT_NEVER_REPR_MAX_LENGTH",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "100",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "typing.py",
+   "name": "TYPE_CHECKING",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "False",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_MAC_DELIM",
+   "multiline": false,
+   "value_chars": 4,
+   "regex": "whole",
+   "regex_value": "b':'",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_MAC_OMITS_LEADING_ZEROES",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "False",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_UINT_128_MAX",
+   "multiline": false,
+   "value_chars": 14,
+   "regex": "whole",
+   "regex_value": "(1 << 128) - 1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_CLEARFLAGS_MASK",
+   "multiline": false,
+   "value_chars": 34,
+   "regex": "whole",
+   "regex_value": "~((0xf000 << 64) | (0xc000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_VERSION_1_FLAGS",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "partial",
+   "regex_value": "((1 << 76) | (0x8000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_VERSION_3_FLAGS",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "partial",
+   "regex_value": "((3 << 76) | (0x8000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_VERSION_4_FLAGS",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "partial",
+   "regex_value": "((4 << 76) | (0x8000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_VERSION_5_FLAGS",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "partial",
+   "regex_value": "((5 << 76) | (0x8000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_VERSION_6_FLAGS",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "partial",
+   "regex_value": "((6 << 76) | (0x8000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_VERSION_7_FLAGS",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "partial",
+   "regex_value": "((7 << 76) | (0x8000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "_RFC_4122_VERSION_8_FLAGS",
+   "multiline": false,
+   "value_chars": 26,
+   "regex": "partial",
+   "regex_value": "((8 << 76) | (0x8000 << 48))",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "NAMESPACE_DNS",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "NAMESPACE_URL",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "NAMESPACE_OID",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "NAMESPACE_X500",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "NIL",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "uuid.py",
+   "name": "MAX",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "wave.py",
+   "name": "WAVE_FORMAT_PCM",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "0x0001",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "wave.py",
+   "name": "WAVE_FORMAT_EXTENSIBLE",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "0xFFFE",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "wave.py",
+   "name": "KSDATAFORMAT_SUBTYPE_PCM",
+   "multiline": false,
+   "value_chars": 61,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipapp.py",
+   "name": "MAIN_TEMPLATE",
+   "multiline": true,
+   "value_chars": 64,
+   "regex": "partial",
+   "regex_value": "\"\"\"\\",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "END_CENTRAL_DIR_SIZE",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "22",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "END_CENTRAL_DIR_SIZE_64",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "56",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "END_CENTRAL_DIR_LOCATOR_SIZE_64",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "20",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "STRING_END_ARCHIVE",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "partial",
+   "regex_value": "b'PK\\x05\\x06'  # standard EOCD signature",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "STRING_END_LOCATOR_64",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "STRING_END_ZIP_64",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "partial",
+   "regex_value": "b'PK\\x06\\x06'  # Zip64 EOCD signature",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "MAX_COMMENT_LEN",
+   "multiline": false,
+   "value_chars": 13,
+   "regex": "whole",
+   "regex_value": "(1 << 16) - 1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "MAX_UINT32",
+   "multiline": false,
+   "value_chars": 10,
+   "regex": "whole",
+   "regex_value": "0xffffffff",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  },
+  {
+   "file": "zipimport.py",
+   "name": "ZIP64_EXTRA_TAG",
+   "multiline": false,
+   "value_chars": 3,
+   "regex": "whole",
+   "regex_value": "0x1",
+   "page_stmt": "whole",
+   "top_level_assignments": 1
+  }
+ ]
+}

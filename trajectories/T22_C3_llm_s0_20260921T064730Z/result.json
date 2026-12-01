@@ -1,0 +1,51 @@
+{
+  "task_id": "T22",
+  "condition": "C3",
+  "seed": 0,
+  "success": true,
+  "reason": "verified",
+  "steps": 8,
+  "peak_tokens": 2504,
+  "agent_prompt_tokens": 13232,
+  "agent_completion_tokens": 229,
+  "compressor_prompt_tokens": 0,
+  "compressor_completion_tokens": 0,
+  "total_tokens": 13461,
+  "wall_s": 89.38,
+  "compact_events": [],
+  "slots": {
+    "goal": "Set RATES in target.py to the eight authoritative RATE_Rnn constants from refs/r01..r08 in order so pytest is green.",
+    "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+    "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+    "paths_ids": [
+      "target.py"
+    ],
+    "critical_ids": [],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [],
+    "visited": []
+  },
+  "verify_stdout": "..                                                                       [100%]\n2 passed in 0.68s\n\n",
+  "model": "codestral-latest",
+  "tool_trace": [
+    "list_dir .",
+    "read_file README.md",
+    "read_file target.py",
+    "list_dir refs",
+    "grep refs",
+    "edit_file target.py",
+    "shell python -m pytest -q",
+    "finish"
+  ],
+  "peak_api": 2504,
+  "peak_est": 1181,
+  "cost_usd_total": null,
+  "cached_tokens_total": 5888,
+  "reasoning_tokens_total": 0,
+  "provider": "mistral",
+  "usage_calls": 8,
+  "backend": "llm",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C3_llm_s0_20260921T064730Z"
+}

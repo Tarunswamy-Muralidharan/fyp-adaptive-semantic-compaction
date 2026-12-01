@@ -1,0 +1,5 @@
+id: T24Q
+name: realcode_qa
+goal: Answer the eight questions in questions.md by reading the real source files under src/, and write answers.json.
+acceptance: answers.json answers all eight questions with the values from the source files
+progress: answers.json written with an answer

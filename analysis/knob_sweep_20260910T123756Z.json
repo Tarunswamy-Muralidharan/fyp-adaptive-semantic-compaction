@@ -1,0 +1,184 @@
+{
+  "arms": {
+    "A0_baseline": {
+      "k_raw": 2,
+      "ingest_chars": 1600
+    },
+    "C1_code_harvest": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "code_harvest": true
+    },
+    "C2_consts_only": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "code_harvest": true,
+      "code_harvest_defs": false
+    },
+    "C3_consts_fullread": {
+      "k_raw": 2,
+      "ingest_chars": 1600,
+      "code_harvest": true,
+      "code_harvest_defs": false,
+      "code_harvest_full_read": true
+    },
+    "K4_window4": {
+      "k_raw": 2,
+      "win_k": 4
+    },
+    "K2_window2": {
+      "k_raw": 2,
+      "win_k": 2
+    },
+    "K1_window1": {
+      "k_raw": 2,
+      "win_k": 1
+    },
+    "K32_shipped": {
+      "k_raw": 2,
+      "win_k": 32
+    },
+    "K32_consts": {
+      "k_raw": 2,
+      "win_k": 32,
+      "code_harvest": true,
+      "code_harvest_defs": false
+    },
+    "A1_kraw1": {
+      "k_raw": 1,
+      "ingest_chars": 1600
+    },
+    "A2_kraw0": {
+      "k_raw": 0,
+      "ingest_chars": 1600
+    },
+    "A3_ingest800": {
+      "k_raw": 2,
+      "ingest_chars": 800
+    },
+    "A4_ingest400": {
+      "k_raw": 2,
+      "ingest_chars": 400
+    },
+    "A5_ingest200": {
+      "k_raw": 2,
+      "ingest_chars": 200
+    },
+    "A6_kraw0_ingest400": {
+      "k_raw": 0,
+      "ingest_chars": 400
+    },
+    "A7_kraw0_ingest200": {
+      "k_raw": 0,
+      "ingest_chars": 200
+    },
+    "A8_kraw0_visited": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true
+    },
+    "A9_visited_extract": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true,
+      "last_extract_chars": 400
+    },
+    "B1_graded_2k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        2000,
+        800,
+        300
+      ]
+    },
+    "B2_graded_1k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        1000,
+        400
+      ]
+    },
+    "B4_graded_plain": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        1000,
+        400
+      ],
+      "plain_extract": true
+    },
+    "B3_graded_4k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        4000,
+        1500,
+        600
+      ]
+    },
+    "A10_hint": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true,
+      "last_extract_chars": 400,
+      "pointer_hint": true
+    }
+  },
+  "rows": [
+    {
+      "task": "T22",
+      "arm": "A0_baseline",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "k_raw": 2,
+        "ingest_chars": 1600
+      },
+      "success": false,
+      "peak_tokens": 24525,
+      "total_tokens": 479711,
+      "steps": 30,
+      "reason": "verify_failed",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C4_oracle_s0_20260910T123740Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C2_consts_only",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "k_raw": 2,
+        "ingest_chars": 1600,
+        "code_harvest": true,
+        "code_harvest_defs": false
+      },
+      "success": true,
+      "peak_tokens": 20446,
+      "total_tokens": 390983,
+      "steps": 30,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C4_oracle_s0_20260910T123744Z"
+    },
+    {
+      "task": "T22",
+      "arm": "C3_consts_fullread",
+      "backend": "oracle",
+      "model": "oracle-script",
+      "overrides": {
+        "k_raw": 2,
+        "ingest_chars": 1600,
+        "code_harvest": true,
+        "code_harvest_defs": false,
+        "code_harvest_full_read": true
+      },
+      "success": true,
+      "peak_tokens": 22789,
+      "total_tokens": 413526,
+      "steps": 30,
+      "reason": "verified",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C4_oracle_s0_20260910T123751Z"
+    }
+  ]
+}

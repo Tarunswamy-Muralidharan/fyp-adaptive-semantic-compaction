@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Real third-party code with the live agent, one episode per policy. No policy finished, including keep-everything.}
+\label{tab:t24live}
+\begin{tabularx}{\linewidth}{Lcrrrr}
+\toprule
+Policy & Verifier & Stopped by & Steps & Peak & Total \\
+\midrule
+Keep everything & fail & checker failed & 15 & 11,785 & 87,643 \\
+Certificate (ours) & fail & checker failed & 13 & 8,272 & 59,832 \\
+ACON compressor (ported) & fail & step limit (80) & 80 & 5,677 & 274,752 \\
+\bottomrule
+\end{tabularx}
+\end{table}

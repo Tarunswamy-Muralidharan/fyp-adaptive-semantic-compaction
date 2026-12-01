@@ -1,0 +1,319 @@
+[
+  {
+    "task_id": "NQSHAPE",
+    "condition": "C0",
+    "success": true,
+    "peak_tokens": 48778,
+    "total_tokens": 440636,
+    "steps": 20,
+    "reason": "verified",
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "slots_facts": [
+      "Q1:Mary Shelley",
+      "Q2:1969",
+      "Q3:Canberra",
+      "Q4:Alexander Fleming",
+      "Q5:gold",
+      "Q6:Amazon",
+      "Q7:Picasso",
+      "Q8:1989"
+    ],
+    "compact_events": [],
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\NQSHAPE_C0_oracle_20260816T161142Z"
+  },
+  {
+    "task_id": "NQSHAPE",
+    "condition": "C1",
+    "success": false,
+    "peak_tokens": 24298,
+    "total_tokens": 317249,
+    "steps": 20,
+    "reason": "verify_failed",
+    "verify_stdout": "Q1 pred='' gold='Mary Shelley' em=False\nQ2 pred='' gold='1969' em=False\nQ3 pred='' gold='Canberra' em=False\nQ4 pred='' gold='Alexander Fleming' em=False\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=0.500 F1=0.500 hits=4/8\nFAIL not all eight\n",
+    "slots_facts": [
+      "Q1:Mary Shelley",
+      "Q2:1969",
+      "Q3:Canberra",
+      "Q4:Alexander Fleming",
+      "Q5:gold",
+      "Q6:Amazon",
+      "Q7:Picasso",
+      "Q8:1989"
+    ],
+    "compact_events": [],
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\NQSHAPE_C1_oracle_20260816T161143Z"
+  },
+  {
+    "task_id": "NQSHAPE",
+    "condition": "C3",
+    "success": false,
+    "peak_tokens": 24839,
+    "total_tokens": 321608,
+    "steps": 20,
+    "reason": "verify_failed",
+    "verify_stdout": "Q1 pred='' gold='Mary Shelley' em=False\nQ2 pred='' gold='1969' em=False\nQ3 pred='' gold='Canberra' em=False\nQ4 pred='' gold='Alexander Fleming' em=False\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=0.500 F1=0.500 hits=4/8\nFAIL not all eight\n",
+    "slots_facts": [
+      "Q1:Mary Shelley",
+      "Q2:1969",
+      "Q3:Canberra",
+      "Q4:Alexander Fleming",
+      "Q5:gold",
+      "Q6:Amazon",
+      "Q7:Picasso",
+      "Q8:1989"
+    ],
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 209
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 779
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 537
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2170
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1722
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2187
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1752
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2190
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1755
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2185
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1750
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2188
+      }
+    ],
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\NQSHAPE_C3_oracle_20260816T161143Z"
+  },
+  {
+    "task_id": "NQSHAPE",
+    "condition": "C4",
+    "success": true,
+    "peak_tokens": 6515,
+    "total_tokens": 55846,
+    "steps": 20,
+    "reason": "verified",
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "slots_facts": [
+      "Q1:Mary Shelley",
+      "Q2:1969",
+      "Q3:Canberra",
+      "Q4:Alexander Fleming",
+      "Q5:gold",
+      "Q6:Amazon",
+      "Q7:Picasso",
+      "Q8:1989"
+    ],
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 8
+      }
+    ],
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\NQSHAPE_C4_oracle_20260816T161143Z"
+  }
+]

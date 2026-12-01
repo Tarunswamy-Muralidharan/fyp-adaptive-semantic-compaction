@@ -1,0 +1,7 @@
+* text=auto
+
+# Preserve the exact bytes of task inputs, fixtures, and recorded run data.
+/tasks/** -text
+/tests/fixtures/** -text
+/refs/acon_prompts/** -text
+/trajectories/** -text

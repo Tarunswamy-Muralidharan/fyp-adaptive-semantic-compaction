@@ -1,0 +1,847 @@
+{
+ "run_dir": "T31C_C4_llm_s0_20260915T145721Z",
+ "states": [
+  4,
+  7,
+  10,
+  13,
+  16,
+  19,
+  22,
+  25
+ ],
+ "ks": [
+  "1",
+  "2",
+  "4",
+  "all"
+ ],
+ "n": 10,
+ "mode": "recency",
+ "temperature": 0.7,
+ "keep_actions": "trailing",
+ "diary": "recorded",
+ "shim": true,
+ "price": {
+  "row": "codestral-latest",
+  "input": 0.3,
+  "output": 0.9,
+  "unit": "usd_per_1M_tokens",
+  "placeholder": false,
+  "verified_on": "2026-09-18",
+  "source": "analysis\\price_table.json"
+ },
+ "completion_est": 41,
+ "completion_est_source": "result.json agent_completion_tokens/steps = 1111/27",
+ "max_usd": 1.0,
+ "state_tags": {
+  "4": {
+   "state": 4,
+   "step": 5,
+   "n_messages": 11,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e01.md",
+   "last_result_head": "evidence/e01.md lines 1-134 of 134 1|QUESTION_ID=Q1 2|query=",
+   "pages_read": 3,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md"
+   ],
+   "pt_recorded": 6476
+  },
+  "7": {
+   "state": 7,
+   "step": 8,
+   "n_messages": 13,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e02.md",
+   "last_result_head": "evidence/e02.md lines 1-134 of 134 1|QUESTION_ID=Q2 2|query=",
+   "pages_read": 5,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c02.md",
+    "evidence/e02.md"
+   ],
+   "pt_recorded": 11940
+  },
+  "10": {
+   "state": 10,
+   "step": 11,
+   "n_messages": 15,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e03.md",
+   "last_result_head": "evidence/e03.md lines 1-134 of 134 1|QUESTION_ID=Q3 2|query=",
+   "pages_read": 7,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c03.md",
+    "evidence/e03.md"
+   ],
+   "pt_recorded": 12067
+  },
+  "13": {
+   "state": 13,
+   "step": 14,
+   "n_messages": 17,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e04.md",
+   "last_result_head": "evidence/e04.md lines 1-134 of 134 1|QUESTION_ID=Q4 2|query=",
+   "pages_read": 9,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c04.md",
+    "evidence/e04.md"
+   ],
+   "pt_recorded": 12192
+  },
+  "16": {
+   "state": 16,
+   "step": 17,
+   "n_messages": 19,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e05.md",
+   "last_result_head": "evidence/e05.md lines 1-134 of 134 1|QUESTION_ID=Q5 2|query=",
+   "pages_read": 11,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c05.md",
+    "evidence/e05.md"
+   ],
+   "pt_recorded": 12325
+  },
+  "19": {
+   "state": 19,
+   "step": 20,
+   "n_messages": 21,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e06.md",
+   "last_result_head": "evidence/e06.md lines 1-134 of 134 1|QUESTION_ID=Q6 2|query=",
+   "pages_read": 13,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c06.md",
+    "evidence/e06.md"
+   ],
+   "pt_recorded": 12470
+  },
+  "22": {
+   "state": 22,
+   "step": 23,
+   "n_messages": 23,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e07.md",
+   "last_result_head": "evidence/e07.md lines 1-134 of 134 1|QUESTION_ID=Q7 2|query=",
+   "pages_read": 15,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c07.md",
+    "evidence/e07.md"
+   ],
+   "pt_recorded": 12627
+  },
+  "25": {
+   "state": 25,
+   "step": 26,
+   "n_messages": 25,
+   "last_role": "tool",
+   "last_tool": "read_file",
+   "last_hint": "evidence/e08.md",
+   "last_result_head": "evidence/e08.md lines 1-134 of 134 1|QUESTION_ID=Q8 2|query=",
+   "pages_read": 17,
+   "raw_recorded": [
+    "questions.md",
+    "clues/c08.md",
+    "evidence/e08.md"
+   ],
+   "pt_recorded": 12788
+  }
+ },
+ "n_prompts": 27,
+ "n_trace_rows": 27,
+ "dry_run_cells": [
+  {
+   "state": 4,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 24897,
+   "est_tokens": 6227,
+   "calibrated_tokens": 6260,
+   "chars_per_token_recorded": 3.977,
+   "raw_pages": [
+    "evidence/e01.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.01905,
+   "notes": []
+  },
+  {
+   "state": 4,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 46039,
+   "est_tokens": 11514,
+   "calibrated_tokens": 11575,
+   "chars_per_token_recorded": 3.977,
+   "raw_pages": [
+    "clues/c01.md",
+    "evidence/e01.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.034911,
+   "notes": []
+  },
+  {
+   "state": 4,
+   "k": "4",
+   "k_effective": 3,
+   "mode": "recency",
+   "n_messages": 9,
+   "chars": 46992,
+   "est_tokens": 11754,
+   "calibrated_tokens": 11815,
+   "chars_per_token_recorded": 3.977,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035631,
+   "notes": []
+  },
+  {
+   "state": 4,
+   "k": "all",
+   "k_effective": 3,
+   "mode": "recency",
+   "n_messages": 9,
+   "chars": 46992,
+   "est_tokens": 11754,
+   "calibrated_tokens": 11815,
+   "chars_per_token_recorded": 3.977,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035631,
+   "notes": []
+  },
+  {
+   "state": 7,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 25115,
+   "est_tokens": 6281,
+   "calibrated_tokens": 6342,
+   "chars_per_token_recorded": 3.96,
+   "raw_pages": [
+    "evidence/e02.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.019212,
+   "notes": []
+  },
+  {
+   "state": 7,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 46257,
+   "est_tokens": 11568,
+   "calibrated_tokens": 11681,
+   "chars_per_token_recorded": 3.96,
+   "raw_pages": [
+    "clues/c02.md",
+    "evidence/e02.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035073,
+   "notes": []
+  },
+  {
+   "state": 7,
+   "k": "4",
+   "k_effective": 4,
+   "mode": "recency",
+   "n_messages": 11,
+   "chars": 90287,
+   "est_tokens": 22579,
+   "calibrated_tokens": 22799,
+   "chars_per_token_recorded": 3.96,
+   "raw_pages": [
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.06810599999999999,
+   "notes": []
+  },
+  {
+   "state": 7,
+   "k": "all",
+   "k_effective": 5,
+   "mode": "recency",
+   "n_messages": 13,
+   "chars": 91240,
+   "est_tokens": 22819,
+   "calibrated_tokens": 23039,
+   "chars_per_token_recorded": 3.96,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.068826,
+   "notes": []
+  },
+  {
+   "state": 10,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 25290,
+   "est_tokens": 6325,
+   "calibrated_tokens": 6409,
+   "chars_per_token_recorded": 3.946,
+   "raw_pages": [
+    "evidence/e03.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.019344,
+   "notes": []
+  },
+  {
+   "state": 10,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 46432,
+   "est_tokens": 11612,
+   "calibrated_tokens": 11768,
+   "chars_per_token_recorded": 3.946,
+   "raw_pages": [
+    "clues/c03.md",
+    "evidence/e03.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035205,
+   "notes": []
+  },
+  {
+   "state": 10,
+   "k": "4",
+   "k_effective": 4,
+   "mode": "recency",
+   "n_messages": 11,
+   "chars": 90462,
+   "est_tokens": 22623,
+   "calibrated_tokens": 22926,
+   "chars_per_token_recorded": 3.946,
+   "raw_pages": [
+    "clues/c02.md",
+    "evidence/e02.md",
+    "clues/c03.md",
+    "evidence/e03.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.068238,
+   "notes": []
+  },
+  {
+   "state": 10,
+   "k": "all",
+   "k_effective": 7,
+   "mode": "recency",
+   "n_messages": 17,
+   "chars": 135445,
+   "est_tokens": 33874,
+   "calibrated_tokens": 34327,
+   "chars_per_token_recorded": 3.946,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md",
+    "clues/c03.md",
+    "evidence/e03.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.101991,
+   "notes": []
+  },
+  {
+   "state": 13,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 25446,
+   "est_tokens": 6364,
+   "calibrated_tokens": 6479,
+   "chars_per_token_recorded": 3.927,
+   "raw_pages": [
+    "evidence/e04.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.019461,
+   "notes": []
+  },
+  {
+   "state": 13,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 46588,
+   "est_tokens": 11651,
+   "calibrated_tokens": 11862,
+   "chars_per_token_recorded": 3.927,
+   "raw_pages": [
+    "clues/c04.md",
+    "evidence/e04.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035322,
+   "notes": []
+  },
+  {
+   "state": 13,
+   "k": "4",
+   "k_effective": 4,
+   "mode": "recency",
+   "n_messages": 11,
+   "chars": 90618,
+   "est_tokens": 22662,
+   "calibrated_tokens": 23073,
+   "chars_per_token_recorded": 3.927,
+   "raw_pages": [
+    "clues/c03.md",
+    "evidence/e03.md",
+    "clues/c04.md",
+    "evidence/e04.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.06835499999999999,
+   "notes": []
+  },
+  {
+   "state": 13,
+   "k": "all",
+   "k_effective": 9,
+   "mode": "recency",
+   "n_messages": 21,
+   "chars": 179631,
+   "est_tokens": 44924,
+   "calibrated_tokens": 45737,
+   "chars_per_token_recorded": 3.927,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md",
+    "clues/c03.md",
+    "evidence/e03.md",
+    "clues/c04.md",
+    "evidence/e04.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.13514099999999998,
+   "notes": []
+  },
+  {
+   "state": 16,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 25608,
+   "est_tokens": 6404,
+   "calibrated_tokens": 6552,
+   "chars_per_token_recorded": 3.909,
+   "raw_pages": [
+    "evidence/e05.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.019581,
+   "notes": []
+  },
+  {
+   "state": 16,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 46750,
+   "est_tokens": 11691,
+   "calibrated_tokens": 11961,
+   "chars_per_token_recorded": 3.909,
+   "raw_pages": [
+    "clues/c05.md",
+    "evidence/e05.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035442,
+   "notes": []
+  },
+  {
+   "state": 16,
+   "k": "4",
+   "k_effective": 4,
+   "mode": "recency",
+   "n_messages": 11,
+   "chars": 90780,
+   "est_tokens": 22702,
+   "calibrated_tokens": 23226,
+   "chars_per_token_recorded": 3.909,
+   "raw_pages": [
+    "clues/c04.md",
+    "evidence/e04.md",
+    "clues/c05.md",
+    "evidence/e05.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.068475,
+   "notes": []
+  },
+  {
+   "state": 16,
+   "k": "all",
+   "k_effective": 11,
+   "mode": "recency",
+   "n_messages": 25,
+   "chars": 223823,
+   "est_tokens": 55975,
+   "calibrated_tokens": 57265,
+   "chars_per_token_recorded": 3.909,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md",
+    "clues/c03.md",
+    "evidence/e03.md",
+    "clues/c04.md",
+    "evidence/e04.md",
+    "clues/c05.md",
+    "evidence/e05.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.168294,
+   "notes": []
+  },
+  {
+   "state": 19,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 25770,
+   "est_tokens": 6445,
+   "calibrated_tokens": 6630,
+   "chars_per_token_recorded": 3.887,
+   "raw_pages": [
+    "evidence/e06.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.019704000000000003,
+   "notes": []
+  },
+  {
+   "state": 19,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 46912,
+   "est_tokens": 11732,
+   "calibrated_tokens": 12069,
+   "chars_per_token_recorded": 3.887,
+   "raw_pages": [
+    "clues/c06.md",
+    "evidence/e06.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035565,
+   "notes": []
+  },
+  {
+   "state": 19,
+   "k": "4",
+   "k_effective": 4,
+   "mode": "recency",
+   "n_messages": 11,
+   "chars": 90942,
+   "est_tokens": 22743,
+   "calibrated_tokens": 23397,
+   "chars_per_token_recorded": 3.887,
+   "raw_pages": [
+    "clues/c05.md",
+    "evidence/e05.md",
+    "clues/c06.md",
+    "evidence/e06.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.06859799999999999,
+   "notes": []
+  },
+  {
+   "state": 19,
+   "k": "all",
+   "k_effective": 13,
+   "mode": "recency",
+   "n_messages": 29,
+   "chars": 268015,
+   "est_tokens": 67027,
+   "calibrated_tokens": 68954,
+   "chars_per_token_recorded": 3.887,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md",
+    "clues/c03.md",
+    "evidence/e03.md",
+    "clues/c04.md",
+    "evidence/e04.md",
+    "clues/c05.md",
+    "evidence/e05.md",
+    "clues/c06.md",
+    "evidence/e06.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.20145,
+   "notes": []
+  },
+  {
+   "state": 22,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 25932,
+   "est_tokens": 6485,
+   "calibrated_tokens": 6709,
+   "chars_per_token_recorded": 3.865,
+   "raw_pages": [
+    "evidence/e07.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.019824,
+   "notes": []
+  },
+  {
+   "state": 22,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 47074,
+   "est_tokens": 11772,
+   "calibrated_tokens": 12178,
+   "chars_per_token_recorded": 3.865,
+   "raw_pages": [
+    "clues/c07.md",
+    "evidence/e07.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035685,
+   "notes": []
+  },
+  {
+   "state": 22,
+   "k": "4",
+   "k_effective": 4,
+   "mode": "recency",
+   "n_messages": 11,
+   "chars": 91104,
+   "est_tokens": 22783,
+   "calibrated_tokens": 23569,
+   "chars_per_token_recorded": 3.865,
+   "raw_pages": [
+    "clues/c06.md",
+    "evidence/e06.md",
+    "clues/c07.md",
+    "evidence/e07.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.06871799999999999,
+   "notes": []
+  },
+  {
+   "state": 22,
+   "k": "all",
+   "k_effective": 15,
+   "mode": "recency",
+   "n_messages": 33,
+   "chars": 312207,
+   "est_tokens": 78078,
+   "calibrated_tokens": 80768,
+   "chars_per_token_recorded": 3.865,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md",
+    "clues/c03.md",
+    "evidence/e03.md",
+    "clues/c04.md",
+    "evidence/e04.md",
+    "clues/c05.md",
+    "evidence/e05.md",
+    "clues/c06.md",
+    "evidence/e06.md",
+    "clues/c07.md",
+    "evidence/e07.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.234603,
+   "notes": []
+  },
+  {
+   "state": 25,
+   "k": "1",
+   "k_effective": 1,
+   "mode": "recency",
+   "n_messages": 5,
+   "chars": 26094,
+   "est_tokens": 6526,
+   "calibrated_tokens": 6790,
+   "chars_per_token_recorded": 3.843,
+   "raw_pages": [
+    "evidence/e08.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.019947,
+   "notes": []
+  },
+  {
+   "state": 25,
+   "k": "2",
+   "k_effective": 2,
+   "mode": "recency",
+   "n_messages": 7,
+   "chars": 47236,
+   "est_tokens": 11813,
+   "calibrated_tokens": 12292,
+   "chars_per_token_recorded": 3.843,
+   "raw_pages": [
+    "clues/c08.md",
+    "evidence/e08.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.035808000000000006,
+   "notes": []
+  },
+  {
+   "state": 25,
+   "k": "4",
+   "k_effective": 4,
+   "mode": "recency",
+   "n_messages": 11,
+   "chars": 91266,
+   "est_tokens": 22824,
+   "calibrated_tokens": 23750,
+   "chars_per_token_recorded": 3.843,
+   "raw_pages": [
+    "clues/c07.md",
+    "evidence/e07.md",
+    "clues/c08.md",
+    "evidence/e08.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.068841,
+   "notes": []
+  },
+  {
+   "state": 25,
+   "k": "all",
+   "k_effective": 17,
+   "mode": "recency",
+   "n_messages": 37,
+   "chars": 356399,
+   "est_tokens": 89130,
+   "calibrated_tokens": 92744,
+   "chars_per_token_recorded": 3.843,
+   "raw_pages": [
+    "questions.md",
+    "clues/c01.md",
+    "evidence/e01.md",
+    "clues/c02.md",
+    "evidence/e02.md",
+    "clues/c03.md",
+    "evidence/e03.md",
+    "clues/c04.md",
+    "evidence/e04.md",
+    "clues/c05.md",
+    "evidence/e05.md",
+    "clues/c06.md",
+    "evidence/e06.md",
+    "clues/c07.md",
+    "evidence/e07.md",
+    "clues/c08.md",
+    "evidence/e08.md"
+   ],
+   "kept_actions": [],
+   "usd_est_n": 0.267759,
+   "notes": []
+  }
+ ],
+ "dry_run_usd_total": 2.1677909999999994,
+ "dry_run_calls_total": 320,
+ "dry_run_per_k": {
+  "1": {
+   "mean_chars": 25519.0,
+   "mean_est_tokens": 6382.125,
+   "usd": 0.15612299999999998,
+   "cells": 8
+  },
+  "2": {
+   "mean_chars": 46661.0,
+   "mean_est_tokens": 11669.125,
+   "usd": 0.283011,
+   "cells": 8
+  },
+  "4": {
+   "mean_chars": 85306.375,
+   "mean_est_tokens": 21333.75,
+   "usd": 0.514962,
+   "cells": 8
+  },
+  "all": {
+   "mean_chars": 201719.0,
+   "mean_est_tokens": 50447.625,
+   "usd": 1.213695,
+   "cells": 8
+  }
+ },
+ "dry_run": true
+}

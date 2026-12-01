@@ -1,0 +1,168 @@
+{
+  "task_id": "T31",
+  "condition": "C4N",
+  "seed": 0,
+  "success": false,
+  "reason": "verify_failed",
+  "steps": 22,
+  "peak_tokens": 45541,
+  "agent_prompt_tokens": 383442,
+  "agent_completion_tokens": 0,
+  "compressor_prompt_tokens": 16004,
+  "compressor_completion_tokens": 823,
+  "total_tokens": 400269,
+  "wall_s": 102.71,
+  "compact_events": [
+    {
+      "reason": "neural_harvest",
+      "n": 2,
+      "path": "clues/c01.md"
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 2,
+      "path": "evidence/e01.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 3,
+      "path": "clues/c02.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 1,
+      "path": "evidence/e02.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 3,
+      "path": "clues/c03.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 2,
+      "path": "clues/c05.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 2,
+      "path": "clues/c06.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 3,
+      "path": "clues/c07.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    }
+  ],
+  "slots": {
+    "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+    "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+    "rules": "Oracle uses only compacted context for the final write.",
+    "paths_ids": [
+      "Q1-next",
+      "Q1-query",
+      "Q3-NEXT",
+      "Q3-query",
+      "Q5_next",
+      "Q5_query",
+      "Q7_next",
+      "Q7_query",
+      "QUESTION_ID",
+      "c03",
+      "c07",
+      "clue-file",
+      "clue-for",
+      "clue_file",
+      "next",
+      "next_file",
+      "query",
+      "question_id"
+    ],
+    "critical_ids": [
+      "Q1",
+      "Q2",
+      "What is the capital city of Australia?",
+      "Which chemical element has atomic number 79?",
+      "Who painted Guernica in 1937?",
+      "Who wrote the 1818 novel Frankenstein? (person name)",
+      "clues/c02.md",
+      "clues/c03.md",
+      "clues/c06.md",
+      "clues/c07.md",
+      "evidence/e01.md",
+      "evidence/e02.md",
+      "evidence/e03.md",
+      "evidence/e05.md",
+      "evidence/e06.md",
+      "evidence/e07.md"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "Q1-query:Who wrote the 1818 novel Frankenstein? (person name)",
+      "Q1-next:evidence/e01.md",
+      "question_id:Q1",
+      "query:Who wrote the 1818 novel Frankenstein? (person name)",
+      "clue-file:clues/c02.md",
+      "clue-for:Q2",
+      "next:evidence/e02.md",
+      "QUESTION_ID:Q2",
+      "c03:clues/c03.md",
+      "Q3-query:What is the capital city of Australia?",
+      "Q3-NEXT:evidence/e03.md",
+      "Q5_next:evidence/e05.md",
+      "Q5_query:Which chemical element has atomic number 79?",
+      "clue_file:clues/c06.md",
+      "next_file:evidence/e06.md",
+      "c07:clues/c07.md",
+      "Q7_query:Who painted Guernica in 1937?",
+      "Q7_next:evidence/e07.md"
+    ]
+  },
+  "verify_stdout": "Q1 pred='' gold='Mary Shelley' em=False\nQ2 pred='' gold='1969' em=False\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=0.750 F1=0.750 hits=6/8\nFAIL not all eight\n",
+  "model": "oracle-script",
+  "tool_trace": [],
+  "backend": "oracle",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C4N_oracle_s0_20260816T161352Z"
+}

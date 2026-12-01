@@ -1,0 +1,35 @@
+[
+  {
+    "task_id": "T22",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 28983,
+    "agent_prompt_tokens": 133873,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 133873,
+    "wall_s": 4.61,
+    "compact_events": [],
+    "slots": {
+      "goal": "Set RATES in target.py to the eight authoritative RATE_Rnn constants from refs/r01..r08 in order so pytest is green.",
+      "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "..                                                                       [100%]\n2 passed in 0.60s\n\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C0_oracle_s0_20260910T080023Z"
+  }
+]

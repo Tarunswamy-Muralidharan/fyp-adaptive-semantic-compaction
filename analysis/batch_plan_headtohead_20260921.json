@@ -1,0 +1,125 @@
+{
+  "_note": "2026-09-21 Amendment 2 head-to-head only: the C3 threshold summariser on T22/T30C/T31C/T32C/T23 plus a same-session T22 C4_consts_visited replicate of the certificate arm. Same model (codestral-latest), same prompt (v2 + tool shim), same watchdog (300k) and the same token accounting on both sides, with the compressor's own tokens billed to the policy. Decides P15. Authorised by the student 2026-09-21.",
+  "cells": [
+    {
+      "id": "T22_C3",
+      "task": "T22",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T30C_C3",
+      "task": "T30C",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T31C_C3",
+      "task": "T31C",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T32C_C3",
+      "task": "T32C",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T23_C3",
+      "task": "T23",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "condition": "C3"
+    },
+    {
+      "id": "T22_C4cv",
+      "task": "T22",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000,
+      "arm": "C4_consts_visited"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "task_id": "T31",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "llm_error:APIConnectionError:Connection error.",
+    "steps": 9,
+    "peak_tokens": 42945,
+    "agent_prompt_tokens": 119141,
+    "agent_completion_tokens": 611,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 119752,
+    "wall_s": 1542.47,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": []
+    },
+    "verify_stdout": "FAIL missing answers.json\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C4_llm_s0_20260815T122131Z"
+  }
+]

@@ -1,0 +1,100 @@
+# Per-model config: anthropic/claude-haiku-4.5 via OpenRouter (Track A'/D' minimum tier; Track C' frontier-knee branch, full tier).
+# Copy of configs/default.yaml with ONLY the model block changed, plus a
+# model_notes block (informational; no code path reads it) and a price placeholder.
+# Written 2026-09-18 (Week-1 item, FOUR_TRACK_PROGRAM_20260918.md). Do not edit
+# default.yaml; select this file with ASCC_CONFIG (see configs/README_models.md).
+# All conditions share the same model / caps.
+
+run:
+  seed: 0
+  condition: C0   # C0 | C1 | C2 | C3 | C4
+  notes: "phase0-skeleton"
+
+model:
+  provider: openrouter
+  snapshot: anthropic/claude-haiku-4.5   # OpenRouter id; extended thinking is off unless requested, keep it off
+  base_url: https://openrouter.ai/api/v1  # key: OPENROUTER_API_KEY from .env (LLMClient.from_config picks it by host)
+  temperature: 0.0
+  max_tokens: 1024                       # thinking disabled, so the non-reasoning call shape applies (1024, not 4096)
+  extra_body:
+    usage: {include: true}               # usage.cost + prompt_tokens_details.cached_tokens (only non-zero once cache_control breakpoints are sent)
+    reasoning: {exclude: true}           # from_config already sends this for openrouter hosts; stated here so the artifact carries it
+
+model_notes:
+  family: claude-haiku-4.5
+  tier: minimum
+  prompt: v2                             # REQUIRED: ASCC_PROMPT=v2 everywhere
+  tool_shim: required                    # REQUIRED: ASCC_TOOL_SHIM=1 everywhere (native tool calls expected; shim stays on for parity)
+  reasoning_tokens: none-when-disabled   # PONG probe must show 0 reasoning tokens; if thinking is forced on by the router, drop to the 4096/effort-minimal shape and re-classify
+  usage_fields: "usage.cost; cached_tokens only with cache_control breakpoints (no automatic caching on Anthropic)"
+  known_quirks:
+    - "No automatic prompt caching: the dollar column equals list price unless the env-gated cache_control transport (Track C' correction 8) is on; the cached-USD comparison in Track A' P-table is therefore list-price for this family and says so."
+    - "Anthropic rejects temperature together with top_p on some routes; send temperature only (harness/llm.py sends no top_p)."
+    - "Tool-use turns must be followed by tool results for every tool_call id; parallel tool calls in one turn are normal and are billed once (trace pt duplication note in Track D' correction 6)."
+    - "System prompt is sent as a system message; OpenRouter maps it to Anthropic's system field. Consecutive user messages are merged by harness/llm.py (harmless here)."
+  price_usd_per_million:
+    input: null                          # PLACEHOLDER: fill from analysis/price_ledger.json (Week 1), never from memory
+    output: null                         # PLACEHOLDER
+    cached_input: null                   # PLACEHOLDER (cache read / cache write rates differ; record both)
+    source: "PLACEHOLDER: OpenRouter model page URL + fetch date"
+  status: not-yet-smoked                 # Week-1 gate: one T31C C0 with parsed tool calls; ledger within 10% of the dashboard
+
+caps:
+  max_steps: 80
+  max_tokens_episode: 2000000   # agent + compressor; hard kill
+  tokenizer: vendor_usage      # vendor_usage | local_tiktoken
+
+logging:
+  trajectory_dir: trajectories/
+  log_tokens_in: true
+  log_tokens_out: true
+  log_compressor_tokens: true
+  log_peak_tokens: true
+
+# C1
+window:
+  k: 8
+
+# C2
+schedule:
+  every_n_turns: 6
+
+# C3 (ACON-like history threshold)
+threshold:
+  T_hist: 4096
+  T_obs: 1024          # unused until we add obs-only compression
+
+# C4
+adaptive:
+  B_mild: 3000
+  B_strong: 5000
+  theta: 500
+  progress_events: true
+  slots_enabled: true   # Phase 4 ablation: set false
+  ingest_clip: true     # observation masking after harvest
+  ingest_chars: 1600    # extractive keep budget per old dump
+  k_raw: 2              # last N tool dumps stay raw
+  llm_strong: false     # LLM summary off; JetBrains found masking cheaper
+
+protected_slots:
+  - goal
+  - acceptance
+  - rules
+  - paths_ids
+  - last_error
+  - plan_status
+
+# C5 / C6 off until Phase 3+
+optional:
+  agentdiet:
+    enabled: false
+    a: 2
+    b: 1
+    theta: 500
+  llmlingua2:
+    enabled: false
+
+compressor:
+  # Same snapshot as model unless an ablation is pre-registered.
+  snapshot: inherit
+  prompt_id: generic_v0

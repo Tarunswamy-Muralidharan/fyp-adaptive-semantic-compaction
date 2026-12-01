@@ -1,0 +1,223 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C4N",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 22,
+    "peak_tokens": 19663,
+    "agent_prompt_tokens": 200055,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 24789,
+    "compressor_completion_tokens": 898,
+    "total_tokens": 225742,
+    "wall_s": 142.24,
+    "compact_events": [
+      {
+        "reason": "neural_harvest",
+        "n": 1,
+        "path": "packets/p01.md"
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 4,
+        "path": "packets/p02.md"
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 1,
+        "path": "packets/p03.md"
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 7,
+        "path": "packets/p04.md"
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 1,
+        "path": "packets/p05.md"
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 1,
+        "path": "packets/p06.md"
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 8,
+        "path": "packets/p07.md"
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 1,
+        "path": "packets/p08.md"
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 1,
+        "path": "packets/p09.md"
+      },
+      {
+        "reason": "neural_harvest",
+        "n": 1,
+        "path": "packets/p10.md"
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "2MDP",
+        "3USA",
+        "437V",
+        "5ALG",
+        "6HZ3",
+        "7QEN",
+        "SV5X",
+        "T4JJ",
+        "UBX5",
+        "VJCQ",
+        "WRRB",
+        "XY6W",
+        "Y7KH",
+        "harbor",
+        "next_packet",
+        "p01",
+        "p02",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "packet",
+        "status"
+      ],
+      "critical_ids": [
+        "2MDP",
+        "3USA",
+        "437V",
+        "5ALG",
+        "6HZ3",
+        "7QEN",
+        "Cobalt",
+        "Redhook",
+        "SV5X",
+        "T4JJ",
+        "UBX5",
+        "VJCQ",
+        "WRRB",
+        "XY6W",
+        "Y7KH",
+        "open",
+        "p02",
+        "p02.md",
+        "p03",
+        "p03.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p10.md",
+        "p11.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01:p02.md",
+        "p02:p02",
+        "next_packet:p03.md",
+        "harbor:Redhook",
+        "status:open",
+        "packet:p03",
+        "p04:Cobalt",
+        "2MDP:2MDP",
+        "3USA:3USA",
+        "437V:437V",
+        "5ALG:5ALG",
+        "6HZ3:6HZ3",
+        "7QEN:7QEN",
+        "p05:p06.md",
+        "p06:p07.md",
+        "p07:p08.md",
+        "SV5X:SV5X",
+        "T4JJ:T4JJ",
+        "UBX5:UBX5",
+        "VJCQ:VJCQ",
+        "WRRB:WRRB",
+        "XY6W:XY6W",
+        "Y7KH:Y7KH",
+        "p08:open",
+        "p09:p10.md",
+        "p10:p11.md"
+      ]
+    },
+    "verify_stdout": "FAIL ticket '6UQEM3GS' != '7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS'\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4N_oracle_s0_20260816T170821Z"
+  }
+]

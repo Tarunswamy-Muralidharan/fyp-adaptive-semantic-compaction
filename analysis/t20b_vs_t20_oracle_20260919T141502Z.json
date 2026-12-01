@@ -1,0 +1,104 @@
+{
+ "stamp": "20260919T141502Z",
+ "note": "T20B = T20 with workspace/gold.txt removed; every other workspace file is byte-identical (analysis/t20b_build_check_20260919T141126Z.json). The only observation that changes is list_dir '.', which loses the line 'FILE gold.txt 50'. Oracle script and finalizer mirror T20's.",
+ "sources": {
+  "T20B_matrix": "matrix_oracle_20260919T141211Z.json",
+  "T20_matrix_today": "matrix_oracle_20260919T141310Z.json",
+  "T20B_knob": "knob_sweep_20260919T141214Z.json",
+  "T20_knob_today": "knob_sweep_20260919T135942Z.json",
+  "T20_knob_recorded": "knob_sweep_20260918T141904Z.json"
+ },
+ "cells": {
+  "C0": {
+   "T20B": {
+    "success": true,
+    "peak_tokens": 85034,
+    "total_tokens": 738307,
+    "steps": 22,
+    "reason": "verified",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20B_C0_oracle_s0_20260919T141210Z"
+   },
+   "T20": {
+    "success": true,
+    "peak_tokens": 85039,
+    "total_tokens": 738412,
+    "steps": 22,
+    "reason": "verified",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C0_oracle_s0_20260919T141309Z"
+   },
+   "delta_T20B_minus_T20": {
+    "peak_tokens": -5,
+    "total_tokens": -105,
+    "steps": 0,
+    "same_success": true
+   }
+  },
+  "C1": {
+   "T20B": {
+    "success": false,
+    "peak_tokens": 45156,
+    "total_tokens": 544436,
+    "steps": 22,
+    "reason": "verify_failed",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20B_C1_oracle_s0_20260919T141210Z"
+   },
+   "T20": {
+    "success": false,
+    "peak_tokens": 45156,
+    "total_tokens": 544476,
+    "steps": 22,
+    "reason": "verify_failed",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C1_oracle_s0_20260919T141309Z"
+   },
+   "delta_T20B_minus_T20": {
+    "peak_tokens": 0,
+    "total_tokens": -40,
+    "steps": 0,
+    "same_success": true
+   }
+  },
+  "A0_baseline(C4)": {
+   "T20B": {
+    "success": true,
+    "peak_tokens": 13663,
+    "total_tokens": 181846,
+    "steps": 22,
+    "reason": "verified",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20B_C4_oracle_s0_20260919T141213Z"
+   },
+   "T20": {
+    "success": true,
+    "peak_tokens": 13668,
+    "total_tokens": 181951,
+    "steps": 22,
+    "reason": "verified",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_oracle_s0_20260919T135929Z"
+   },
+   "T20_recorded_20260918": {
+    "success": true,
+    "peak_tokens": 13668,
+    "total_tokens": 181951,
+    "steps": 22,
+    "reason": "verified",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_oracle_s0_20260918T141850Z"
+   },
+   "delta_T20B_minus_T20": {
+    "peak_tokens": -5,
+    "total_tokens": -105,
+    "steps": 0,
+    "same_success": true
+   }
+  }
+ },
+ "list_dir_root": {
+  "T20": {
+   "list_dir_root": "DIR  brief 0\nDIR  decoy 0\nDIR  packets 0\nFILE gold.txt 50",
+   "est_tokens": 15
+  },
+  "T20B": {
+   "list_dir_root": "DIR  brief 0\nDIR  decoy 0\nDIR  packets 0",
+   "est_tokens": 10
+  },
+  "delta_est_tokens_T20B_minus_T20": -5
+ }
+}

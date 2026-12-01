@@ -1,0 +1,103 @@
+{
+  "task_id": "T30C",
+  "condition": "C4",
+  "seed": 0,
+  "success": true,
+  "reason": "verified",
+  "steps": 14,
+  "peak_tokens": 10332,
+  "agent_prompt_tokens": 78388,
+  "agent_completion_tokens": 0,
+  "compressor_prompt_tokens": 0,
+  "compressor_completion_tokens": 0,
+  "total_tokens": 78388,
+  "wall_s": 0.5,
+  "compact_events": [
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    }
+  ],
+  "slots": {
+    "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+    "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+    "rules": "Oracle uses only compacted context for the final write.",
+    "paths_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8"
+    ],
+    "critical_ids": [
+      "BQ8J1S",
+      "FL6H3P",
+      "HN5T8C",
+      "KX7R4M",
+      "MT4V7E",
+      "PV2Q9L",
+      "RD9K2N",
+      "ZW3G6D"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "Q1:KX7R4M",
+      "Q2:PV2Q9L",
+      "Q3:HN5T8C",
+      "Q4:ZW3G6D",
+      "Q5:BQ8J1S",
+      "Q6:MT4V7E",
+      "Q7:RD9K2N",
+      "Q8:FL6H3P"
+    ],
+    "visited": []
+  },
+  "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+  "model": "oracle-script",
+  "tool_trace": [],
+  "peak_api": 0,
+  "peak_est": 0,
+  "cost_usd_total": null,
+  "cached_tokens_total": 0,
+  "reasoning_tokens_total": 0,
+  "provider": "",
+  "usage_calls": 0,
+  "backend": "oracle",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30C_C4_oracle_s0_20261021T093606Z"
+}

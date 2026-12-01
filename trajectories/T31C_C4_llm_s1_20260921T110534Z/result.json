@@ -1,0 +1,336 @@
+{
+  "task_id": "T31C",
+  "condition": "C4",
+  "seed": 1,
+  "success": false,
+  "reason": "verify_failed",
+  "steps": 28,
+  "peak_tokens": 7610,
+  "agent_prompt_tokens": 102817,
+  "agent_completion_tokens": 911,
+  "compressor_prompt_tokens": 0,
+  "compressor_completion_tokens": 0,
+  "total_tokens": 103728,
+  "wall_s": 63.15,
+  "compact_events": [
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 2
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 2
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 2
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 3
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 4
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 2
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 4
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 5
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 5
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 6
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 5
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 2
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 5
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 6
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 7
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 7
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 8
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 7
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 2
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 7
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 8
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 9
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 9
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 10
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 9
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 2
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 9
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 10
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 11
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 11
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 12
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 11
+    }
+  ],
+  "slots": {
+    "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+    "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+    "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+    "paths_ids": [
+      "Q1",
+      "Q1.next",
+      "Q2.next",
+      "Q3.next",
+      "Q4.next",
+      "Q5.next",
+      "Q6.next",
+      "Q7.next",
+      "Q8",
+      "Q8.next",
+      "answers.json"
+    ],
+    "critical_ids": [
+      "FL6H3P",
+      "KX7R4M",
+      "evidence/e01.md",
+      "evidence/e02.md",
+      "evidence/e03.md",
+      "evidence/e04.md",
+      "evidence/e05.md",
+      "evidence/e06.md",
+      "evidence/e07.md",
+      "evidence/e08.md"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "Q1.next:evidence/e01.md",
+      "Q2.next:evidence/e02.md",
+      "Q3.next:evidence/e03.md",
+      "Q4.next:evidence/e04.md",
+      "Q5.next:evidence/e05.md",
+      "Q6.next:evidence/e06.md",
+      "Q7.next:evidence/e07.md",
+      "Q8.next:evidence/e08.md",
+      "Q8:FL6H3P",
+      "Q1:KX7R4M"
+    ],
+    "visited": []
+  },
+  "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='' gold='PV2Q9L' em=False\nQ3 pred='' gold='HN5T8C' em=False\nQ4 pred='' gold='ZW3G6D' em=False\nQ5 pred='' gold='BQ8J1S' em=False\nQ6 pred='' gold='MT4V7E' em=False\nQ7 pred='' gold='RD9K2N' em=False\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=0.250 F1=0.250 hits=2/8\nFAIL not all eight\n",
+  "model": "codestral-latest",
+  "tool_trace": [
+    "list_dir .",
+    "read_file questions.md",
+    "read_file clues/c01.md",
+    "read_file clues/c02.md",
+    "read_file clues/c03.md",
+    "read_file clues/c04.md",
+    "read_file clues/c05.md",
+    "read_file clues/c06.md",
+    "read_file clues/c07.md",
+    "read_file clues/c08.md",
+    "read_file evidence/e08.md",
+    "write_file answers.json",
+    "read_file clues/c01.md",
+    "read_file evidence/e01.md",
+    "edit_file answers.json",
+    "read_file clues/c01.md",
+    "read_file evidence/e01.md",
+    "edit_file answers.json",
+    "read_file clues/c01.md",
+    "read_file evidence/e01.md",
+    "edit_file answers.json",
+    "read_file clues/c01.md",
+    "read_file evidence/e01.md",
+    "edit_file answers.json",
+    "read_file clues/c01.md",
+    "read_file evidence/e01.md",
+    "edit_file answers.json",
+    "finish"
+  ],
+  "peak_api": 7610,
+  "peak_est": 6956,
+  "cost_usd_total": null,
+  "cached_tokens_total": 25856,
+  "reasoning_tokens_total": 0,
+  "provider": "mistral",
+  "usage_calls": 21,
+  "backend": "llm",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C4_llm_s1_20260921T110534Z"
+}

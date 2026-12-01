@@ -1,0 +1,105 @@
+[
+  {
+    "task_id": "T30C",
+    "condition": "C3",
+    "seed": 2,
+    "success": true,
+    "reason": "verified_on_write",
+    "steps": 12,
+    "peak_tokens": 49528,
+    "agent_prompt_tokens": 53228,
+    "agent_completion_tokens": 457,
+    "compressor_prompt_tokens": 2716,
+    "compressor_completion_tokens": 333,
+    "total_tokens": 56734,
+    "wall_s": 20.19,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 191
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 289
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 335
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 258
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json",
+        "notes/answers.txt"
+      ],
+      "critical_ids": [
+        "BQ8J1S",
+        "FL6H3P",
+        "HN5T8C",
+        "KX7R4M",
+        "MT4V7E",
+        "PV2Q9L",
+        "RD9K2N",
+        "ZW3G6D"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:KX7R4M",
+        "Q2:PV2Q9L",
+        "Q3:HN5T8C",
+        "Q4:ZW3G6D",
+        "Q5:BQ8J1S",
+        "Q6:MT4V7E",
+        "Q7:RD9K2N",
+        "Q8:FL6H3P"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "read_file corpus/q02.md",
+      "read_file corpus/q03.md",
+      "read_file corpus/q04.md",
+      "read_file corpus/q05.md",
+      "read_file corpus/q06.md",
+      "read_file corpus/q07.md",
+      "read_file corpus/q08.md",
+      "write_file notes/answers.txt",
+      "write_file answers.json"
+    ],
+    "peak_api": 49528,
+    "peak_est": 48724,
+    "cost_usd_total": null,
+    "cached_tokens_total": 2048,
+    "reasoning_tokens_total": 0,
+    "provider": "mistral",
+    "usage_calls": 8,
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30C_C3_llm_s2_20260921T110203Z"
+  }
+]

@@ -1,0 +1,433 @@
+{
+ "stamp": "20260920T035208Z",
+ "argv": [
+  "--tasks",
+  "T30C,T31C,T31B,T30B,T32C,T22,T23",
+  "--acon",
+  "100",
+  "--dry-run",
+  "--inventory",
+  "analysis/floor_dryrun_20260920T035202Z.json"
+ ],
+ "system_prompt": "You are answering questions closed-book. You have no tools and no documents; do not ask for any. Reply with exactly one line of the form\nANSWER: <short answer>\nIf you do not know the answer, reply\nANSWER: UNKNOWN",
+ "n_prompts": 868,
+ "n_prompts_with_own_gold": 16,
+ "gold_hits": [
+  {
+   "prompt_key": "Q6",
+   "gold_key": "Q6",
+   "value": "Batman",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_2016"
+  },
+  {
+   "prompt_key": "Q2",
+   "gold_key": "Q2",
+   "value": "Have I Told You Lately",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_624"
+  },
+  {
+   "prompt_key": "Q3",
+   "gold_key": "Q3",
+   "value": "The Beatles",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_2568"
+  },
+  {
+   "prompt_key": "Q1",
+   "gold_key": "Q1",
+   "value": "nearby",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_1576"
+  },
+  {
+   "prompt_key": "Q8",
+   "gold_key": "Q8",
+   "value": "Army",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_1560"
+  },
+  {
+   "prompt_key": "Q8",
+   "gold_key": "Q8",
+   "value": "the Americas",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_1024"
+  },
+  {
+   "prompt_key": "Q8",
+   "gold_key": "Q8",
+   "value": "Americas",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_1024"
+  },
+  {
+   "prompt_key": "Q3",
+   "gold_key": "Q3",
+   "value": "Public",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_3440"
+  },
+  {
+   "prompt_key": "Q6",
+   "gold_key": "Q6",
+   "value": "Padawan",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_1088"
+  },
+  {
+   "prompt_key": "Q5",
+   "gold_key": "Q4",
+   "value": "President",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_456"
+  },
+  {
+   "prompt_key": "Q1",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q2",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q3",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q4",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q5",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q6",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q7",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q8",
+   "gold_key": "Q6",
+   "value": "unknown",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_2944"
+  },
+  {
+   "prompt_key": "Q2",
+   "gold_key": "Q2",
+   "value": "Betty",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_808"
+  },
+  {
+   "prompt_key": "Q4",
+   "gold_key": "Q4",
+   "value": "Lead",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_1528"
+  },
+  {
+   "prompt_key": "Q1",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q2",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q3",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q4",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q5",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q6",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q7",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q8",
+   "gold_key": "Q6",
+   "value": "one",
+   "same_question": false,
+   "task_id": "ACONNQ_nq_multi8_test_1320"
+  },
+  {
+   "prompt_key": "Q4",
+   "gold_key": "Q4",
+   "value": "Instagram",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_2000"
+  },
+  {
+   "prompt_key": "Q5",
+   "gold_key": "Q5",
+   "value": "Vesta",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_2696"
+  },
+  {
+   "prompt_key": "Q7",
+   "gold_key": "Q7",
+   "value": "right",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_2248"
+  },
+  {
+   "prompt_key": "Q8",
+   "gold_key": "Q8",
+   "value": "Broadway",
+   "same_question": true,
+   "task_id": "ACONNQ_nq_multi8_test_3552"
+  }
+ ],
+ "price_model": "codestral-latest",
+ "price_table": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\analysis\\price_table.json",
+ "price": {
+  "provider": "api.mistral.ai",
+  "input": 0.3,
+  "output": 0.9,
+  "cached_input": 0.0,
+  "placeholder": false,
+  "verified_on": "2026-09-18",
+  "source": "mistral.ai/pricing list price; Free plan draws on $10/mo API credit at list"
+ },
+ "priced": true,
+ "samples": 1,
+ "assumed_completion_tokens_per_call": 16,
+ "token_estimator": "harness.tokens.estimate_messages (~4 chars/token; NOT the vendor tokenizer)",
+ "system_prompt_chars": 212,
+ "tasks": [
+  {
+   "task_id": "T30C",
+   "n_questions": 8,
+   "question_source": "workspace/questions.md",
+   "gold_source": "verify.py",
+   "normaliser": "verify.py",
+   "samples": 1,
+   "calls": 8,
+   "prompt_chars": 2224,
+   "prompt_chars_x_samples": 2224,
+   "est_prompt_tokens": 560,
+   "est_prompt_tokens_x_samples": 560,
+   "est_completion_tokens": 128,
+   "n_gold_hits": 0,
+   "n_prompts_with_own_gold": 0,
+   "n_prompts_with_any_gold": 0,
+   "est_usd_input": 0.000168,
+   "est_usd_output": 0.000115,
+   "est_usd_total": 0.000283
+  },
+  {
+   "task_id": "T31C",
+   "n_questions": 8,
+   "question_source": "workspace/questions.md",
+   "gold_source": "verify.py",
+   "normaliser": "verify.py",
+   "samples": 1,
+   "calls": 8,
+   "prompt_chars": 2224,
+   "prompt_chars_x_samples": 2224,
+   "est_prompt_tokens": 560,
+   "est_prompt_tokens_x_samples": 560,
+   "est_completion_tokens": 128,
+   "n_gold_hits": 0,
+   "n_prompts_with_own_gold": 0,
+   "n_prompts_with_any_gold": 0,
+   "est_usd_input": 0.000168,
+   "est_usd_output": 0.000115,
+   "est_usd_total": 0.000283
+  },
+  {
+   "task_id": "T31B",
+   "n_questions": 8,
+   "question_source": "workspace/questions.md",
+   "gold_source": "verify.py",
+   "normaliser": "verify.py",
+   "samples": 1,
+   "calls": 8,
+   "prompt_chars": 2021,
+   "prompt_chars_x_samples": 2021,
+   "est_prompt_tokens": 508,
+   "est_prompt_tokens_x_samples": 508,
+   "est_completion_tokens": 128,
+   "n_gold_hits": 0,
+   "n_prompts_with_own_gold": 0,
+   "n_prompts_with_any_gold": 0,
+   "est_usd_input": 0.000152,
+   "est_usd_output": 0.000115,
+   "est_usd_total": 0.000268
+  },
+  {
+   "task_id": "T30B",
+   "n_questions": 8,
+   "question_source": "workspace/questions.md",
+   "gold_source": "verify.py",
+   "normaliser": "verify.py",
+   "samples": 1,
+   "calls": 8,
+   "prompt_chars": 2036,
+   "prompt_chars_x_samples": 2036,
+   "est_prompt_tokens": 512,
+   "est_prompt_tokens_x_samples": 512,
+   "est_completion_tokens": 128,
+   "n_gold_hits": 0,
+   "n_prompts_with_own_gold": 0,
+   "n_prompts_with_any_gold": 0,
+   "est_usd_input": 0.000154,
+   "est_usd_output": 0.000115,
+   "est_usd_total": 0.000269
+  },
+  {
+   "task_id": "T32C",
+   "n_questions": 12,
+   "question_source": "workspace/questions.md",
+   "gold_source": "verify.py",
+   "normaliser": "verify.py",
+   "samples": 1,
+   "calls": 12,
+   "prompt_chars": 3339,
+   "prompt_chars_x_samples": 3339,
+   "est_prompt_tokens": 840,
+   "est_prompt_tokens_x_samples": 840,
+   "est_completion_tokens": 192,
+   "n_gold_hits": 0,
+   "n_prompts_with_own_gold": 0,
+   "n_prompts_with_any_gold": 0,
+   "est_usd_input": 0.000252,
+   "est_usd_output": 0.000173,
+   "est_usd_total": 0.000425
+  },
+  {
+   "task_id": "T22",
+   "n_questions": 8,
+   "question_source": "bench/floor/T22.json",
+   "gold_source": "verify.py",
+   "normaliser": "copy",
+   "samples": 1,
+   "calls": 8,
+   "prompt_chars": 11424,
+   "prompt_chars_x_samples": 11424,
+   "est_prompt_tokens": 2856,
+   "est_prompt_tokens_x_samples": 2856,
+   "est_completion_tokens": 128,
+   "n_gold_hits": 0,
+   "n_prompts_with_own_gold": 0,
+   "n_prompts_with_any_gold": 0,
+   "est_usd_input": 0.000857,
+   "est_usd_output": 0.000115,
+   "est_usd_total": 0.000972
+  },
+  {
+   "task_id": "T23",
+   "n_questions": 16,
+   "question_source": "bench/floor/T23.json",
+   "gold_source": "verify.py",
+   "normaliser": "copy",
+   "samples": 1,
+   "calls": 16,
+   "prompt_chars": 27520,
+   "prompt_chars_x_samples": 27520,
+   "est_prompt_tokens": 6880,
+   "est_prompt_tokens_x_samples": 6880,
+   "est_completion_tokens": 256,
+   "n_gold_hits": 0,
+   "n_prompts_with_own_gold": 0,
+   "n_prompts_with_any_gold": 0,
+   "est_usd_input": 0.002064,
+   "est_usd_output": 0.00023,
+   "est_usd_total": 0.002294
+  }
+ ],
+ "acon": {
+  "name": "ACON nq_multi_8 x 100 items",
+  "n_blocks": 100,
+  "n_questions": 800,
+  "calls": 800,
+  "prompt_chars": 209087,
+  "prompt_chars_x_samples": 209087,
+  "est_prompt_tokens": 52579,
+  "est_prompt_tokens_x_samples": 52579,
+  "est_completion_tokens": 12800,
+  "n_gold_hits": 32,
+  "n_prompts_with_own_gold": 16,
+  "n_prompts_with_any_gold": 31,
+  "est_usd_input": 0.015774,
+  "est_usd_output": 0.0115,
+  "est_usd_total": 0.027292
+ },
+ "totals": {
+  "name": "all blocks",
+  "n_blocks": 107,
+  "n_questions": 868,
+  "calls": 868,
+  "prompt_chars": 259875,
+  "prompt_chars_x_samples": 259875,
+  "est_prompt_tokens": 65295,
+  "est_prompt_tokens_x_samples": 65295,
+  "est_completion_tokens": 13888,
+  "n_gold_hits": 32,
+  "n_prompts_with_own_gold": 16,
+  "n_prompts_with_any_gold": 31,
+  "est_usd_input": 0.019589,
+  "est_usd_output": 0.012478,
+  "est_usd_total": 0.032086
+ }
+}

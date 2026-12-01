@@ -1,0 +1,121 @@
+{
+  "written": "2026-08-16T23:10:00Z",
+  "method": "OLS peak_tokens = intercept + slope * horizon. Unique (N, peak) pairs. Identical seed copies are listed but not double-counted in the fit.",
+  "units": {
+    "slope": "tokens per hop",
+    "intercept": "tokens",
+    "r_squared": "1 - SS_res / SS_tot"
+  },
+  "sources_read": [
+    "analysis/horizon_READ_ME.md",
+    "analysis/horizon_oracle_20260816T162316Z.json",
+    "analysis/horizon_oracle_20260816T162358Z.json",
+    "analysis/horizon_oracle_20260816T170238Z.json",
+    "analysis/horizon_oracle_20260816T170340Z.json"
+  ],
+  "later_remesure": {
+    "seed_1": "analysis/horizon_oracle_20260816T170238Z.json",
+    "seed_2": "analysis/horizon_oracle_20260816T170340Z.json",
+    "note": "No horizon_oracle_20260816T17* file after 170340Z was present at write time. Seeds 0/1/2 post-fix peaks are identical at every N."
+  },
+  "did_not_use": [
+    "analysis/horizon_oracle.json (do not overwrite; may be a restored copy of 162316)",
+    "analysis/horizon_slopes_20260816T170519Z.json (C0 success only N=15,18; n=2, R^2 tautological)",
+    "analysis/horizon_slopes_20260816T170551Z.json (C0 includes cap_exceeded N=24,30)"
+  ],
+  "rows": {
+    "C0_success_unique": [
+      {"N": 6, "peak_tokens": 43156, "success": true, "reason": "verified", "seeds": [0, 1], "source": "horizon_oracle_20260816T162316Z.json"},
+      {"N": 9, "peak_tokens": 63988, "success": true, "reason": "verified", "seeds": [0, 1], "source": "horizon_oracle_20260816T162316Z.json"},
+      {"N": 12, "peak_tokens": 84819, "success": true, "reason": "verified", "seeds": [0, 1], "source": "horizon_oracle_20260816T162316Z.json"},
+      {"N": 15, "peak_tokens": 102923, "success": true, "reason": "verified", "seeds": [0, 1, 2], "source": "horizon_oracle_20260816T162316Z.json + 162358Z + 170238Z + 170340Z"},
+      {"N": 18, "peak_tokens": 123754, "success": true, "reason": "verified", "seeds": [0, 1, 2], "source": "horizon_oracle_20260816T162316Z.json + 162358Z + 170238Z + 170340Z"}
+    ],
+    "C0_excluded_from_primary": [
+      {"N": 24, "peak_tokens": 165417, "success": false, "reason": "cap_exceeded", "total_tokens": 2672391, "seeds": [0, 1, 2], "source": "162316Z / 162358Z / 170238Z / 170340Z"},
+      {"N": 30, "peak_tokens": 204352, "success": false, "reason": "cap_exceeded", "total_tokens": 3990754, "seeds": [0, 1, 2], "source": "162316Z / 162358Z / 170238Z / 170340Z"}
+    ],
+    "C4_success_postfix": [
+      {"N": 15, "peak_tokens": 13503, "success": true, "reason": "verified", "seeds": [0, 1, 2], "source": "162358Z seed0; 170238Z seed1; 170340Z seed2"},
+      {"N": 18, "peak_tokens": 13587, "success": true, "reason": "verified", "seeds": [0, 1, 2], "source": "162358Z seed0; 170238Z seed1; 170340Z seed2"},
+      {"N": 24, "peak_tokens": 13771, "success": true, "reason": "verified", "seeds": [0, 1, 2], "source": "162358Z seed0; 170238Z seed1; 170340Z seed2"},
+      {"N": 30, "peak_tokens": 13910, "success": true, "reason": "verified", "seeds": [0, 1, 2], "source": "162358Z seed0; 170238Z seed1; 170340Z seed2"}
+    ],
+    "C4_success_prefix_not_in_primary": [
+      {"N": 6, "peak_tokens": 13147, "success": true, "reason": "verified", "seeds": [0, 1], "source": "horizon_oracle_20260816T162316Z.json"},
+      {"N": 9, "peak_tokens": 13319, "success": true, "reason": "verified", "seeds": [0, 1], "source": "horizon_oracle_20260816T162316Z.json"},
+      {"N": 12, "peak_tokens": 13411, "success": true, "reason": "verified", "seeds": [0, 1], "source": "horizon_oracle_20260816T162316Z.json"}
+    ]
+  },
+  "primary_fits": {
+    "C0_success": {
+      "n": 5,
+      "N": [6, 9, 12, 15, 18],
+      "peak_tokens": [43156, 63988, 84819, 102923, 123754],
+      "slope_tok_per_hop": 6671.0333333333,
+      "intercept": 3675.6,
+      "r_squared": 0.999443028,
+      "formula": "peak = 3675.6 + 6671.0333333333 * N",
+      "ss_res": 2232049.90,
+      "ss_tot": 4007473766.0,
+      "note": "C0 is unchanged by the renderer fix. N=6/9/12 only exist as success in 162316Z. N=24/30 are cap_exceeded and are not in this fit."
+    },
+    "C4_success_postfix": {
+      "n": 4,
+      "N": [15, 18, 24, 30],
+      "peak_tokens": [13503, 13587, 13771, 13910],
+      "slope_tok_per_hop": 27.463276836158,
+      "intercept": 13095.423728814,
+      "r_squared": 0.996174378,
+      "formula": "peak = 13095.423728814 + 27.463276836158 * N",
+      "ss_res": 384.50848,
+      "ss_tot": 100508.75,
+      "note": "Post-fix renderer (all pNN.md:SEAL + FACTS_CONCAT). Seeds 0/1/2 identical. This is the series the 'flat peak' claim was about."
+    }
+  },
+  "slope_ratio_c0_success_over_c4_postfix": 242.907,
+  "claim": {
+    "false_claim": "C4 peak is flat / does not grow with N",
+    "false_because": "Post-fix C4 peaks 13503, 13587, 13771, 13910 at N=15,18,24,30 are strictly monotonic.",
+    "true_claim": "C4 peak grows O(N) slowly (27.463 tok/hop, R^2=0.996174) vs C0 success 6671.033 tok/hop (R^2=0.999443). Slope ratio 242.9x shallower. C4 is still feasible at N=30 where C0 is not.",
+    "not_claimed": "C4 unbounded. ACON beat. Live-LLM result."
+  },
+  "sensitivity_not_primary": {
+    "C0_all_unique_N_including_cap_exceeded": {
+      "n": 7,
+      "N": [6, 9, 12, 15, 18, 24, 30],
+      "peak_tokens": [43156, 63988, 84819, 102923, 123754, 165417, 204352],
+      "slope_tok_per_hop": 6717.851297405,
+      "intercept": 3224.850299401,
+      "r_squared": 0.999815,
+      "note": "This is the informal '~6.7k tok/hop' figure. It mixes verified rows with cap_exceeded rows. Not the assigned success-row fit."
+    },
+    "C0_remesure_N15_18_only": {
+      "n": 2,
+      "N": [15, 18],
+      "peak_tokens": [102923, 123754],
+      "slope_tok_per_hop": 6943.666666667,
+      "intercept": -1232.0,
+      "r_squared": 1.0,
+      "note": "Two points always give R^2=1. Same specification as horizon_slopes_20260816T170519Z.json. Do not cite as a real goodness-of-fit."
+    },
+    "C0_remesure_including_cap_exceeded": {
+      "n": 4,
+      "N": [15, 18, 24, 30],
+      "peak_tokens": [102923, 123754, 165417, 204352],
+      "slope_tok_per_hop": 6774.271186441,
+      "intercept": 1771.101694915,
+      "r_squared": 0.999710,
+      "note": "Same specification as horizon_slopes_20260816T170551Z.json. Includes fail rows. Ratio vs C4 = 246.67."
+    },
+    "C4_prefix_success_only": {
+      "n": 3,
+      "N": [6, 9, 12],
+      "peak_tokens": [13147, 13319, 13411],
+      "slope_tok_per_hop": 44.0,
+      "intercept": 12896.333333333,
+      "r_squared": 0.970297,
+      "note": "Pre-fix renderer. Different implementation than post-fix. Not mixed into the primary C4 fit."
+    }
+  }
+}

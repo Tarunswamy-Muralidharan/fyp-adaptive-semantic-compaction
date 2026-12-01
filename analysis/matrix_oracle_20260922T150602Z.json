@@ -1,0 +1,42 @@
+[
+  {
+    "task_id": "T24Q",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 24,
+    "peak_tokens": 44066,
+    "agent_prompt_tokens": 458253,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 458253,
+    "wall_s": 0.32,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer the eight questions in questions.md by reading the real source files under src/, and write answers.json.",
+      "acceptance": "answers.json answers all eight questions with the values from the source files",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "1151|            raise AssertionError(msg)\n1155|            raise AssertionError(f\"Assertion failed: {test_code}\")",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "Q1 The sandbox cuts off output that is too long. How many characters does it keep?\n     answered '20000'  correct '20000'  -> RIGHT\nQ2 How many operations is a script allowed to run before the sandbox stops it?\n     answered '10000000'  correct '10000000'  -> RIGHT\nQ3 What is the default limit on how much output one run may produce?\n     answered '50000'  correct '50000'  -> RIGHT\nQ4 Which version of the cache format does the analysis code write?\n     answered '\"v2.2\"'  correct '\"v2.2\"'  -> RIGHT\nQ5 How many seconds does a command get before the environment times it out?\n     answered '30'  correct '30'  -> RIGHT\nQ6 What value does the environment use for its ACTION_EXEC setting?\n     answered '\"action_is_effective\"'  correct '\"action_is_effective\"'  -> RIGHT\nQ7 Which model does the evaluation script use when none is chosen?\n     answered \"'gpt-4o-2024-05-13'\"  correct \"'gpt-4o-2024-05-13'\"  -> RIGHT\nQ8 Where does the evaluation script write its results when no directory is given?\n     answered \"'./results'\"  correct \"'./results'\"  -> RIGHT\nPASS all eight questions answered correctly from the real source files\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T24Q_C0_oracle_s0_20260922T150601Z"
+  }
+]

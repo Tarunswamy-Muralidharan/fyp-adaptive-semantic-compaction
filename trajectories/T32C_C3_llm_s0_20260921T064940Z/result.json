@@ -1,0 +1,195 @@
+{
+  "task_id": "T32C",
+  "condition": "C3",
+  "seed": 0,
+  "success": false,
+  "reason": "watchdog_tokens",
+  "steps": 22,
+  "peak_tokens": 46530,
+  "agent_prompt_tokens": 305012,
+  "agent_completion_tokens": 1798,
+  "compressor_prompt_tokens": 13890,
+  "compressor_completion_tokens": 1156,
+  "total_tokens": 321856,
+  "wall_s": 120.69,
+  "compact_events": [
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 234
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 272
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 337
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 339
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 339
+    },
+    {
+      "reason": "token_threshold",
+      "retired": 1,
+      "summary_chars": 339
+    }
+  ],
+  "slots": {
+    "goal": "Answer twelve questions by following clue files to evidence files and write answers.json.",
+    "acceptance": "answers.json matches gold on all twelve after Hotpot-style normalize (EM)",
+    "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+    "paths_ids": [
+      "Q1.next",
+      "Q10",
+      "Q10.next",
+      "Q11",
+      "Q11.next",
+      "Q12.next",
+      "Q2.next",
+      "Q3.next",
+      "Q4.next",
+      "Q5",
+      "Q5.next",
+      "Q6",
+      "Q6.next",
+      "Q7",
+      "Q7.next",
+      "Q8",
+      "Q8.next",
+      "Q9",
+      "Q9.next",
+      "answers.json"
+    ],
+    "critical_ids": [
+      "CV5S3W",
+      "GH7D4P",
+      "LK8N6B",
+      "NX2F9T",
+      "PD3T7X",
+      "SW9R5C",
+      "YF6M2G",
+      "evidence/e01.md",
+      "evidence/e02.md",
+      "evidence/e03.md",
+      "evidence/e04.md",
+      "evidence/e05.md",
+      "evidence/e06.md",
+      "evidence/e07.md",
+      "evidence/e08.md",
+      "evidence/e09.md",
+      "evidence/e10.md",
+      "evidence/e11.md",
+      "evidence/e12.md"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "Q1.next:evidence/e01.md",
+      "Q2.next:evidence/e02.md",
+      "Q3.next:evidence/e03.md",
+      "Q4.next:evidence/e04.md",
+      "Q5.next:evidence/e05.md",
+      "Q6.next:evidence/e06.md",
+      "Q7.next:evidence/e07.md",
+      "Q8.next:evidence/e08.md",
+      "Q9.next:evidence/e09.md",
+      "Q10.next:evidence/e10.md",
+      "Q11.next:evidence/e11.md",
+      "Q12.next:evidence/e12.md",
+      "Q5:NX2F9T",
+      "Q6:GH7D4P",
+      "Q7:CV5S3W",
+      "Q8:LK8N6B",
+      "Q9:PD3T7X",
+      "Q10:YF6M2G",
+      "Q11:SW9R5C"
+    ],
+    "visited": []
+  },
+  "verify_stdout": "",
+  "model": "codestral-latest",
+  "tool_trace": [
+    "list_dir .",
+    "read_file questions.md",
+    "read_file clues/c01.md",
+    "read_file clues/c02.md",
+    "read_file clues/c03.md",
+    "read_file clues/c04.md",
+    "read_file clues/c05.md",
+    "read_file clues/c06.md",
+    "read_file clues/c07.md",
+    "read_file clues/c08.md",
+    "read_file clues/c09.md",
+    "read_file clues/c10.md",
+    "read_file clues/c11.md",
+    "read_file clues/c12.md",
+    "read_file evidence/e05.md",
+    "read_file evidence/e06.md",
+    "read_file evidence/e07.md",
+    "read_file evidence/e08.md",
+    "read_file evidence/e09.md",
+    "read_file evidence/e10.md",
+    "read_file evidence/e11.md",
+    "write_file answers.json"
+  ],
+  "peak_api": 45475,
+  "peak_est": 46530,
+  "cost_usd_total": null,
+  "cached_tokens_total": 9216,
+  "reasoning_tokens_total": 0,
+  "provider": "mistral",
+  "usage_calls": 24,
+  "backend": "llm",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T32C_C3_llm_s0_20260921T064940Z"
+}

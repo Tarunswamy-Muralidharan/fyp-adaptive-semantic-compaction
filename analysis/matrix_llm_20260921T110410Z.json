@@ -1,0 +1,170 @@
+[
+  {
+    "task_id": "T31C",
+    "condition": "C3",
+    "seed": 1,
+    "success": true,
+    "reason": "verified_on_write",
+    "steps": 19,
+    "peak_tokens": 46272,
+    "agent_prompt_tokens": 88309,
+    "agent_completion_tokens": 612,
+    "compressor_prompt_tokens": 10597,
+    "compressor_completion_tokens": 1037,
+    "total_tokens": 100555,
+    "wall_s": 40.33,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 224
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1035
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 314
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 341
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next",
+        "answers.json"
+      ],
+      "critical_ids": [
+        "BQ8J1S",
+        "FL6H3P",
+        "HN5T8C",
+        "KX7R4M",
+        "MT4V7E",
+        "PV2Q9L",
+        "RD9K2N",
+        "ZW3G6D",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q2.next:evidence/e02.md",
+        "Q3.next:evidence/e03.md",
+        "Q4.next:evidence/e04.md",
+        "Q5.next:evidence/e05.md",
+        "Q6.next:evidence/e06.md",
+        "Q7.next:evidence/e07.md",
+        "Q8.next:evidence/e08.md",
+        "Q1:KX7R4M",
+        "Q2:PV2Q9L",
+        "Q3:HN5T8C",
+        "Q4:ZW3G6D",
+        "Q5:BQ8J1S",
+        "Q6:MT4V7E",
+        "Q7:RD9K2N",
+        "Q8:FL6H3P"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "write_file answers.json"
+    ],
+    "peak_api": 43934,
+    "peak_est": 46272,
+    "cost_usd_total": null,
+    "cached_tokens_total": 4352,
+    "reasoning_tokens_total": 0,
+    "provider": "mistral",
+    "usage_calls": 16,
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31C_C3_llm_s1_20260921T110327Z"
+  }
+]

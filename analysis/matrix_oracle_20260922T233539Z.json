@@ -1,0 +1,118 @@
+[
+  {
+    "task_id": "T24Q",
+    "condition": "C3",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 24,
+    "peak_tokens": 19786,
+    "agent_prompt_tokens": 298308,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 298308,
+    "wall_s": 0.29,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 287
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1167
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 772
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 488
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1008
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 599
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 929
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 768
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 726
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 559
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 919
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 752
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 518
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 695
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 724
+      }
+    ],
+    "slots": {
+      "goal": "Answer the eight questions in questions.md by reading the real source files under src/, and write answers.json.",
+      "acceptance": "answers.json answers all eight questions with the values from the source files",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "1151|            raise AssertionError(msg)\n1155|            raise AssertionError(f\"Assertion failed: {test_code}\")",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "Q1 The sandbox cuts off output that is too long. How many characters does it keep?\n     answered None  correct '20000'  -> WRONG\nQ2 How many operations is a script allowed to run before the sandbox stops it?\n     answered None  correct '10000000'  -> WRONG\nQ3 What is the default limit on how much output one run may produce?\n     answered None  correct '50000'  -> WRONG\nQ4 Which version of the cache format does the analysis code write?\n     answered None  correct '\"v2.2\"'  -> WRONG\nQ5 How many seconds does a command get before the environment times it out?\n     answered '30'  correct '30'  -> RIGHT\nQ6 What value does the environment use for its ACTION_EXEC setting?\n     answered '\"action_is_effective\"'  correct '\"action_is_effective\"'  -> RIGHT\nQ7 Which model does the evaluation script use when none is chosen?\n     answered \"'gpt-4o-2024-05-13'\"  correct \"'gpt-4o-2024-05-13'\"  -> RIGHT\nQ8 Where does the evaluation script write its results when no directory is given?\n     answered \"'./results'\"  correct \"'./results'\"  -> RIGHT\nFAIL unanswered or wrong: Q1, Q2, Q3, Q4\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T24Q_C3_oracle_s0_20260922T233538Z"
+  }
+]

@@ -1,0 +1,854 @@
+% Journal manuscript, first full draft (2026-10-21).
+%
+% Every figure in the text is a macro from tables/numbers.tex, generated from run artifacts by
+% build_tables.py; PROVENANCE.md lists the source of each. Do not type a number into this file:
+% add it to build_tables.py instead. Design and configuration constants (thresholds, window sizes,
+% seed counts) are cited to the configuration file that sets them.
+%
+% Build:  python build_tables.py  &&  tectonic main.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{skip=6pt}
+\usepackage{flafter}% a float never appears before the text that introduces it
+% Let up to three tables share a text page and pack a page of tables from the top, so tables stay
+% beside the text that discusses them instead of collecting on sparse pages of their own.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\usepackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\input{tables/numbers.tex}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% \code: typewriter text that may break after "/" and "_", so a long path cannot run into the
+% margin. Where the text has already been read as an argument (a caption, a table) it does not break.
+{\catcode`\/=\active \gdef/{\slash}}
+\newcommand{\codeus}{\textunderscore\penalty3000\relax}% break after "_" only as a last resort
+\newcommand{\code}{\begingroup\catcode`\/=\active\codeinner}
+\newcommand{\codeinner}[1]{\let\_\codeus\texttt{#1}\endgroup}
+
+\title{Delete Only With Proof: Certificate-Gated Context Compaction\\for Long-Horizon LLM Agents}
+
+\author{%
+  Nandha Kishore A P \and Saiprasad S V \and Tarunswamy Muralidharan \and M N Kavitha\\[4pt]
+  \small Department of Computer Science and Engineering\\
+  \small PSG Institute of Technology and Applied Research, Coimbatore, India\\
+  \small \todo{corresponding author and e-mail addresses}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% =====================================================================================
+\begin{abstract}
+Long-horizon LLM agents carry every tool observation in their prompt, so the history must be
+compacted. The dominant approach asks a model to summarise it, and the leading published method
+states that nothing guarantees the details needed later are kept. We study the opposite design.
+A page of tool output is deleted only once the values a fixed recogniser extracts from it have been
+copied, verbatim and credited to the question they answer, into notes the agent sees at every step.
+No model takes part, and we state formally what this does and does not guarantee. We
+compare this certificate policy with a threshold summariser and with a faithful port of ACON's
+released history compressor, holding the agent model fixed, billing every compressor's own tokens
+to its policy, and counting a pass only when every required evidence file was read. On two
+hop-enforced question tasks at three seeds each, the certificate policy held the peak prompt at
+\PeakRatioLookup{} and \PeakRatioHop{} of the summariser's, but spent \TotalRatioLookup{} and
+\TotalRatioHop{} times its total tokens, because the agent re-read pages the policy had freed; the
+summariser completed every episode. ACON's compressor reached a lower peak than ours and completed
+fewer episodes (\PassAllAcon{} against \PassAllOurs{}), and the two failed differently: it failed
+\AconFailRuns{} episodes, \AconFailWrongRuns{} of them with confident answers copied from decoy
+lines that state they are invalid (\AconWrongTotal{} such answers in all), while the certificate
+policy failed \OursFailRuns{} episode with \OursWrongTotal{} wrong answers and \OursBlankTotal{}
+left blank. On real third-party code we measure where the method stops: its line-based recogniser
+captures \RecRegexWhole{} of \RecConstants{} constants whole, while a model-free statement parser,
+tested on \HeldConstants{} constants of held-out code registered in advance, captured
+\HeldStmtWholePct{} of them whole with no wrong value. The two question tasks are the two,
+of five in a pre-registered round, on which both the summariser and our policy completed at the
+first seed; on two of the other three neither completed, and two pre-registered predictions failed.
+The evidence is one agent model, tasks of our own construction, and three replicate seeds; we state
+throughout what it does not support.
+\end{abstract}
+
+\noindent\textbf{Keywords:} LLM agents; context compaction; context management; long-horizon
+tasks; evaluation methodology
+
+% =====================================================================================
+\section{Introduction}\label{sec:intro}
+
+An LLM agent that works through a codebase, a document collection or a sequence of tool calls
+appends each observation to the prompt it sends at the next step. The prompt therefore grows with
+the length of the task, until it no longer fits the model's context window or the cost of sending
+it becomes unacceptable. Some part of the history has to be removed, and the question every
+compaction method answers, explicitly or not, is which part can be removed safely.
+
+The approach that has become standard answers it with a model. When the history passes a token
+threshold, a compressor model rewrites it into a summary and the original turns are deleted. ACON
+\citep{kang2025acon} optimises the guideline that compressor follows, and its authors are explicit
+about the limit of the approach: ``the compressor LLM selects information to preserve based on its
+learned prior knowledge of importance. However, there is no guarantee that the salient details
+required for successful task completion are retained'' \citep{kang2025acon}. A summary is
+written from what the compressor judged important, and when that judgement is wrong the agent
+continues from a record that is wrong.
+
+This paper studies a design in which the decision to delete is not a judgement. A page of tool
+output is freed only once the values a fixed set of patterns extracts from it have been copied,
+character for character, into a notes channel that is rendered into every later prompt, and a value
+is copied from a page only if the page itself attributes it to the question it answers. A page from
+which nothing was copied is never freed. No model takes part, so the compaction step costs no
+tokens, and every value in the notes was copied from a page the agent read or a file it wrote. We
+call this precondition a certificate, and the policy that uses it the certificate policy. Stating
+the guarantee formally (\S\ref{sec:guarantee}) showed that the string check our implementation runs
+before each free is weaker than the precondition; we show that the precondition itself held at
+every free we report.
+
+A certificate cannot make compaction free. Freed pages are sometimes needed again, and an agent that
+cannot see a page it needs reads it again, at the cost of another step and another prompt. The
+interesting questions are therefore quantitative and behavioural: how much prompt the certificate
+saves, what the re-reading costs, and what happens when compaction fails. We answer them against
+two baselines run under identical conditions, one of them a faithful port of ACON's own released
+compressor.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A certificate-gated compaction policy} (\S\ref{sec:method}) that frees a tool
+  observation only once the values extracted from it are held, with their attribution, in notes the
+  agent sees at every step, with a formal statement of what this guarantees and what it does not
+  (\S\ref{sec:guarantee}). We describe precisely which pages it frees, which it keeps, and which
+  leave the prompt without a check, because the last category exists and matters.
+\item \textbf{A controlled comparison} (\S\ref{sec:setup}, \S\ref{sec:results}) against a threshold
+  summariser and a port of ACON's released history compressor whose rendered prompt is verified
+  byte-identical to theirs, with one agent model, every compressor's tokens billed to its policy,
+  and a pass counted only when the required evidence was read. It yields an exchange rate: the
+  certificate policy cuts peak context to about a sixth of the summariser's and pays for it in total
+  tokens.
+\item \textbf{A difference in how compaction fails} (\S\ref{sec:failures}). When ACON's compressor
+  failed, it usually failed by writing confident wrong answers copied from lines that state they
+  are invalid; when the certificate policy failed, it left answers blank. We trace both behaviours
+  to specific mechanisms in the artifacts.
+\item \textbf{A measured account of the method's limits} (\S\ref{sec:realcode},
+  \S\ref{sec:negative}): what its recogniser captures on real third-party code and how far a
+  model-free parser closes the gap on held-out code, a negative result for a learned eviction rule,
+  and the defects our validity checks found in our own experiments.
+\end{enumerate}
+
+\paragraph{Scope.} All live results use a single agent model, Codestral \citep{mistral2024codestral}.
+The two question tasks are of our own construction. Our three seeds per cell are replicates of a
+near-deterministic call sequence rather than independent samples. We make no claim about ACON's own
+benchmarks, which we did not run, and none about any other model. Section~\ref{sec:threats} lists
+the threats to validity in full.
+
+% =====================================================================================
+\section{Related work}\label{sec:related}
+
+We grade each statement about prior work by what it rests on: the paper's full text, which we read
+for five systems \citep{kang2025acon,liao2026elasticizer,lia2026lre,lin2026tracer,xu2026vista}, or
+its abstract only. An abstract cannot support a claim that a system does \emph{not} do something,
+and we make no such claim from one.
+
+\paragraph{Model-written summaries.} ACON \citep{kang2025acon} compresses the interaction history
+when it passes a length threshold, with a compressor model following a natural-language guideline
+that an offline optimiser refines by contrasting compressed failures with uncompressed successes.
+Its only precondition on compressing is a length comparison, and the compressed history replaces the
+raw history. Its loss diagnosis is real but offline and trajectory-level: it changes the next run's
+guideline rather than guarding a deletion in the current one. Its headline 26--54\% reduction is a
+peak-token figure defined to exclude system prompts and the compressor's own calls, although its
+API-cost table does charge the compressor \citep[Table~4]{kang2025acon}.
+
+\paragraph{Learned retention and eviction.} TRACER \citep{lin2026tracer} learns a per-tool retention
+ratio at budget-triggered compression events; when a needed detail has been removed, the agent
+re-invokes the tool to recover it, a cost its training reward is built to penalise. The Elasticizer \citep{liao2026elasticizer} assigns each historical step
+raw, abstract or drop at every decision step, using a separate model, and a dropped step can be
+reinstated. LRE \citep{lia2026lre} is the closest published design to ours in one respect: it evicts
+by verbatim extraction with no compressor model. It decides by a learned relevance estimate, applies
+no test to the content it drops, and states the consequence: ``the scorer can evict information that
+later becomes important'' \citep[Limitations]{lia2026lre}.
+
+\paragraph{Archives and addressable memory.} VISTA \citep{xu2026vista} keeps typed, addressable
+blocks and an exact archive behind a handle, so archived content is recoverable; its delete
+operation takes a block identifier and a free-text reason and removes the content permanently, and
+the paper describes no test of reconstructibility before it runs. Against systems that never destroy content, a certificate addresses a hazard they do not have.
+It is relevant to destructive operations: ACON's substitution, TRACER's compression, LRE's eviction
+and VISTA's delete.
+
+\paragraph{Context as virtual memory.} The paging view is prior art. MemGPT
+\citep{packer2023memgpt} pages between main context and archival storage; demand paging for context
+windows \citep{mason2026demand} treats a re-request of evicted material as a page fault; and Neural
+Paging \citep{chen2026neuralpaging} defines a Belady-style optimum \citep{belady1966} and bounds how
+policy-dependent access degrades the competitive ratio of classical paging \citep{sleator1985}. We
+borrow the vocabulary and add a precondition on eviction.
+
+\paragraph{How compaction harms agents.} Two papers reach, before us and on other benchmarks, the
+conclusion that compaction often harms an agent through its behaviour rather than through the
+loss of information: re-acquisition loops after compression \citep{liu2026cost} and execution
+instability \citep{min2026reliable}. Our re-read counts (\S\ref{sec:exchange}) are a direct,
+same-task measurement of the re-acquisition cost.
+
+% =====================================================================================
+\section{Problem setting}\label{sec:problem}
+
+An agent receives a task and a set of tools. At step $t$ the harness builds a prompt $P_t$ from the
+system prompt, the task, and some representation of the history; sends it to the model; receives one
+tool call; executes it; and appends the result. A \emph{compaction policy} decides the representation
+of the history in $P_t$. We hold the model, the tools and the harness fixed, and vary only the
+policy.
+
+\paragraph{Costs.} We report two quantities, always together. The \emph{peak} is the largest prompt
+sent in an episode, including the system prompt; it decides whether an episode can run on a model
+with a given context limit. The \emph{total} is the sum over the episode of the agent's prompt and
+completion tokens \emph{and} the compressor's prompt and completion tokens; it decides what the
+episode costs. Billing the compressor to the policy that uses it is enforced in the harness, where
+the same four-term sum stops a run that exceeds its budget (\code{harness/agent.py}). A policy whose
+compression is done by a model therefore pays for it in the same currency as the agent.
+
+\paragraph{Success.} An episode succeeds only if the task's own checker (\code{verify.py}) passes.
+No model judges another model's output. On question tasks a passing checker is not enough: we also
+require that every evidence file the task depends on was read to its end, and an episode that passes
+without doing so is not counted as a pass (\S\ref{sec:validity}).
+
+% =====================================================================================
+\section{Method: certificate-gated compaction}\label{sec:method}
+
+\subsection{The notes channel and the recogniser}
+
+After every tool call, and before the model is called again, the harness scans the tool output with
+a fixed set of patterns and writes every match into a notes store (\code{harness/slots.py}). The
+notes are rendered into each subsequent prompt as a single message. The model reads the notes and
+is never asked what should be kept. Its own output reaches them in one way only: when it writes a
+file, values of the form \code{Q2=\ldots} in what it writes are harvested too, without attribution
+(\S\ref{sec:nonguarantee}). The recogniser is deliberately simple. On the question tasks of
+\S\ref{sec:tasks} it reads the structured answer line (\code{ANSWER=}) of an evidence page and the
+pointer line (\code{NEXT=}) of a clue page; on code it reads upper-case module-level constants
+(\code{NAME = value}). It assigns no importance: everything that matches is kept, because deciding
+what matters is the step a summariser gets wrong.
+
+\subsection{The certificate}
+
+A page may be freed only if facts have been credited to it, and a fact is credited to a page only
+through an attribution rule (\code{harness/slots.py}, \code{compactor/extractive.py}).
+
+\emph{Attribution.} From a page the agent reads, a value is harvested as the answer to question $q$
+only from the page's first line that begins with \code{ANSWER=}, and only if the page identifies
+itself as $q$'s page, by its \code{QUESTION\_ID} or, failing that, by its file name. A fact already
+in the notes can later be credited to an earlier page as well, but only if the same rule accepts
+that page as evidence for it (\code{dump\_supports\_fact}, applied by \code{\_retroactive\_cover}).
+A line on question 1's page that mentions question 2's candidate value is therefore never evidence
+for question 2, and a unit test asserts exactly that rejection (\code{tests/test\_policies.py}).
+
+\emph{Replacement.} A freed page is replaced, in the harness state, by a short sketch that records
+its path and the facts credited to it. The sketch is not rendered into the prompt, so after a free
+the page's values reach the model only through the notes. Before the replacement the implementation
+checks that every credited value occurs verbatim in the sketch together with the rendered notes
+(\code{invertibility\_ok}), and keeps the page if one does not. Because the sketch itself lists up to
+16 of the credited facts, this check can refuse only a page credited with more than 16. What the
+agent relies on is a different property, which holds by construction: every credited fact is
+already in the notes. Section~\ref{sec:guarantee} states both exactly.
+
+All of this is string matching over pages and notes. No model is called, and no value is created:
+every value in the notes is copied from a tool observation or from a file the agent wrote.
+
+\subsection{How a page leaves the prompt}\label{sec:exit}
+
+The harness renders, at every step, the notes plus the last eight steps that have not been freed,
+together with any file the agent is editing (\code{compactor/policies.py}; window $k=8$ in
+\code{configs/model\_codestral.yaml}). A page therefore leaves the prompt in one of two ways, and
+only the first is guarded (Figure~\ref{fig:exit}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=7mm and 9mm, every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, text width=36mm},
+  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, text width=22mm},
+  ->, >=Stealth]
+  \node[box] (arr) {A page of tool output arrives};
+  \node[dec, right=of arr] (cov) {Facts credited to it?};
+  \node[box, right=of cov, fill=green!8] (free) {Freed by a sweep; its credited facts are already in the notes};
+  \node[box, below=10mm of cov, fill=orange!10] (keep) {Not freed; stays raw until it ages out of the last 8 unfreed steps, unchecked};
+  \draw (arr) -- (cov);
+  \draw (cov) -- node[above]{yes} (free);
+  \draw (cov) -- node[left]{no} (keep);
+\end{tikzpicture}
+\caption{The two ways a page leaves the prompt. A page with facts credited to it is freed by one of
+the sweeps described below, by which time its facts are in the notes; the implementation's substring
+check, which can refuse only a page credited with more than 16 facts, is not drawn
+(\S\ref{sec:guarantee}). A page with nothing credited to it is never freed, but the model is shown
+only the last eight unfreed steps, so it eventually drops out of view with no check. Files remain on
+disk throughout, so either kind of page can be read again.}
+\label{fig:exit}
+\end{figure}
+
+\emph{Certified free.} Three sweeps free pages that have facts credited to them and are not files
+the agent is writing or editing (\code{compactor/policies.py}; thresholds in
+\code{configs/model\_codestral.yaml}). At every step, such a page larger than 500 characters is freed
+once it has left the last two steps ($k_{\mathrm{raw}}=2$). When the rendered prompt reaches
+3{,}000 tokens the same rule is applied again, and when it reaches 5{,}000 tokens every such page
+except one returned at the newest step is freed, whatever its size. On both question tasks a single
+page, as the read tool returns it, is estimated by the harness at \PageTokMin{} tokens or more
+(\code{harness/tokens.py}), so the last sweep runs whenever a page has just been read, and in all
+\SweepOnlyOurs{} of our head-to-head episodes every sketch was made by it. In practice, then, a page
+with credited facts was shown to the model in the one prompt in which it was the newest tool result,
+and freed at the next step, far sooner than the two-step window suggests. The agent read many such
+pages again (\S\ref{sec:exchange}).
+
+\emph{Ageing out.} A page with no facts credited to it is never freed. It is, however, eventually
+outside the last eight unfreed steps, at which point it leaves the prompt without any check. For content the recogniser does not recognise, the policy therefore behaves exactly like a
+plain last-eight window. We state this because it bounds what the certificate can claim: it guards
+the pages it frees, not every page that leaves the prompt.
+
+\subsection{Further mechanisms}
+
+Three refinements change how freed pages are recorded or when a page may be freed. When several
+freed pages support the same facts, a minimum hitting set chooses which sketches to keep and the
+rest are replaced by shorter stubs (\code{unique\_cover\_indices}); since neither sketches nor stubs
+are rendered, this changes the harness state, not the prompt. When a code file is read in several
+partial pages, an option holds its facts back until the pages read cover the whole file, so that a
+page is not certified from a partial view (\code{\_ranges\_cover}). And an earlier read of the same
+file at the same offset, with nothing credited to it, is replaced by a pointer to the later read
+(\code{\_delta\_same\_path}).
+
+\subsection{What the certificate guarantees}\label{sec:guarantee}
+
+We state the guarantee formally, because the informal version is easy to overstate. Doing so
+corrected two sentences of an earlier draft of this paper and showed that the implemented check is
+weaker than its description. A \emph{fact} is a pair (key, value), written \code{key:value} in the
+notes. The propositions concern the two question tasks, on which the comparisons are made; on code,
+the recogniser harvests the upper-case constants of \S\ref{sec:realcode} instead.
+
+\begin{definition}[Harvest, notes and credit]\label{def:harvest}
+On T30C and T31C, a page read with \code{read\_file} yields at most one fact of each of two kinds.
+It yields the answer fact $(q, a)$ if it identifies itself as question $q$'s page, by
+\code{QUESTION\_ID} or else by a file name \code{qNN}, \code{cNN} or \code{eNN}, and has a line
+beginning \code{ANSWER=}; $a$ is the rest of the first such line. It yields the pointer fact
+$(q.\mathrm{next}, d)$ if it carries \code{CLUE\_FOR=}$q$ and \code{NEXT=}$d$, with $d$ taken from
+the first \code{NEXT=}. A line begins at the start of the page text or directly after a \code{|},
+which the read tool places after each line number. A file the agent writes yields $(\mathrm{Q}k, v)$
+for every \code{Q}$k$\code{=}$v$ in its content, and an answer fact as above if its content has the
+form of a question page. The notes $N_t$ hold every fact harvested up to step $t$, one per key: a
+later answer fact with the same key replaces the earlier one, and any other repeated key is ignored.
+The facts \emph{credited} to a page $p$, written $C(p)$, are those harvested from it together with
+those in the notes for which the attribution rule later accepts $p$ as evidence. A page is
+\emph{covered} if $C(p) \neq \emptyset$, or, on tasks that print progress lines, if it prints one; no
+page of T30C or T31C does.
+\end{definition}
+
+\begin{definition}[Free]\label{def:free}
+A \emph{free} replaces a covered page $p$, other than a file the agent is writing or editing, by a
+sketch $s(p)$ listing its path and the first 16 facts of $C(p)$, or by a stub listing the same facts.
+Sketches and stubs are not rendered into the prompt. The implementation performs the free only if
+every value in $C(p)$ occurs in $s(p) \,\Vert\, \rho(N_t)$, where $\rho(N_t)$ is the rendered notes
+and $\Vert$ is concatenation (\code{invertibility\_ok}).
+\end{definition}
+
+\begin{proposition}[Provenance]\label{prop:prov}
+On T30C and T31C, every fact harvested from a page read with \code{read\_file} is the true answer or
+the true pointer for the key it is filed under. In particular, no decoy value and nothing from a
+distractor file is ever harvested from such a page.
+\end{proposition}
+\begin{proof}
+The corpus generators (\code{make\_corpus.py} in each task directory) write exactly one line
+beginning \code{ANSWER=} on each question's own page, carrying the true code, and none on any other
+page. The decoy lines begin ``Distractor mention'', ``Later note'' or ``Other-question rumour'', and
+the distractor files place \code{ANSWER=} in the middle of a line, on pages with no
+\code{QUESTION\_ID} and no question file name. No line of either corpus contains a \code{|}, so a
+line can begin after a \code{|} only at the read tool's line-number prefix. Each page with an answer
+line carries one \code{QUESTION\_ID}, its own, and its file name names the same question; clue pages
+carry no answer line. \code{CLUE\_FOR=}
+appears only on clue pages, whose first \code{NEXT=} is the true pointer; their other lines mention
+NEXT only in running text, which the pattern does not match. The answer harvester requires an
+identity and a line-initial \code{ANSWER=}, and the pointer harvester requires both
+\code{CLUE\_FOR=} and \code{NEXT=} (\code{harness/slots.py}). The corpus files in every run's
+workspace are identical to the generated ones.
+\end{proof}
+
+\begin{proposition}[Credited facts are in the notes]\label{prop:notes}
+If a fact $f$ is credited to a page at step $t$, then $f \in N_{t'}$ for every $t' \geq t$, until an
+answer fact with the same key and a different value is harvested.
+\end{proposition}
+\begin{proof}
+A fact is credited either as it is harvested, in which case it is added to the notes in the same
+step, or by the attribution rule, which ranges only over facts already in the notes
+(\code{\_retroactive\_cover}). The only operation that removes a fact from the notes is the
+replacement of an answer fact by a later one with the same key (\code{\_add\_fact}); a replacement
+with the same value restores the same fact.
+\end{proof}
+
+\begin{proposition}[What the check can refuse]\label{prop:check}
+The check of Definition~\ref{def:free} refuses a free only if $|C(p)| > 16$.
+\end{proposition}
+\begin{proof}
+$s(p)$ lists the first 16 facts of $C(p)$ in the form \code{key:value}, so each of their values
+occurs in $s(p)$, and \code{invertibility\_ok} tests nothing but that occurrence
+(\code{compactor/extractive.py}).
+\end{proof}
+
+\begin{corollary}[What the model sees]\label{cor:visible}
+If the notes never hold more than 64 facts, setting aside packet seals, which neither question task
+uses, then every fact credited to a freed page is in every prompt rendered after the free, until it
+is replaced as in Proposition~\ref{prop:notes}.
+\end{corollary}
+\begin{proof}
+Every prompt contains the rendered notes, which list all packet seals and the first 64 other facts
+(\code{harness/slots.py}). Apply Proposition~\ref{prop:notes}.
+\end{proof}
+
+\paragraph{What held in our episodes.} By Proposition~\ref{prop:check}, the implemented check is not
+what keeps a value in front of the agent; Proposition~\ref{prop:notes} and the corollary are. We
+therefore measured the corollary's conditions on the \EpisodesOurs{} episodes of ours in the
+head-to-head (\code{paper/journal/build\_tables.py}). The notes held at most \NotesMaxLookupOurs{}
+facts on T30C and \NotesMaxHopOurs{} on T31C, within the render limit of 64. A page can be credited
+only with facts in the notes, so no page was credited with more than 16 and the check never
+constrained a free. The agent's writes contained \AnswerLineWritesOurs{} answer lines, so no fact
+was ever replaced. In all \NoSearchOurs{} episodes the agent read pages only with \code{read\_file},
+so Proposition~\ref{prop:prov} covers every page it read. Checking each value the agent's writes could
+have added against the task generators, we found \NotesWrongOurs{} wrong values among all the facts
+the notes held or could have held. In every free in these episodes, therefore, every value credited
+to the freed page was in every later prompt, and every value in the notes was true.
+
+\paragraph{The corrected check, tested.} The argument implies that a check against the rendered
+notes alone, which is what the check is meant to establish, would have permitted every free that
+took place. We implemented that check as an opt-in setting (\code{certify\_notes\_only}) and tested
+the implication directly, with no model call, in two ways registered before they were run
+(\code{analysis/PREREG\_FREECHECKS\_20261021.md}). First, rebuilt from their recorded steps and fed
+through the policy as configured, the \ReplayEpisodes{} episodes reproduce all \ReplayPrompts{}
+prompts that were sent, byte for byte, together with their compaction events and notes; with the
+corrected check, every one of those prompts and events is again identical
+(\code{eval/replay\_recorded.py}). These episodes are therefore also episodes of the policy with the
+check corrected. Second, on scripted runs of \CheckPairs{} task--arm pairs over \CheckTasks{} tasks,
+among them the real-code task T24, the corrected check changed nothing: success, peak, total, steps,
+every compaction event and the final notes were identical in every pair.
+
+\subsection{What is not guaranteed}\label{sec:nonguarantee}
+
+\begin{enumerate}
+\item \emph{The agent's answers.} The propositions concern the notes, not the model. The newest page
+  in view carries decoys for other questions, and nothing in the method stops the agent copying one.
+  That ours never did (\S\ref{sec:failures}) is an observation, not a consequence of the propositions.
+\item \emph{Values the agent writes.} They are harvested without attribution, so a decoy the agent
+  wrote into a file would become a note. In our episodes no written value was wrong.
+\item \emph{Pages with nothing credited.} They are never freed, but they age out of the window
+  unchecked (\S\ref{sec:exit}).
+\item \emph{Meaning and completeness.} A page is covered once one fact is credited to it. Function
+  bodies, prose and anything else the recogniser does not match leave the prompt with the page and are
+  recoverable only by reading the file again. On real code a value spread over several lines is
+  harvested as its opening bracket only, so a page can be freed on a value that is worthless
+  (\S\ref{sec:realcode}).
+\item \emph{The check itself.} As shipped it can refuse only pages credited with more than 16 facts,
+  and with more than 64 facts in the notes a credited value could be freed without being visible.
+  Checking against the rendered notes alone closes both gaps. It is implemented, and changed nothing
+  on any run we tested, but it is an opt-in setting rather than the default, and on a task whose
+  notes overflow the render it would refuse frees that the shipped check allows.
+\item \emph{Other tools.} A search or a shell command can return lines from several pages in one
+  observation, and the harvesters then take the first identity and the first match, which need not
+  come from the same page. Proposition~\ref{prop:prov} is stated for \code{read\_file} pages, the only
+  kind our agent read.
+\end{enumerate}
+
+In short, on the question tasks the notes hold only true values credited to the right question, and
+a page is freed only once its credited values are in notes the agent sees at every step. The cost of
+a free is a possible re-read. Nothing here bounds what the agent itself writes.
+
+% =====================================================================================
+\section{Experimental setup}\label{sec:setup}
+
+\subsection{Tasks}\label{sec:tasks}
+
+\paragraph{T30C, eight-question lookup.} Eight questions, each answered by a six-character code on
+its own page of 166 lines. The answer sits on an \code{ANSWER=} line below the header; above it the
+page carries decoy lines for the other seven questions, each of the form ``Distractor mention of Q2
+candidate PV2Q9X is not valid in this file'', where the decoy differs from the true code in its last
+character.
+
+\paragraph{T31C, eight-question two-hop.} Each answer is two reads away. A clue page names the
+evidence page (\code{NEXT=evidence/e01.md}) and holds no answer; the evidence page holds the
+\code{ANSWER=} line and decoys of the form ``Other-question rumour Q2=PV2Q9X is not valid here''. An
+agent that skips the second hop sees only decoys for the questions it has not resolved. Both tasks
+were rebuilt from earlier versions after an audit found that those versions leaked answers across
+pages (\S\ref{sec:validity}).
+
+\paragraph{T24, real third-party code.} Four source files copied unmodified from Microsoft's
+released ACON repository (3{,}663 lines in total); the agent must recover eight named module-level
+constants and write them into a target file. Nobody on this project wrote any of the code. We use it
+to measure the recogniser, not to rank policies.
+
+\subsection{Policies}
+
+\begin{description}
+\item[Keep everything (C0).] No compaction.
+\item[Last eight observations (C1).] Keeps the eight most recent observations raw and drops older
+  ones; no compressor.
+\item[Threshold summariser (C3).] When the rendered history reaches 4{,}096 tokens, a model writes a
+  running summary of the older history and the last eight steps are kept raw
+  (\code{configs/default.yaml}). The summary is written by the same model as the agent. This is our
+  implementation of the shape that ACON's history compression has, not ACON's code.
+\item[ACON's released compressor, ported (C8).] Their history-compression prompt and system prompt
+  rendered from their own files, their threshold of 2{,}048 tokens, their retention of the last turn
+  (\code{preserve\_last\_k\_turns: 1}), their reset rule, text conversion and output parser
+  (\code{compactor/acon\_port.py}). Twenty fidelity tests guard the port, one of which renders their
+  template independently and compares it byte for byte (\code{tests/test\_c8\_acon.py}). The
+  compressor model is the same as the agent model. ACON's offline guideline optimiser, the main
+  contribution of their paper, is not run.
+\item[Certificate (C4, ours).] Section~\ref{sec:method}, as configured in
+  \code{configs/model\_codestral.yaml}.
+\end{description}
+
+\subsection{Model, seeds and accounting}
+
+All live episodes use Codestral (\code{codestral-latest}) through the Mistral API, with the same
+prompt version and tool interface for every policy. Each policy--task cell has three seeds. At
+temperature zero these are replicates of one near-deterministic call sequence rather than
+independent draws; they nevertheless differed materially for the certificate policy, which is itself
+a finding (\S\ref{sec:exchange}). Peak and total are defined in \S\ref{sec:problem}.
+
+\subsection{Validity rules}\label{sec:validity}
+
+\paragraph{Counted passes.} A verifier pass on a question task counts only if the hop-coverage check
+confirms that every required evidence file was read to its end. The check re-executes the recorded
+reads against the run's own workspace (\code{bench/metrics/hop\_coverage.py}).
+
+\paragraph{Infrastructure failures.} An episode that ends in an infrastructure error produces no
+answer and is neither a pass nor a fail. One registered episode (T31C, certificate, seed 2) ended in
+an API connection error; it was replaced by its single ledgered re-run. Only episodes with no result
+are ever re-run: the one certificate episode that finished and failed (T31C, seed 1) was not re-run
+and is counted as a failure. No other registered episode had an infrastructure error.
+
+\paragraph{Defects found and corrected before the results.} Three defects were found by our own
+checks and are recorded with the artifacts. (i) Earlier versions of the question tasks leaked other
+questions' answers into evidence pages; the leak audit found it, and only the corrected tasks are
+used. (ii) A first attempt at the ACON-port episodes was void: the harness built a compressor client
+only for the summariser condition, so the port fell back to replacing the history with a fixed
+placeholder string and failed every episode. Those episodes are marked invalid on disk and excluded,
+and a test now fails if the port is ever left without a client. (iii) The first scripted sweep of
+T24 failed every policy, including keep-everything, because the scripted reader's finaliser copied
+the target file's own placeholder values; it was fixed and the sweep re-run.
+
+% =====================================================================================
+\section{Results}\label{sec:results}
+
+\subsection{The registered round, and how two tasks were chosen}\label{sec:round}
+
+\input{tables/tab_round.tex}
+
+The comparison began as a pre-registered round of five tasks at one seed, the threshold summariser
+against our policy on each (Table~\ref{tab:round}). On the two question tasks both arms completed
+the work and read every required file. On the code task both passed the checker, but the summariser
+did so after a single \code{grep} that read none of the eight reference files; the context never
+grew, its compressor never ran, and under our counting rule it is not a counted pass. On the two
+tasks built for that round, a twelve-hop clue chain and sixteen modules whose constants sit beyond
+the first page, neither arm completed: the summariser exhausted its token budget, and our policy
+stopped short of the required evidence and failed the checker.
+
+Everything that follows, the three-seed replication and the comparison with ACON's compressor, was
+run on the two question tasks only, \emph{because} they were the two on which both arms completed at
+the first seed. We state this selection plainly: a reader should weigh the head-to-head as a result
+about tasks this model can finish, not as a result about all five.
+
+\input{tables/tab_headtohead.tex}
+
+\subsection{The exchange rate between peak and total}\label{sec:exchange}
+
+Table~\ref{tab:headtohead} summarises the head-to-head and Table~\ref{tab:episodes}
+(Appendix~\ref{app:episodes}) lists every episode. Against the threshold summariser, the certificate
+policy held the median peak prompt at \PeakMedLookupOurs{} against \PeakMedLookupSumm{} tokens on
+T30C and \PeakMedHopOurs{} against \PeakMedHopSumm{} on T31C: \PeakRatioLookup{} and
+\PeakRatioHop{} of the summariser's peak, lower in every one of the six paired episodes.
+
+It paid for that in total tokens. Its median total was \TotalRatioLookup{} times the summariser's on
+T30C (\TotalMedLookupOurs{} against \TotalMedLookupSumm{}) and \TotalRatioHop{} times on T31C
+(\TotalMedHopOurs{} against \TotalMedHopSumm{}). The mechanism is visible in the re-read counts. The
+summariser re-read nothing in any episode (\RereadMinSumm{} re-reads) and took between
+\StepsMinSumm{} and \StepsMaxSumm{} steps; the certificate policy re-read between \RereadMinOurs{}
+and \RereadMaxOurs{} times and took between \StepsMinOurs{} and \StepsMaxOurs{} steps. It frees a
+page, the agent goes back for it, and the extra steps cost more than the smaller prompts save.
+
+The certificate policy's cost is also far less predictable. On T30C its totals ranged from
+\TotalMinOursLookup{} to \TotalMaxOursLookup{} tokens across three replicates of the same cell,
+whereas the summariser's totals across all six of its episodes lay between \TotalMinSumm{} and
+\TotalMaxSumm{}. A policy whose cost depends on how often the agent returns to freed pages is harder
+to budget for than one whose cost is set by a token threshold.
+
+Completion was equal on T30C and one episode worse on T31C, where the summariser passed
+\PassHopSumm{} and the certificate policy \PassHopOurs{}. We therefore do not claim that the
+certificate policy is cheaper than a summariser: on total tokens it is not, on these tasks. Its
+advantage is peak context, which is what decides whether an episode can run at all on a model with
+a small context limit.
+
+\subsection{Against ACON's released compressor}\label{sec:acon}
+
+ACON's compressor reached the lowest peak of any policy: \PeakMedLookupAcon{} on T30C and
+\PeakMedHopAcon{} on T31C, against our \PeakMedLookupOurs{} and \PeakMedHopOurs{}. Keeping a single
+turn and a summary is tighter than keeping a notes channel, the newest page and the agent's other
+unfreed steps, and our policy does not have the smallest peak. It has the smallest peak among the policies that completed the
+work: ACON's compressor passed \PassLookupAcon{} on T30C and \PassHopAcon{} on T31C, against our
+\PassLookupOurs{} and \PassHopOurs{}.
+
+Two further differences are in Table~\ref{tab:headtohead}. In ACON's compressor's T30C episodes
+(median total \TotalMedLookupAcon{} tokens) the compressor itself spent a median of
+\CompMedLookupAcon{}, in eight or nine compressions per episode, each of which re-sends the history
+it is about to replace. The certificate policy spent \CompMedLookupOurs{} compressor tokens, because
+its precondition is a string match, not a model call. And on T31C ACON's compressor read \AconHopEvidence{}
+required evidence files in every episode, the reason it never passed.
+
+\paragraph{Where ACON's compressor is better.} It reached a lower peak on both tasks, took fewer steps
+(\StepsMinAcon{}--\StepsMaxAcon{} against our \StepsMinOurs{}--\StepsMaxOurs{}), and its totals were
+far more stable (\TotalMinAcon{}--\TotalMaxAcon{} across all six episodes, against our
+\TotalMinOurs{}--\TotalMaxOurs{}). Where the requirement is a small, predictable prompt and the task
+has no multi-hop dependency, it is the better engineering choice on this evidence.
+
+\subsection{How the methods fail}\label{sec:failures}
+
+\input{tables/tab_failures.tex}
+
+Table~\ref{tab:failures} counts every answer in every failed episode. ACON's compressor failed
+\AconFailRuns{} episodes. In \AconFailWrongRuns{} of them it wrote confident wrong answers,
+\AconWrongTotal{} in all, \AconWrongHop{} of them on the two-hop task; in the remaining one it left
+\AconBlankTotal{} answers blank. Every wrong answer is a decoy code: the value printed on a line that
+states it is not valid. The certificate policy failed \OursFailRuns{} episode, with
+\OursWrongTotal{} wrong answers and \OursBlankTotal{} left blank.
+
+\paragraph{The mechanism on ACON's side.} On T31C, ACON's episode reads the question file, all eight
+clue pages and one evidence page, and then answers. The summary it carried at that point, recovered
+from the prompt record of seed 0, records an intention as though it were progress: it states that the
+agent ``will follow the NEXT pointers to read the evidence files'' and that it has read the evidence
+file for Q8. The outstanding work stops being visible. The single raw turn that ACON's configuration
+retains is the evidence page for Q8, which carries decoy codes for the other seven questions; on two
+of three seeds the agent filled those seven in from the decoy lines and scored one of eight.
+
+\paragraph{The mechanism on ours.} From the pages the agent reads, the certificate policy takes an
+answer only from the question's own answer line, so no decoy it reads becomes a note
+(Proposition~\ref{prop:prov}), and in our episodes no fact the notes held was wrong
+(\S\ref{sec:guarantee}). A freed page's content survives only as notes. Nothing in the method stops
+the agent copying a decoy from the page in view, or writing one into a file
+(\S\ref{sec:nonguarantee}); in our episodes it did neither, and in the episode it failed it left
+\OursBlankTotal{} answers blank and wrote \OursWrongTotal{} wrong. A blank is detectable by whatever
+consumes the agent's output; a plausible wrong value is not.
+
+\paragraph{Is it the attribution, or the task?} To test whether the attribution rule is what keeps
+decoys out of the notes, we replayed the recorded observations of our \ReplayEpisodes{} episodes through a
+harvester without it: the rule the write path already uses, which files every \code{Qk=value} under
+question $k$, applied to every page read. The test was registered before it was run, and no model is
+called (\code{eval/replay\_recorded.py}). On T30C, \UnattribLookupMax{} decoy codes would have entered
+the notes, because its decoy lines do not have that form. On T31C, whose rumour lines do, decoys
+would have entered the notes in all \UnattribHopEpisodes{} episodes, up to \UnattribHopMax{} at once.
+In the episodes that passed, each would have been displaced when the agent read that question's
+evidence page; in the failed episode the notes would have ended holding a decoy for each of the
+\UnattribFailBlank{} questions the agent left blank. On T31C, then, the attribution rule is what kept
+decoys out of the notes; on T30C it was the task's format. What the agent would have answered from
+such notes we cannot say without running the model.
+
+We do not present this as a rule without exceptions. One of ACON's compressor's failures was blank
+rather than wrong, and the propositions of \S\ref{sec:guarantee} keep decoys out of the notes, not
+out of the agent's answers. What the counts support is narrower and, we think, more useful: under
+the same agent, the same tasks and the same accounting, the policy that writes summaries from the
+compressor's judgement produced wrong answers that cited invalid lines, and the certificate policy
+did not.
+
+% =====================================================================================
+\subsection{Real third-party code}\label{sec:realcode}
+
+\input{tables/tab_t24_oracle.tex}
+
+Table~\ref{tab:t24} reports T24 under a scripted reader that reads every file in fixed 200-line
+pages. Because the reader is a script with no model, these are task-validity results: they show what
+each rule keeps when the same pages are read in the same order. Keeping everything passed at a peak of
+\TPeakFull{}. The last-eight window failed at \TPeakLastK{}: it lost exactly the four constants that sit in the
+two files read first, and kept the four in the two files read last. The certificate policy passed at
+\TPeakOurs{}, close to the window's peak, because the constants were copied into the notes before
+those pages left. Rules without the constant recogniser failed.
+
+\input{tables/tab_t24_live.tex}
+
+With the live agent (Table~\ref{tab:t24live}, one episode per policy) no policy finished, including
+keep-everything. These failures are dominated by the agent's own reading choices rather than by
+compaction: in the certificate episode the agent never opened the two files that hold five of the
+eight constants. We report them because they are the live result, and we draw no comparison from a single
+episode.
+
+\paragraph{What the recogniser captures.}
+
+\input{tables/tab_recogniser.tex}
+
+Table~\ref{tab:recogniser} compares the shipped line pattern with Python's own parser on the
+\RecConstants{} module-level constants of the T24 corpus. The line pattern captured \RecRegexWhole{}
+whole, captured \RecRegexPartial{} as an opening bracket only, and missed \RecRegexMissed{}: a typed
+assignment and six path constants whose values exceed its 40-character limit. The bracket captures
+are the case in which the certificate passes on a worthless value (\S\ref{sec:nonguarantee}). A parser
+over single pages, which grows each statement one line at a time until it parses, captured all
+\RecPageStmtWhole{} whole with \RecPageStmtWrong{} wrong values. Only \RecPagesThatParseOnTheirOwn{}
+of the \RecPages{} pages parse as a whole, so the parse must be per statement. This parser was
+written after we had seen the corpus; its row is an existence proof that the gap closes without a
+model, not a held-out result.
+
+We therefore ran it again, unchanged, on code it was never developed on, under a test registered
+in advance: every top-level module of the Python \HeldPython{} standard library, \HeldFiles{} files,
+with the file list and the measuring code frozen by hash before the run
+(\code{eval/extractor\_heldout.py}). Of the \HeldConstants{} module-level constants in the
+\HeldFilesWithConst{} files that define any, it captured \HeldPageStmtWhole{} whole
+(\HeldStmtWholePct{}), with \HeldPageStmtWrong{} wrong values and \HeldPageStmtCutByPageEdge{} cut by
+a page edge. The \HeldPageStmtMissed{} it missed are all later names in chained assignments, such as
+the second name in \code{BOM\_LE = BOM\_UTF16\_LE = \ldots}; it reads only the first. The registered
+prediction, at least 90\% whole with no wrong value, was met. The shipped line pattern captured
+\HeldRegexWhole{} of the same constants whole (\HeldRegexWholePct{}). This is a held-out result for
+the recogniser on Python code; the parser has not yet been run inside the policy on any task.
+
+% =====================================================================================
+\section{Negative results}\label{sec:negative}
+
+\paragraph{A learned eviction rule.} We pre-registered an attempt to learn, from model-free features,
+a per-page hazard that a freed page will be needed again, and to order evictions by it. On the
+registered endpoint, pooled leave-one-task-out AUROC, the fit scored \HazAuroc{}; the same pipeline
+with labels permuted within task scored \HazNull{}. Most of the apparent signal is separation between
+tasks rather than between pages, and the pre-registered verdict is unresolved because it turned on an
+unregistered regularisation parameter. We do not use the rule. We also record a process error made
+during that analysis: an endpoint was renamed to a better estimator after the data had been seen, and
+the change was reverted.
+
+\paragraph{Two failed predictions.} Two predictions registered before the round both failed. One
+held that on the paged-constant task a constant-harvesting arm would pass while a recency arm
+failed; our arm failed, having read \RoundPagedOursRead{} required files. The other held that on the twelve-hop
+chain a certificate arm would pass having read all twelve; it failed at \RoundChainOursRead{}
+(Table~\ref{tab:round}). On the scripted reader both tasks separated the arms cleanly; with the live
+model, at one seed, the separation did not carry over. A third prediction, comparing peaks on at
+least three of the five tasks, is met as written, but only because it counts two tasks on which
+\emph{neither} arm completed; that is a defect in how it was written, and we do not count it.
+
+\paragraph{A model-based extractor.} Replacing the line patterns with a model that reads each page and
+reports facts, behind the same certificate, passed \CfourNPassed{} of \CfourNRuns{} recorded episodes.
+This is not evidence against model-based extraction: the harvester sent the model only the first
+3{,}500 characters of each page, and the pages are longer, so it never saw most of what it was asked
+to extract. The defect remains in the code and the arm has not been re-run.
+
+% =====================================================================================
+\section{Threats to validity}\label{sec:threats}
+
+\paragraph{One agent model.} Every live result uses Codestral. Earlier rounds used other models under
+other prompts and harness versions; we do not compare them with these results, and we make no claim
+that any finding transfers to another model.
+
+\paragraph{Our own tasks.} T30C and T31C were designed by us, with structured answer lines that our
+recogniser reads. They are hop-enforced and leak-audited, but a reviewer may reasonably ask whether a
+method succeeds on tasks shaped for it. Our answer is partial: the recogniser was frozen before the
+third-party T24 corpus existed, and on that corpus we report its limits rather than a ranking.
+
+\paragraph{Task selection.} The replicated comparison uses the two of five registered tasks on
+which both arms completed at the first seed (\S\ref{sec:round}). Tasks on which this model could not
+finish under either policy cannot show a difference in how policies compact, but the choice was made
+after seeing results, and the head-to-head should be read with that in mind.
+
+\paragraph{Replicate seeds.} Three seeds at temperature zero are replicates of one call sequence,
+not independent samples. We report counts, medians and ranges, and compute no confidence interval or
+significance test over them.
+
+\paragraph{The ACON port.} The port reproduces ACON's released history compressor, but it runs with
+our agent loop, with Codestral rather than the GPT-4.1 of their paper as the compressor, and without
+their guideline optimiser. A stronger compressor model would likely write better summaries. Our
+results are a measurement of ACON's released compressor in this harness, not of ACON's published
+system on its own benchmarks, which we did not run.
+
+\paragraph{Small numbers.} Six episodes per policy cannot establish a rate. The failure-mode contrast
+rests on five failed episodes in all.
+
+\paragraph{The measures are ours.} Peak includes the system prompt and total includes the
+compressor's tokens. Neither is directly commensurable with published figures defined otherwise, and
+we state no difference between our numbers and published ones.
+
+\paragraph{The implemented check.} The property our results rest on, that a freed page's credited
+values are in the notes the agent sees, holds by construction and was verified on every episode we
+report (\S\ref{sec:guarantee}). The substring check our code runs by default before a free could not
+have caught a violation on these tasks. The corrected check, against the rendered notes alone, is
+implemented as an opt-in setting, and an exact replay shows that it would have made every recorded
+decision the same; a reimplementation should use it.
+
+% =====================================================================================
+\section{Discussion}\label{sec:discussion}
+
+The certificate changes what compaction risks rather than how much it saves. A summariser risks the
+content of its record: when its judgement is wrong, the agent continues from a record that is wrong,
+and the errors are plausible. The certificate risks steps: when it frees something the agent needs,
+the agent pays to read it again, and when it could not keep up, in our runs it left the answer
+blank. Which risk is
+preferable depends on what consumes the agent's output. A pipeline that checks for missing fields can
+catch a blank; very little catches a confident value that looks right.
+
+The same results show the price. Re-reading made the certificate policy more expensive in total
+tokens than a summariser on both tasks, and much less predictable. Its advantage is peak context, and
+on a model whose context limit is smaller than a summariser's peak, that is the difference between an
+episode that runs and one that does not.
+
+The method's boundary is its recogniser, and the measurements in \S\ref{sec:realcode} show that the
+boundary is a matter of syntax rather than of judgement: indentation, type annotations, value length,
+values spread over several lines, and file formats other than Python. On held-out Python code a
+statement parser, with no model call, captured \HeldStmtWholePct{} of the module-level constants
+whole, every one of the \HeldMultiline{} multi-line values among them (\S\ref{sec:realcode}), and the
+certificate around it does not change. Indented definitions and file formats other than Python were
+not tested. The natural next step is to run the policy with that parser as its recogniser
+and the corrected check on, first scripted and then with the model, on tasks registered in advance.
+
+% =====================================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We studied a compaction policy that deletes a page of an agent's context only once the values
+extracted from it, credited to the question they answer, are held in notes the agent sees at every
+step, with no model call. Against a threshold
+summariser it cut peak context to about a sixth and paid for it in re-reads and total tokens. Against
+a faithful port of ACON's released compressor, which reached a lower peak, it completed more episodes,
+and when it failed it left answers blank, where ACON's compressor mostly wrote decoy values from lines
+that said they were invalid. The evidence is narrow, one model on tasks of our own construction, and we
+have stated where it stops. What it supports is that requiring this precondition before deletion
+keeps decoys out of what the agent carries forward and, in our runs, turned the failure from a wrong
+answer into a missing one.
+
+% =====================================================================================
+\section*{Data and code availability}
+\todo{State the repository location and licence. The harness, policies, tasks, run artifacts and the
+script that generates every number in this paper (\code{paper/journal/build\_tables.py}) are in the
+project repository; the ACON source files used in T24 are MIT-licensed.}
+
+\section*{Acknowledgements}
+\todo{Funding, compute and acknowledgements, if any.}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% =====================================================================================
+\appendix
+\section{Every episode of the head-to-head}\label{app:episodes}
+\input{tables/tab_episodes.tex}
+
+\section{Reproducing the numbers}\label{app:repro}
+Every figure in this paper is produced by \code{paper/journal/build\_tables.py}, which reads the
+runs' own \code{result.json} files, the hop-coverage artifacts and the analysis artifacts named in
+\code{paper/journal/PROVENANCE.md}, and writes the tables and the macros used in the text. The set of
+episodes that make up the head-to-head, including the one re-run, is read from the same list that
+drives the project's comparison page, so the two cannot disagree.
+
+\end{document}

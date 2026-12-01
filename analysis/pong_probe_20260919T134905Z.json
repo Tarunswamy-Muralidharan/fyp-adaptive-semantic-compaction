@@ -1,0 +1,37 @@
+{
+  "stamp": "20260919T134905Z",
+  "rows": [
+    {
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "reachable": true,
+      "latency_s": 7.134,
+      "usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 11,
+        "total_tokens": 12,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "usage_fields": [
+        "completion_tokens",
+        "completion_tokens_details",
+        "prompt_tokens",
+        "prompt_tokens_details.audio_tokens",
+        "prompt_tokens_details.cache_write_tokens",
+        "prompt_tokens_details.cached_tokens",
+        "service_tier",
+        "total_tokens"
+      ],
+      "content": "P",
+      "finish_reason": "length",
+      "error": null,
+      "at": "2026-09-19T13:48:58Z"
+    }
+  ]
+}

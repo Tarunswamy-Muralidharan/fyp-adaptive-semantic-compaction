@@ -1,0 +1,246 @@
+[
+  {
+    "task_id": "T30",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 52244,
+    "agent_prompt_tokens": 262616,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 262616,
+    "wall_s": 0.22,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C0_oracle_s0_20260814T080013Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C3",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 14,
+    "peak_tokens": 46495,
+    "agent_prompt_tokens": 256682,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 256682,
+    "wall_s": 0.2,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 209
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 779
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 537
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 553
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2246
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "Q1 pred='' gold='Mary Shelley' em=False\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=0.875 F1=0.875 hits=7/8\nFAIL not all eight\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C3_oracle_s0_20260814T080013Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 12650,
+    "agent_prompt_tokens": 104456,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 104456,
+    "wall_s": 0.28,
+    "compact_events": [
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C4_oracle_s0_20260814T080013Z"
+  }
+]

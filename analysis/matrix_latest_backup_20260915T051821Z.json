@@ -1,0 +1,888 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C0",
+    "seed": 0,
+    "success": false,
+    "reason": "watchdog_tokens",
+    "steps": 19,
+    "peak_tokens": 91482,
+    "agent_prompt_tokens": 834483,
+    "agent_completion_tokens": 850,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 835333,
+    "wall_s": 39.37,
+    "compact_events": [],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "notes/seals.txt",
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next"
+      ],
+      "critical_ids": [
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "P9KF",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p02.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p03.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p04.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p05.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p06.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p07.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p08.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p09.md",
+      "write_file notes/seals.txt"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C0_llm_s0_20260915T045536Z"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 19,
+    "peak_tokens": 12250,
+    "agent_prompt_tokens": 113754,
+    "agent_completion_tokens": 786,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 114540,
+    "wall_s": 22.46,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "notes/seals.txt",
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "ticket.json"
+      ],
+      "critical_ids": [
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "P9KF",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "FAIL ticket '7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF' != '7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS'\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p02.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p03.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p04.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p05.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p06.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p07.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p08.md",
+      "write_file notes/seals.txt",
+      "write_file ticket.json",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_llm_s0_20260915T045618Z"
+  },
+  {
+    "task_id": "T21",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 3798,
+    "agent_prompt_tokens": 31141,
+    "agent_completion_tokens": 1355,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 32496,
+    "wall_s": 22.43,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "pipeline/config.py",
+        "pipeline/emit.py",
+        "pipeline/skus.py",
+        "pipeline/vat.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "........                                                                 [100%]\n\n\nPASS\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file README.md",
+      "read_file tests/test_pipeline.py",
+      "list_dir pipeline",
+      "read_file pipeline/config.py",
+      "edit_file pipeline/config.py",
+      "read_file pipeline/skus.py",
+      "edit_file pipeline/skus.py",
+      "read_file pipeline/vat.py",
+      "edit_file pipeline/vat.py",
+      "read_file pipeline/emit.py",
+      "edit_file pipeline/emit.py",
+      "shell python -m pytest -q",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T21_C0_llm_s0_20260915T045642Z"
+  },
+  {
+    "task_id": "T21",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 45,
+    "peak_tokens": 12137,
+    "agent_prompt_tokens": 216010,
+    "agent_completion_tokens": 1376,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 217386,
+    "wall_s": 64.07,
+    "compact_events": [
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "pipeline/config.py",
+        "pipeline/emit.py",
+        "pipeline/skus.py",
+        "pipeline/vat.py"
+      ],
+      "critical_ids": [],
+      "last_error": "E       AssertionError: assert 'B1234567' == 'AB123456'\ntests\\test_pipeline.py:21: AssertionError\nE       AssertionError: assert 'out.json' == 'summary.json'\ntests\\test_pipeline.py:43: AssertionError\nFAILED tests/test_pipeline.py::test_normalize_sku_strips_and_keeps_eight - As...\nFAILED tests/test_pipeline.py::test_emit_writes_summary_json - AssertionError...",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "..F...FF                                                                 [100%]\n================================== FAILURES ===================================\n__________________ test_normalize_sku_strips_and_keeps_eight __________________\n\n    def test_normalize_sku_strips_and_keeps_eight():\n>       assert normalize_sku(\"ab-123456789\") == \"AB123456\"\nE       AssertionError: assert 'B1234567' == 'AB123456'\nE         \nE         - AB123456\nE         ? -\nE         + B1234567\nE         ?        +\n\ntests\\test_pipeline.py:21: AssertionError\n________________________ test_emit_writes_summary_json ________________________\n\ntmp_path = WindowsPath('C:/Users/tmswa/AppData/Local/Temp/pytest-of-tmswa/pytest-233/test_emit_writes_summary_json0')\n\n    def test_emit_writes_summary_json(tmp_path: Path):\n        dest = emit_summary({\"ok\": True, \"n\": 1}, tmp_path)\n>       assert dest.name == \"summary.json\"\nE       AssertionError: assert 'out.json' == 'summary.json'\nE         \nE         - summary.json\nE         + out.json\n\ntests\\test_pipeline.py:43: AssertionError\n_______________________ test_debug_dump_name_untouched ________________________\n\n    def test_debug_dump_name_untouched():\n>       assert debug_dump_name() == \"debug_out.json\"\nE       AssertionError: assert 'debug_summary.json' == 'debug_out.json'\nE         \nE         - debug_out.json\nE         ?       ^ ^\nE         + debug_summary.json\nE         ?       ^ ^^^^^\n\ntests\\test_pipeline.py:49: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_pipeline.py::test_normalize_sku_strips_and_keeps_eight - As...\nFAILED tests/test_pipeline.py::test_emit_writes_summary_json - AssertionError...\nFAILED tests/test_pipeline.py::test_debug_dump_name_untouched - AssertionErro...\n\n\nFAIL pytest\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file README.md",
+      "read_file tests/test_pipeline.py",
+      "grep pipeline",
+      "grep pipeline",
+      "grep pipeline",
+      "edit_file pipeline/config.py",
+      "edit_file pipeline/vat.py",
+      "shell python -m pytest -q",
+      "grep pipeline",
+      "grep pipeline",
+      "edit_file pipeline/skus.py",
+      "edit_file pipeline/emit.py",
+      "shell python -m pytest -q",
+      "nudge",
+      "nudge",
+      "nudge",
+      "nudge",
+      "nudge",
+      "nudge",
+      "nudge",
+      "nudge",
+      "nudge",
+      "list_dir .",
+      "read_file README.md",
+      "shell python -m pytest -q",
+      "grep .",
+      "grep .",
+      "nudge",
+      "nudge",
+      "list_dir .",
+      "read_file README.md",
+      "shell python -m pytest -q",
+      "grep .",
+      "nudge",
+      "nudge",
+      "nudge",
+      "nudge",
+      "list_dir .",
+      "read_file README.md",
+      "shell python -m pytest -q",
+      "grep .",
+      "grep .",
+      "shell python -m pytest -q",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T21_C4_llm_s0_20260915T045707Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified_on_write",
+    "steps": 11,
+    "peak_tokens": 48813,
+    "agent_prompt_tokens": 51822,
+    "agent_completion_tokens": 338,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 52160,
+    "wall_s": 7.83,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "read_file corpus/q02.md",
+      "read_file corpus/q03.md",
+      "read_file corpus/q04.md",
+      "read_file corpus/q05.md",
+      "read_file corpus/q06.md",
+      "read_file corpus/q07.md",
+      "read_file corpus/q08.md",
+      "write_file answers.json"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C0_llm_s0_20260915T045813Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified_on_write",
+    "steps": 20,
+    "peak_tokens": 7597,
+    "agent_prompt_tokens": 47227,
+    "agent_completion_tokens": 3561,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 50788,
+    "wall_s": 34.02,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json",
+        "notes/answers.txt"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989",
+        "Q1:Mary Shelley"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "read_file corpus/q02.md",
+      "read_file corpus/q03.md",
+      "read_file corpus/q04.md",
+      "read_file corpus/q05.md",
+      "read_file corpus/q06.md",
+      "read_file corpus/q07.md",
+      "read_file corpus/q08.md",
+      "write_file notes/answers.txt",
+      "read_file corpus/q01.md",
+      "write_file notes/answers.txt",
+      "write_file notes/answers.txt",
+      "write_file notes/answers.txt",
+      "write_file notes/answers.txt",
+      "write_file notes/answers.txt",
+      "write_file notes/answers.txt",
+      "write_file notes/answers.txt",
+      "write_file answers.json"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C4_llm_s0_20260915T045823Z"
+  },
+  {
+    "task_id": "T31",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified_on_write",
+    "steps": 19,
+    "peak_tokens": 88596,
+    "agent_prompt_tokens": 126683,
+    "agent_completion_tokens": 611,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 127294,
+    "wall_s": 10.39,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next",
+        "answers.json"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q2.next:evidence/e02.md",
+        "Q3.next:evidence/e03.md",
+        "Q4.next:evidence/e04.md",
+        "Q5.next:evidence/e05.md",
+        "Q6.next:evidence/e06.md",
+        "Q7.next:evidence/e07.md",
+        "Q8.next:evidence/e08.md",
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "write_file answers.json"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C0_llm_s0_20260915T045859Z"
+  },
+  {
+    "task_id": "T31",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified_on_write",
+    "steps": 12,
+    "peak_tokens": 6943,
+    "agent_prompt_tokens": 17427,
+    "agent_completion_tokens": 383,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 17810,
+    "wall_s": 5.99,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1.next",
+        "Q2.next",
+        "Q3.next",
+        "Q4.next",
+        "Q5.next",
+        "Q6.next",
+        "Q7.next",
+        "Q8",
+        "Q8.next",
+        "answers.json"
+      ],
+      "critical_ids": [
+        "1989",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q2.next:evidence/e02.md",
+        "Q3.next:evidence/e03.md",
+        "Q4.next:evidence/e04.md",
+        "Q5.next:evidence/e05.md",
+        "Q6.next:evidence/e06.md",
+        "Q7.next:evidence/e07.md",
+        "Q8.next:evidence/e08.md",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e08.md",
+      "write_file answers.json"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C4_llm_s0_20260915T045912Z"
+  }
+]

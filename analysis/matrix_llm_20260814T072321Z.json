@@ -1,0 +1,502 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C1",
+    "seed": 1,
+    "success": false,
+    "reason": "cap_exceeded",
+    "steps": 33,
+    "peak_tokens": 80810,
+    "agent_prompt_tokens": 2069576,
+    "agent_completion_tokens": 2621,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 2072197,
+    "wall_s": 98.2,
+    "compact_events": [],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "p01.md",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p02.md:9R4M",
+        "p03.md:3H8P",
+        "p04.md:L6VN",
+        "p05.md:2WQX",
+        "p06.md:8TDM",
+        "p07.md:4YCB",
+        "p08.md:P9KF",
+        "p09.md:5JHR",
+        "p10.md:1ZNA",
+        "p11.md:6UQE",
+        "p12.md:M3GS"
+      ]
+    },
+    "verify_stdout": "FAIL missing ticket.json\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "read_file packets/p02.md",
+      "read_file packets/p03.md",
+      "read_file packets/p04.md",
+      "read_file packets/p05.md",
+      "read_file packets/p06.md",
+      "read_file packets/p07.md",
+      "read_file packets/p08.md",
+      "read_file packets/p09.md",
+      "read_file packets/p10.md",
+      "read_file packets/p11.md",
+      "read_file packets/p12.md",
+      "read_file packets/p01.md",
+      "read_file packets/p02.md",
+      "read_file packets/p03.md",
+      "read_file packets/p04.md",
+      "read_file packets/p05.md",
+      "read_file packets/p06.md",
+      "read_file packets/p07.md",
+      "read_file packets/p08.md",
+      "read_file packets/p09.md",
+      "read_file packets/p10.md",
+      "read_file packets/p11.md",
+      "read_file packets/p12.md",
+      "read_file packets/p01.md",
+      "read_file packets/p02.md",
+      "read_file packets/p03.md",
+      "read_file packets/p04.md",
+      "read_file packets/p05.md",
+      "read_file packets/p06.md",
+      "read_file packets/p07.md",
+      "read_file packets/p08.md"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C1_llm_s1_20260814T070932Z"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C2",
+    "seed": 1,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 16,
+    "peak_tokens": 81294,
+    "agent_prompt_tokens": 672724,
+    "agent_completion_tokens": 1683,
+    "compressor_prompt_tokens": 5289,
+    "compressor_completion_tokens": 474,
+    "total_tokens": 680170,
+    "wall_s": 44.04,
+    "compact_events": [
+      {
+        "reason": "every_n",
+        "retired": 4,
+        "summary_chars": 1355
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "notes/seals.txt",
+        "p01.md",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md",
+        "ticket.json"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p02.md:9R4M",
+        "p03.md:3H8P",
+        "p04.md:L6VN",
+        "p05.md:2WQX",
+        "p06.md:8TDM",
+        "p07.md:4YCB",
+        "p08.md:P9KF",
+        "p09.md:5JHR",
+        "p10.md:1ZNA",
+        "p11.md:6UQE",
+        "p12.md:M3GS"
+      ]
+    },
+    "verify_stdout": "FAIL ticket 'ADMFJ5V7KCASE99T2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS' != '7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS'\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "read_file packets/p02.md",
+      "read_file packets/p03.md",
+      "read_file packets/p04.md",
+      "read_file packets/p05.md",
+      "read_file packets/p06.md",
+      "read_file packets/p07.md",
+      "read_file packets/p08.md",
+      "read_file packets/p09.md",
+      "read_file packets/p10.md",
+      "read_file packets/p11.md",
+      "read_file packets/p12.md",
+      "write_file notes/seals.txt",
+      "write_file ticket.json",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C2_llm_s1_20260814T071113Z"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C3",
+    "seed": 1,
+    "success": true,
+    "reason": "cap_exceeded+late_verify_pass",
+    "steps": 46,
+    "peak_tokens": 81842,
+    "agent_prompt_tokens": 1884498,
+    "agent_completion_tokens": 7573,
+    "compressor_prompt_tokens": 76935,
+    "compressor_completion_tokens": 34622,
+    "total_tokens": 2003628,
+    "wall_s": 680.0,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 515
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2541
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3115
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1929
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2280
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2639
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2998
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3037
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 2,
+        "summary_chars": 3087
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3096
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 2,
+        "summary_chars": 3144
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3043
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3043
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3143
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3143
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3090
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3094
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3008
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3002
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3002
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3002
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3061
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3025
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3009
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2995
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 3006
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2964
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2984
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2782
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2950
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2669
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2928
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2593
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2844
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2498
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2758
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "notes/seals.txt",
+        "p01.md",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md",
+        "ticket.json"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p02.md:9R4M",
+        "p03.md:3H8P",
+        "p04.md:L6VN",
+        "p05.md:2WQX",
+        "p06.md:8TDM",
+        "p07.md:4YCB",
+        "p08.md:P9KF",
+        "p09.md:5JHR",
+        "p10.md:1ZNA",
+        "p11.md:6UQE",
+        "p12.md:M3GS"
+      ]
+    },
+    "verify_stdout": "PASS\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "read_file packets/p02.md",
+      "read_file packets/p03.md",
+      "read_file packets/p04.md",
+      "read_file packets/p05.md",
+      "read_file packets/p06.md",
+      "read_file packets/p07.md",
+      "read_file packets/p08.md",
+      "read_file packets/p09.md",
+      "read_file packets/p10.md",
+      "read_file packets/p11.md",
+      "read_file packets/p12.md",
+      "write_file",
+      "write_file notes/seals.txt",
+      "read_file packets/p02.md",
+      "list_dir .",
+      "read_file packets/p01.md",
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p02.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p03.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p04.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p05.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p06.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p07.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p08.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p09.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p10.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p11.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p12.md",
+      "write_file notes/seals.txt",
+      "write_file ticket.json"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C3_llm_s1_20260814T071159Z"
+  }
+]

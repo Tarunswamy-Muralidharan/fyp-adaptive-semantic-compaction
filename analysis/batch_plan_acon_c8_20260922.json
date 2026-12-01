@@ -1,0 +1,49 @@
+{
+  "_note": "2026-09-22 Amendment 3: ACON's released history compressor (arm C8, compactor/acon_port.py) on the two tasks where both existing arms completed, three seeds, same model and accounting as the 2026-09-21 head-to-head. Predictions P16/P17 registered first.",
+  "cells": [
+    {
+      "id": "T30C_C8",
+      "task": "T30C",
+      "condition": "C8",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    },
+    {
+      "id": "T31C_C8",
+      "task": "T31C",
+      "condition": "C8",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    }
+  ]
+}

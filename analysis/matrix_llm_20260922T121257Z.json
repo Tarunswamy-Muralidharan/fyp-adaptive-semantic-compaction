@@ -1,0 +1,60 @@
+[
+  {
+    "task_id": "T24",
+    "condition": "C0",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 15,
+    "peak_tokens": 11785,
+    "agent_prompt_tokens": 86746,
+    "agent_completion_tokens": 897,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 87643,
+    "wall_s": 27.24,
+    "compact_events": [],
+    "slots": {
+      "goal": "Read the four real source files under src/ and set every constant in target.py to the value defined in its source file.",
+      "acceptance": "target.py assigns all eight constants their exact source values and src/ is unmodified",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "target.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "MAX_LENGTH_TRUNCATE_CONTENT got='20000' want='20000' ok=True\nDEFAULT_MAX_LEN_OUTPUT got='50000' want='50000' ok=True\nMAX_OPERATIONS got='10000000' want='10000000' ok=True\nCACHE_SCHEMA_VERSION got='\"v2.2\"' want='\"v2.2\"' ok=True\nTIMEOUT_DURATION got='30' want='30' ok=True\nACTION_EXEC got='\"action_is_effective\"' want='\"action_is_effective\"' ok=True\nDEFAULT_MODEL got='\"gpt-4o-2024-05-13\"' want=\"'gpt-4o-2024-05-13'\" ok=False\nDEFAULT_RESULT_DIR got='\"./results\"' want=\"'./results'\" ok=False\nFAIL wrong or missing: DEFAULT_MODEL, DEFAULT_RESULT_DIR\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file README.md",
+      "read_file src/local_python_executor.py",
+      "edit_file target.py",
+      "edit_file target.py",
+      "edit_file target.py",
+      "read_file src/analysis_utils.py",
+      "edit_file target.py",
+      "read_file src/env.py",
+      "edit_file target.py",
+      "edit_file target.py",
+      "read_file src/eval_main.py",
+      "edit_file target.py",
+      "edit_file target.py",
+      "finish"
+    ],
+    "peak_api": 11785,
+    "peak_est": 9214,
+    "cost_usd_total": null,
+    "cached_tokens_total": 45312,
+    "reasoning_tokens_total": 0,
+    "provider": "mistral",
+    "usage_calls": 13,
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T24_C0_llm_s0_20260922T121227Z"
+  }
+]

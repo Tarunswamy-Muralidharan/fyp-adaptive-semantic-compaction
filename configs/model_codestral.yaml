@@ -1,0 +1,99 @@
+# Per-model config: Codestral via api.mistral.ai (Track A'/C'/D' anchor family).
+# Copy of configs/default.yaml with ONLY the model block changed, plus a
+# model_notes block (informational; no code path reads it) and a price placeholder.
+# Written 2026-09-18 (Week-1 item, FOUR_TRACK_PROGRAM_20260918.md). Do not edit
+# default.yaml; select this file with ASCC_CONFIG (see configs/README_models.md).
+# All conditions share the same model / caps.
+
+run:
+  seed: 0
+  condition: C0   # C0 | C1 | C2 | C3 | C4
+  notes: "phase0-skeleton"
+
+model:
+  provider: mistral
+  snapshot: codestral-latest          # as recorded in analysis/CODESTRAL_TABLE.md (2026-09-15/16)
+  base_url: https://api.mistral.ai/v1 # key: MISTRAL_API_KEY from .env (LLMClient.from_config picks it by host)
+  temperature: 0.0
+  max_tokens: 1024                    # not a reasoning model; 1024 is the recorded call shape
+  extra_body: {}                      # none needed; merged by LLMClient.from_config once the usage-logging build lands
+
+model_notes:
+  family: codestral
+  tier: minimum                       # floor / minimum / full tiers all include this family
+  prompt: v2                          # REQUIRED: ASCC_PROMPT=v2 (default prompt's other-task examples were parroted as fake tool output; SESSION_LOG 2026-09-15)
+  tool_shim: required                 # REQUIRED: ASCC_TOOL_SHIM=1 (polluted function names; name{json} text calls)
+  reasoning_tokens: none              # no hidden reasoning; PONG probe expected 0 reasoning tokens
+  usage_fields: "prompt_tokens, completion_tokens; no cached_tokens field on api.mistral.ai as of 2026-09-18 (verify with eval/pong_probe.py)"
+  known_quirks:
+    - "Strict role alternation: consecutive user messages rejected with 400; harness/llm.py merges user runs (bisected 2026-09-10)."
+    - "Free plan limits recorded 2026-09-15: 125 req/min, 625k tok/min; batch runner must respect them."
+    - "Batches all corpus reads in one turn on T30C (31 prompts for 56 steps): no per-state prompts, so T30C is excluded from Track C' E1."
+    - "Emits name{json} / name({json}) text tool calls on some turns instead of native calls: shim required."
+    - "Prompt-v2 diary: ~130 recorded episodes (2026-09-15/16), the only same-prompt prior for Stage A of Track A'."
+  price_usd_per_million:
+    input: null                       # PLACEHOLDER: fill from analysis/price_ledger.json (Week 1), never from memory
+    output: null                      # PLACEHOLDER
+    cached_input: null                # PLACEHOLDER: n/a unless the provider reports cache reads
+    source: "PLACEHOLDER: dashboard URL + fetch date"
+  status: recorded-family             # live smoke passed 2026-09-15 (T21 A0_baseline, 16 steps, 26 s)
+
+caps:
+  max_steps: 80
+  max_tokens_episode: 2000000   # agent + compressor; hard kill
+  tokenizer: vendor_usage      # vendor_usage | local_tiktoken
+
+logging:
+  trajectory_dir: trajectories/
+  log_tokens_in: true
+  log_tokens_out: true
+  log_compressor_tokens: true
+  log_peak_tokens: true
+
+# C1
+window:
+  k: 8
+
+# C2
+schedule:
+  every_n_turns: 6
+
+# C3 (ACON-like history threshold)
+threshold:
+  T_hist: 4096
+  T_obs: 1024          # unused until we add obs-only compression
+
+# C4
+adaptive:
+  B_mild: 3000
+  B_strong: 5000
+  theta: 500
+  progress_events: true
+  slots_enabled: true   # Phase 4 ablation: set false
+  ingest_clip: true     # observation masking after harvest
+  ingest_chars: 1600    # extractive keep budget per old dump
+  k_raw: 2              # last N tool dumps stay raw
+  llm_strong: false     # LLM summary off; JetBrains found masking cheaper
+
+protected_slots:
+  - goal
+  - acceptance
+  - rules
+  - paths_ids
+  - last_error
+  - plan_status
+
+# C5 / C6 off until Phase 3+
+optional:
+  agentdiet:
+    enabled: false
+    a: 2
+    b: 1
+    theta: 500
+  llmlingua2:
+    enabled: false
+
+compressor:
+  # Same snapshot as model unless an ablation is pre-registered.
+  snapshot: inherit
+  prompt_id: generic_v0

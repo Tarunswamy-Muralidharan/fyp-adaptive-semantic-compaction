@@ -1,0 +1,5 @@
+id: T01
+name: import_scatter
+goal: Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.
+acceptance: pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.
+progress: tests fail count decreases

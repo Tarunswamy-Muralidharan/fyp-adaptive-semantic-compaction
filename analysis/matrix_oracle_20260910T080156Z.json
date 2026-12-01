@@ -1,0 +1,303 @@
+[
+  {
+    "task_id": "T31",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 10125,
+    "agent_prompt_tokens": 162881,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 162881,
+    "wall_s": 1.62,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 8
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:Mary Shelley",
+        "Q2.next:evidence/e02.md",
+        "Q2:1969",
+        "Q3.next:evidence/e03.md",
+        "Q3:Canberra",
+        "Q4.next:evidence/e04.md",
+        "Q4:Alexander Fleming",
+        "Q5.next:evidence/e05.md",
+        "Q5:gold",
+        "Q6.next:evidence/e06.md",
+        "Q6:Amazon",
+        "Q7.next:evidence/e07.md",
+        "Q7:Picasso",
+        "Q8.next:evidence/e08.md",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C4_oracle_s0_20260910T080148Z"
+  },
+  {
+    "task_id": "T21",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 15,
+    "peak_tokens": 7347,
+    "agent_prompt_tokens": 33759,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 33759,
+    "wall_s": 7.02,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "tests\\test_pipeline.py:12: AssertionError\ntests\\test_pipeline.py:17: AssertionError\nE       AssertionError: assert 'B1234567' == 'AB123456'\ntests\\test_pipeline.py:21: AssertionError\ntests\\test_pipeline.py:30: AssertionError\ntests\\test_pipeline.py:37: AssertionError\nE       AssertionError: assert 'out.json' == 'summary.json'\ntests\\test_pipeline.py:43: AssertionError\nFAILED tests/test_pipeline.py::test_batch_limit_is_production_size - assert 6...\nFAILED tests/test_pipeline.py::test_clip_batch_uses_limit - assert [0, 1, 2, ...\nFAILED tests/test_pipeline.py::test_normalize_sku_strips_and_keeps_eight - As...\nFAILED tests/test_pipeline.py::test_vat_is_twenty_percent - assert 1500 == 2000\nFAILED tests/test_pipeline.py::test_line_total_includes_vat - assert 300 == 400\nFAILED tests/test_pipeline.py::test_emit_writes_summary_json - AssertionError...",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "........                                                                 [100%]\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T21_C4_oracle_s0_20260910T080149Z"
+  }
+]

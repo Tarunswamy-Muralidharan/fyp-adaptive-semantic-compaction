@@ -1,0 +1,274 @@
+[
+  {
+    "task_id": "T31",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "llm_error:APIConnectionError:Connection error.",
+    "steps": 44,
+    "peak_tokens": 43579,
+    "agent_prompt_tokens": 1409530,
+    "agent_completion_tokens": 4571,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 1414101,
+    "wall_s": 5353.33,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json",
+        "notes/answers.txt"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "shell mkdir -p notes",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "write_file notes/answers.txt",
+      "write_file answers.json"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C4_llm_s0_20260815T085451Z"
+  }
+]

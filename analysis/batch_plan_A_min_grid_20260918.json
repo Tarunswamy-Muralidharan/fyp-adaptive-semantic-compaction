@@ -1,0 +1,1937 @@
+{
+ "note": "A' minimum-tier grid on the 4 existing tasks (T32C/T23 not built yet); C1_k8_obs arm not yet in ARMS; estimates from recorded Codestral totals",
+ "cells": [
+  {
+   "id": "T21_C0_codestral",
+   "task": "T21",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 40000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_A0_baseline_codestral",
+   "task": "T21",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_K4_shipped_kraw4_codestral",
+   "task": "T21",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C7_full_codestral",
+   "task": "T21",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C3_codestral",
+   "task": "T21",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C0_codestral",
+   "task": "T22",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 190000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_A0_baseline_codestral",
+   "task": "T22",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_K4_shipped_kraw4_codestral",
+   "task": "T22",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C7_full_codestral",
+   "task": "T22",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C3_codestral",
+   "task": "T22",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C4_consts_visited_codestral",
+   "task": "T22",
+   "arm": "C4_consts_visited",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C0_codestral",
+   "task": "T30C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 55000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_A0_baseline_codestral",
+   "task": "T30C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_K4_shipped_kraw4_codestral",
+   "task": "T30C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C7_full_codestral",
+   "task": "T30C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C3_codestral",
+   "task": "T30C",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T31C_C0_codestral",
+   "task": "T31C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 130000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_A0_baseline_codestral",
+   "task": "T31C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_K4_shipped_kraw4_codestral",
+   "task": "T31C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C7_full_codestral",
+   "task": "T31C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C3_codestral",
+   "task": "T31C",
+   "backend": "llm",
+   "model_id": "codestral-latest",
+   "base_url": "https://api.mistral.ai/v1",
+   "config_path": "configs/model_codestral.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T21_C0_gpt41mini",
+   "task": "T21",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 40000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_A0_baseline_gpt41mini",
+   "task": "T21",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_K4_shipped_kraw4_gpt41mini",
+   "task": "T21",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C7_full_gpt41mini",
+   "task": "T21",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C3_gpt41mini",
+   "task": "T21",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C0_gpt41mini",
+   "task": "T22",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 190000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_A0_baseline_gpt41mini",
+   "task": "T22",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_K4_shipped_kraw4_gpt41mini",
+   "task": "T22",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C7_full_gpt41mini",
+   "task": "T22",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C3_gpt41mini",
+   "task": "T22",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C4_consts_visited_gpt41mini",
+   "task": "T22",
+   "arm": "C4_consts_visited",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C0_gpt41mini",
+   "task": "T30C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 55000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_A0_baseline_gpt41mini",
+   "task": "T30C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_K4_shipped_kraw4_gpt41mini",
+   "task": "T30C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C7_full_gpt41mini",
+   "task": "T30C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C3_gpt41mini",
+   "task": "T30C",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T31C_C0_gpt41mini",
+   "task": "T31C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 130000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_A0_baseline_gpt41mini",
+   "task": "T31C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_K4_shipped_kraw4_gpt41mini",
+   "task": "T31C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C7_full_gpt41mini",
+   "task": "T31C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C3_gpt41mini",
+   "task": "T31C",
+   "backend": "llm",
+   "model_id": "openai/gpt-4.1-mini",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_gpt-4.1-mini.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T21_C0_deepseek32",
+   "task": "T21",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 40000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_A0_baseline_deepseek32",
+   "task": "T21",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_K4_shipped_kraw4_deepseek32",
+   "task": "T21",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C7_full_deepseek32",
+   "task": "T21",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C3_deepseek32",
+   "task": "T21",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C0_deepseek32",
+   "task": "T22",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 190000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_A0_baseline_deepseek32",
+   "task": "T22",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_K4_shipped_kraw4_deepseek32",
+   "task": "T22",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C7_full_deepseek32",
+   "task": "T22",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C3_deepseek32",
+   "task": "T22",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C4_consts_visited_deepseek32",
+   "task": "T22",
+   "arm": "C4_consts_visited",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C0_deepseek32",
+   "task": "T30C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 55000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_A0_baseline_deepseek32",
+   "task": "T30C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_K4_shipped_kraw4_deepseek32",
+   "task": "T30C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C7_full_deepseek32",
+   "task": "T30C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C3_deepseek32",
+   "task": "T30C",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T31C_C0_deepseek32",
+   "task": "T31C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 130000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_A0_baseline_deepseek32",
+   "task": "T31C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_K4_shipped_kraw4_deepseek32",
+   "task": "T31C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C7_full_deepseek32",
+   "task": "T31C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C3_deepseek32",
+   "task": "T31C",
+   "backend": "llm",
+   "model_id": "deepseek/deepseek-v3.2",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_deepseek-v3.2.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T21_C0_haiku45",
+   "task": "T21",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 40000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_A0_baseline_haiku45",
+   "task": "T21",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_K4_shipped_kraw4_haiku45",
+   "task": "T21",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C7_full_haiku45",
+   "task": "T21",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T21_C3_haiku45",
+   "task": "T21",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C0_haiku45",
+   "task": "T22",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 190000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_A0_baseline_haiku45",
+   "task": "T22",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_K4_shipped_kraw4_haiku45",
+   "task": "T22",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C7_full_haiku45",
+   "task": "T22",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T22_C3_haiku45",
+   "task": "T22",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T22_C4_consts_visited_haiku45",
+   "task": "T22",
+   "arm": "C4_consts_visited",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 80000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C0_haiku45",
+   "task": "T30C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 55000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_A0_baseline_haiku45",
+   "task": "T30C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_K4_shipped_kraw4_haiku45",
+   "task": "T30C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C7_full_haiku45",
+   "task": "T30C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T30C_C3_haiku45",
+   "task": "T30C",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 60000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  },
+  {
+   "id": "T31C_C0_haiku45",
+   "task": "T31C",
+   "condition": "C0",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 130000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "600000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_A0_baseline_haiku45",
+   "task": "T31C",
+   "arm": "A0_baseline",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_K4_shipped_kraw4_haiku45",
+   "task": "T31C",
+   "arm": "K4_shipped_kraw4",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C7_full_haiku45",
+   "task": "T31C",
+   "arm": "C7_full",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   }
+  },
+  {
+   "id": "T31C_C3_haiku45",
+   "task": "T31C",
+   "backend": "llm",
+   "model_id": "anthropic/claude-haiku-4.5",
+   "base_url": "https://openrouter.ai/api/v1",
+   "config_path": "configs/model_claude-haiku-4.5.yaml",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "est_prompt_tokens": 160000,
+   "est_completion_tokens": 3000,
+   "env": {
+    "ASCC_PROMPT": "v2",
+    "ASCC_TOOL_SHIM": "1",
+    "ASCC_DUMP_PROMPTS": "1",
+    "ASCC_WATCHDOG_TOKENS": "300000",
+    "ASCC_WATCHDOG_SEC": "1500"
+   },
+   "condition": "C3"
+  }
+ ]
+}

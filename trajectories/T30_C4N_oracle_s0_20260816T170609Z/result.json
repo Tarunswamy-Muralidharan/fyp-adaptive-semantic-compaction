@@ -1,0 +1,188 @@
+{
+  "task_id": "T30",
+  "condition": "C4N",
+  "seed": 0,
+  "success": false,
+  "reason": "verify_failed",
+  "steps": 14,
+  "peak_tokens": 10313,
+  "agent_prompt_tokens": 78667,
+  "agent_completion_tokens": 0,
+  "compressor_prompt_tokens": 8400,
+  "compressor_completion_tokens": 419,
+  "total_tokens": 87486,
+  "wall_s": 109.22,
+  "compact_events": [
+    {
+      "reason": "neural_harvest",
+      "n": 8,
+      "path": "questions.md"
+    },
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 2,
+      "path": "corpus/q01.md"
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 2
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 2
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 2
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 2
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 1,
+      "path": "corpus/q06.md"
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 4
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 4
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 5
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 4
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 5
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 5
+    }
+  ],
+  "slots": {
+    "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+    "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+    "rules": "Oracle uses only compacted context for the final write.",
+    "paths_ids": [
+      "ANSWER",
+      "QUESTION_ID",
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "query"
+    ],
+    "critical_ids": [
+      "Amazon",
+      "In which year did Apollo 11 land on the Moon?",
+      "In which year did the Berlin Wall fall?",
+      "Q1",
+      "What is the capital city of Australia?",
+      "Which chemical element has atomic number 79?",
+      "Which river is the longest in South America?",
+      "Who discovered penicillin in 1928?",
+      "Who painted Guernica in 1937?",
+      "Who wrote the 1818 novel Frankenstein? (person name, not the title)"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "q01:Who wrote the 1818 novel Frankenstein? (person name, not the title)",
+      "q02:In which year did Apollo 11 land on the Moon?",
+      "q03:What is the capital city of Australia?",
+      "q04:Who discovered penicillin in 1928?",
+      "q05:Which chemical element has atomic number 79?",
+      "q06:Which river is the longest in South America?",
+      "q07:Who painted Guernica in 1937?",
+      "q08:In which year did the Berlin Wall fall?",
+      "QUESTION_ID:Q1",
+      "query:Who wrote the 1818 novel Frankenstein? (person name, not the title)",
+      "ANSWER:Amazon"
+    ]
+  },
+  "verify_stdout": "Q1 pred='' gold='Mary Shelley' em=False\nQ2 pred='' gold='1969' em=False\nQ3 pred='' gold='Canberra' em=False\nQ4 pred='' gold='Alexander Fleming' em=False\nQ5 pred='' gold='gold' em=False\nQ6 pred='' gold='Amazon' em=False\nQ7 pred='' gold='Picasso' em=False\nQ8 pred='1989' gold='1989' em=True\nEM=0.125 F1=0.125 hits=1/8\nFAIL not all eight\n",
+  "model": "oracle-script",
+  "tool_trace": [],
+  "backend": "oracle",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C4N_oracle_s0_20260816T170609Z"
+}

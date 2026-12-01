@@ -1,0 +1,100 @@
+# Per-model config: openai/gpt-4.1-mini via OpenRouter (Track A'/D' minimum tier; Track C' frontier-knee branch, minimum).
+# Copy of configs/default.yaml with ONLY the model block changed, plus a
+# model_notes block (informational; no code path reads it) and a price placeholder.
+# Written 2026-09-18 (Week-1 item, FOUR_TRACK_PROGRAM_20260918.md). Do not edit
+# default.yaml; select this file with ASCC_CONFIG (see configs/README_models.md).
+# All conditions share the same model / caps.
+
+run:
+  seed: 0
+  condition: C0   # C0 | C1 | C2 | C3 | C4
+  notes: "phase0-skeleton"
+
+model:
+  provider: openrouter
+  snapshot: openai/gpt-4.1-mini        # OpenRouter id; pin the dated upstream snapshot in model_notes once the PONG probe records it
+  base_url: https://openrouter.ai/api/v1 # key: OPENROUTER_API_KEY from .env (LLMClient.from_config picks it by host)
+  temperature: 0.0
+  max_tokens: 1024                     # not a reasoning model; same call shape as Codestral
+  extra_body:
+    usage: {include: true}             # OpenRouter returns usage.cost + prompt_tokens_details.cached_tokens; merged once the usage-logging build lands
+    # LLMClient.from_config already sends reasoning: {exclude: true} for openrouter.ai hosts (harness/llm.py).
+
+model_notes:
+  family: gpt-4.1-mini
+  tier: minimum
+  prompt: v2                           # REQUIRED: ASCC_PROMPT=v2 everywhere (no per-family prompt edits)
+  tool_shim: required                  # REQUIRED: ASCC_TOOL_SHIM=1 everywhere, identical to every arm
+  reasoning_tokens: none               # non-reasoning model; PONG probe must show completion_tokens_details.reasoning_tokens == 0 / absent
+  usage_fields: "usage.cost, prompt_tokens_details.cached_tokens (automatic OpenAI prompt caching on >= 1024-token prefixes)"
+  known_quirks:
+    - "Automatic prompt caching: C0 appends to an unchanged prefix (~80% cache reads); compacting arms rewrite the prefix and defeat the cache. Report tokens and cached USD side by side."
+    - "OpenRouter can return HTTP 200 with no choices under rate limits; harness/llm.py retries with backoff."
+    - "Pass the OpenAI seed (seed: 0) through extra_body once the usage-logging build merges it; T=0 replicates are still not independent (SESSION_LOG 2026-08-30)."
+    - "Snapshot id is a rolling alias on OpenRouter; record the upstream model id returned in the response (resp.model) in every result.json."
+  price_usd_per_million:
+    input: null                        # PLACEHOLDER: fill from analysis/price_ledger.json (Week 1), never from memory
+    output: null                       # PLACEHOLDER
+    cached_input: null                 # PLACEHOLDER
+    source: "PLACEHOLDER: OpenRouter model page URL + fetch date"
+  status: not-yet-smoked               # Week-1 gate: one T31C C0 with parsed tool calls; ledger within 10% of the dashboard
+
+caps:
+  max_steps: 80
+  max_tokens_episode: 2000000   # agent + compressor; hard kill
+  tokenizer: vendor_usage      # vendor_usage | local_tiktoken
+
+logging:
+  trajectory_dir: trajectories/
+  log_tokens_in: true
+  log_tokens_out: true
+  log_compressor_tokens: true
+  log_peak_tokens: true
+
+# C1
+window:
+  k: 8
+
+# C2
+schedule:
+  every_n_turns: 6
+
+# C3 (ACON-like history threshold)
+threshold:
+  T_hist: 4096
+  T_obs: 1024          # unused until we add obs-only compression
+
+# C4
+adaptive:
+  B_mild: 3000
+  B_strong: 5000
+  theta: 500
+  progress_events: true
+  slots_enabled: true   # Phase 4 ablation: set false
+  ingest_clip: true     # observation masking after harvest
+  ingest_chars: 1600    # extractive keep budget per old dump
+  k_raw: 2              # last N tool dumps stay raw
+  llm_strong: false     # LLM summary off; JetBrains found masking cheaper
+
+protected_slots:
+  - goal
+  - acceptance
+  - rules
+  - paths_ids
+  - last_error
+  - plan_status
+
+# C5 / C6 off until Phase 3+
+optional:
+  agentdiet:
+    enabled: false
+    a: 2
+    b: 1
+    theta: 500
+  llmlingua2:
+    enabled: false
+
+compressor:
+  # Same snapshot as model unless an ablation is pre-registered.
+  snapshot: inherit
+  prompt_id: generic_v0

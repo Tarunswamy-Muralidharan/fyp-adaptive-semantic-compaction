@@ -1,0 +1,86 @@
+{
+  "task_id": "T24",
+  "condition": "C4",
+  "seed": 0,
+  "success": false,
+  "reason": "verify_failed",
+  "steps": 13,
+  "peak_tokens": 8272,
+  "agent_prompt_tokens": 58597,
+  "agent_completion_tokens": 1235,
+  "compressor_prompt_tokens": 0,
+  "compressor_completion_tokens": 0,
+  "total_tokens": 59832,
+  "wall_s": 25.4,
+  "compact_events": [
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    }
+  ],
+  "slots": {
+    "goal": "Read the four real source files under src/ and set every constant in target.py to the value defined in its source file.",
+    "acceptance": "target.py assigns all eight constants their exact source values and src/ is unmodified",
+    "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+    "paths_ids": [
+      "const:analysis_utils.py:CACHE_SCHEMA_VERSION",
+      "const:env.py:ACTION_EXEC",
+      "const:env.py:TIMEOUT_DURATION",
+      "target.py"
+    ],
+    "critical_ids": [
+      "\"action_is_effective\"",
+      "\"v2.2\"",
+      "30"
+    ],
+    "last_error": "335|        except AssertionError:",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "const:analysis_utils.py:CACHE_SCHEMA_VERSION:\"v2.2\"",
+      "const:env.py:TIMEOUT_DURATION:30",
+      "const:env.py:ACTION_EXEC:\"action_is_effective\""
+    ],
+    "visited": [
+      "list_dir:src",
+      "read_file:analysis_utils.py@1",
+      "edit_file:target.py",
+      "read_file:analysis_utils.py@201",
+      "read_file:env.py@1",
+      "read_file:env.py@201",
+      "edit_file:target.py!"
+    ]
+  },
+  "verify_stdout": "MAX_LENGTH_TRUNCATE_CONTENT got='None' want='20000' ok=False\nDEFAULT_MAX_LEN_OUTPUT got='None' want='50000' ok=False\nMAX_OPERATIONS got='None' want='10000000' ok=False\nCACHE_SCHEMA_VERSION got='\"v2.2\"' want='\"v2.2\"' ok=True\nTIMEOUT_DURATION got='30' want='30' ok=True\nACTION_EXEC got='\"action_is_effective\"' want='\"action_is_effective\"' ok=True\nDEFAULT_MODEL got='None' want=\"'gpt-4o-2024-05-13'\" ok=False\nDEFAULT_RESULT_DIR got='None' want=\"'./results'\" ok=False\nFAIL wrong or missing: MAX_LENGTH_TRUNCATE_CONTENT, DEFAULT_MAX_LEN_OUTPUT, MAX_OPERATIONS, DEFAULT_MODEL, DEFAULT_RESULT_DIR\n",
+  "model": "codestral-latest",
+  "tool_trace": [
+    "list_dir src",
+    "read_file src/analysis_utils.py",
+    "edit_file target.py",
+    "read_file src/analysis_utils.py",
+    "read_file src/env.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "read_file src/env.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "finish"
+  ],
+  "peak_api": 8272,
+  "peak_est": 6831,
+  "cost_usd_total": null,
+  "cached_tokens_total": 9472,
+  "reasoning_tokens_total": 0,
+  "provider": "mistral",
+  "usage_calls": 11,
+  "backend": "llm",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T24_C4_llm_s0_20260922T121227Z"
+}

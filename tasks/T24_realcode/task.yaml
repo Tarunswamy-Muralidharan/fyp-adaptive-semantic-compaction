@@ -1,0 +1,5 @@
+id: T24
+name: realcode
+goal: Read the four real source files under src/ and set every constant in target.py to the value defined in its source file.
+acceptance: target.py assigns all eight constants their exact source values and src/ is unmodified
+progress: target.py edited with a constant value

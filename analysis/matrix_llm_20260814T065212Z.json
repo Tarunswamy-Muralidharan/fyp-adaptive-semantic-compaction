@@ -1,0 +1,95 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "max_steps",
+    "steps": 58,
+    "peak_tokens": 12452,
+    "agent_prompt_tokens": 220922,
+    "agent_completion_tokens": 4162,
+    "compressor_prompt_tokens": 4091,
+    "compressor_completion_tokens": 1189,
+    "total_tokens": 230364,
+    "wall_s": 93.53,
+    "compact_events": [
+      {
+        "reason": "strong_budget+mild",
+        "aggression": "mild",
+        "stubbed": 1
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 304
+      },
+      {
+        "reason": "strong_budget+mild",
+        "aggression": "mild",
+        "stubbed": 1
+      },
+      {
+        "reason": "mild_budget",
+        "aggression": "mild",
+        "stubbed": 1
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 17,
+        "summary_chars": 711
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 199
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 296
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 212
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 333
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 433
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 638
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "p01.md"
+      ],
+      "critical_ids": [
+        "7K2Q"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q"
+      ]
+    },
+    "verify_stdout": "FAIL missing ticket.json\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_llm_s0_20260814T065036Z"
+  }
+]

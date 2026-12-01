@@ -1,0 +1,806 @@
+<title>How We Taught an AI Agent What to Forget</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Georgia", "Cambria", serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #1a1a1a;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 6pt; letter-spacing: -0.5pt; }
+  h2 {
+    font-size: 16pt; margin: 26pt 0 10pt; padding-bottom: 5pt;
+    border-bottom: 2px solid #1a1a1a; page-break-after: avoid; letter-spacing: -0.3pt;
+  }
+  h3 { font-size: 12pt; margin: 18pt 0 6pt; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 14pt 0 4pt; font-style: italic; font-weight: normal; color: #444; page-break-after: avoid; }
+  p { margin: 0 0 9pt; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 10pt; padding-left: 20pt; }
+  li { margin-bottom: 5pt; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt; background: #f0f0f0; padding: 1pt 3pt; border-radius: 2pt;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 10pt 0 14pt;
+    font-size: 9pt; page-break-inside: avoid;
+  }
+  th {
+    background: #1a1a1a; color: #fff; padding: 5pt 6pt; text-align: left;
+    font-family: "Helvetica", "Arial", sans-serif; font-size: 8.5pt;
+    text-transform: uppercase; letter-spacing: 0.4pt;
+  }
+  td { padding: 5pt 6pt; border-bottom: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .num { font-family: "Consolas", monospace; font-size: 8.5pt; }
+  .cover {
+    page-break-after: always; padding-top: 55mm; text-align: center;
+    border-bottom: none;
+  }
+  .cover .sub { font-size: 13pt; color: #555; font-style: italic; margin-top: 10pt; }
+  .cover .meta {
+    margin-top: 40mm; font-size: 9.5pt; color: #666; line-height: 2;
+    font-family: "Helvetica", "Arial", sans-serif;
+  }
+  .cover hr { width: 60pt; border: none; border-top: 2px solid #1a1a1a; margin: 18pt auto; }
+  .box {
+    background: #f6f6f4; border-left: 3px solid #1a1a1a;
+    padding: 9pt 12pt; margin: 12pt 0; page-break-inside: avoid;
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box .label {
+    font-family: "Helvetica", "Arial", sans-serif; font-size: 7.5pt;
+    text-transform: uppercase; letter-spacing: 1pt; color: #666;
+    margin-bottom: 5pt; display: block;
+  }
+  .warn { border-left-color: #a03030; background: #faf3f3; }
+  .good { border-left-color: #2a6640; background: #f2f7f3; }
+  .analogy { border-left-color: #7a5c1e; background: #faf7ef; font-style: italic; }
+  .analogy .label { font-style: normal; }
+  .toc { page-break-after: always; }
+  .toc ol { padding-left: 16pt; font-size: 10pt; }
+  .toc li { margin-bottom: 6pt; }
+  .toc .part { font-weight: bold; margin-top: 10pt; }
+  .pagebreak { page-break-before: always; }
+  .lead { font-size: 11.5pt; color: #333; }
+  .caption {
+    font-size: 8pt; color: #666; font-family: "Helvetica", "Arial", sans-serif;
+    margin: -10pt 0 14pt; font-style: italic;
+  }
+  .kv { font-size: 9.5pt; }
+  .kv td:first-child { width: 32%; font-weight: bold; }
+  dl { margin: 0 0 10pt; }
+  dt { font-weight: bold; margin-top: 8pt; }
+  dd { margin: 2pt 0 0 16pt; }
+  .fail { color: #a03030; font-weight: bold; }
+  .pass { color: #2a6640; font-weight: bold; }
+</style>
+
+<div class="cover">
+  <h1>How We Taught an AI Agent<br>What to Forget</h1>
+  <hr>
+  <div class="sub">A complete plain-English account of a final-year project<br>on adaptive semantic context compaction</div>
+  <div class="meta">
+    Tarunswamy Muralidharan<br>
+    PSG Institute of Technology<br>
+    Written 17 August 2026<br><br>
+    Everything in this document is written for someone<br>
+    with no background in AI research.
+  </div>
+</div>
+
+<div class="toc">
+  <h2>What's in here</h2>
+  <ol>
+    <li class="part">The Problem</li>
+    <li>Why AI agents forget things</li>
+    <li>Why you can't just buy a bigger memory</li>
+    <li>What everyone does today, and why it's crude</li>
+    <li class="part">The Idea</li>
+    <li>The one-sentence idea</li>
+    <li>How the experiment is designed</li>
+    <li>The seven strategies being compared</li>
+    <li>The test tasks, and why each one exists</li>
+    <li class="part">The Machine</li>
+    <li>The nine rules that make the method work</li>
+    <li>What's actually in the codebase</li>
+    <li class="part">The Results</li>
+    <li>The headline numbers</li>
+    <li>The endurance test — the best thing we found</li>
+    <li>Three completely different ways things break</li>
+    <li>Everything that failed</li>
+    <li class="part">The Big Picture</li>
+    <li>Why this is really a garbage collection problem</li>
+    <li>What is genuinely new, and what isn't</li>
+    <li>The story of how it got built</li>
+    <li>What's left to do</li>
+    <li>Glossary</li>
+  </ol>
+</div>
+
+<h2>1. Why AI agents forget things</h2>
+
+<p class="lead">Start with something that surprises most people: an AI language model has no memory at all.</p>
+
+<p>When you have a conversation with an AI assistant, it feels like it remembers what you said five minutes ago. It doesn't. Every single time it responds, the entire conversation so far is fed back into it from scratch. The model reads the whole thing again, top to bottom, and then produces the next sentence. Then it forgets everything instantly.</p>
+
+<p>The illusion of memory is created by re-reading. Nothing is stored inside the model between one message and the next.</p>
+
+<div class="analogy">
+  <span class="label">Picture it like this</span>
+  <p>Imagine a brilliant consultant with a rare condition: every time she is asked a question, she has forgotten the entire meeting. To cope, her assistant keeps a transcript, and before each question he reads the entire transcript out loud to her from the very beginning. She listens, gives a brilliant answer, and immediately forgets again. Next question — he reads the whole transcript again, now slightly longer.</p>
+</div>
+
+<p>For a short chat, this is fine. For an <strong>agent</strong> — an AI that performs a long task by taking many steps — it becomes a serious problem.</p>
+
+<h3>What an "agent" means here</h3>
+
+<p>An agent is an AI that doesn't just talk, it <em>acts</em>. It works in a loop:</p>
+
+<ol>
+  <li><strong>Think</strong> — "I need to find the configuration file."</li>
+  <li><strong>Act</strong> — it uses a tool: reads a file, searches a folder, runs a command.</li>
+  <li><strong>Observe</strong> — the tool returns a result, which might be a 400-line file.</li>
+  <li><strong>Repeat</strong> — think again, act again, observe again.</li>
+</ol>
+
+<p>A real task might take 30, 50, or 100 of these loops. And every loop, remember, means re-reading <em>everything that came before</em>.</p>
+
+<p>By step 40, the AI is re-reading steps 1 through 39: every thought it had, every command it ran, and — this is the expensive part — every file it opened, in full. If it read a 400-line file at step 3, those 400 lines are still being re-read at step 40, and step 41, and step 42.</p>
+
+<div class="box warn">
+  <span class="label">The two things that go wrong</span>
+  <p><strong>It becomes expensive.</strong> AI systems charge by the amount of text processed. If each step re-reads everything, the cost doesn't grow steadily — it grows like a snowball. In this project, one badly-behaved run consumed 1.38 million units of text to accomplish a task that should have taken 43,000. That's roughly 32 times more expensive than necessary.</p>
+  <p><strong>It stops fitting.</strong> Every model has a hard ceiling on how much text it can accept in one go — the "context window." Cross it and the system doesn't slow down, it simply refuses. The task fails outright.</p>
+</div>
+
+<h2>2. Why you can't just buy a bigger memory</h2>
+
+<p>The obvious objection: modern models can accept enormous amounts of text now. Why not just never delete anything?</p>
+
+<p>Three reasons.</p>
+
+<p><strong>Cost is linear, but usage is quadratic.</strong> If every step re-sends the entire history, and the history grows with every step, total cost grows with the <em>square</em> of the number of steps. Doubling the task length quadruples the bill. A bigger window doesn't fix that shape — it just moves the wall further away.</p>
+
+<p><strong>Long contexts degrade quality.</strong> There's a well-documented effect where models get worse at finding information buried in the middle of very long inputs. Stuffing everything in doesn't guarantee the model will actually use it.</p>
+
+<p><strong>The wall is real, and this project measured it.</strong> One of the clearest findings: at a certain task depth, the keep-everything approach didn't produce a wrong answer — it produced <em>no</em> answer, because it exhausted the entire budget before finishing. More on this later, because it turns out to be one of the more interesting results.</p>
+
+<div class="box">
+  <span class="label">The term for the solution</span>
+  <p>Deliberately deleting or shrinking parts of the history so the agent can keep working is called <strong>context compaction</strong>. Every serious AI agent system does this. This project is entirely about <em>how</em> you decide what to delete.</p>
+</div>
+
+<h2>3. What everyone does today, and why it's crude</h2>
+
+<p>Here is where the actual research question lives.</p>
+
+<div class="analogy">
+  <span class="label">The detective's desk</span>
+  <p>Picture a detective working a case at a very small desk. Evidence keeps arriving — thick folders, phone directories, interview transcripts, forensic reports. The desk fills up. Something has to go into the drawer, where it can't be seen anymore.</p>
+  <p>The question is: <em>what goes?</em></p>
+</div>
+
+<p>Existing systems answer this in three ways, and every one of them decides using something other than importance.</p>
+
+<h4>Method one — keep the newest, bin the rest</h4>
+<p>Keep the last 8 items on the desk. Anything older goes in the drawer. Simple, fast, no thinking required. But if the killer's name was in folder number two, it's gone, and the detective doesn't even know it's gone.</p>
+
+<h4>Method two — summarise on a timer</h4>
+<p>Every six steps, write a short summary of everything so far, and throw away the originals. This at least attempts to preserve meaning. But it deletes on a <em>clock</em>. Whether the last six steps contained the crucial evidence or six dead ends, they get compressed identically.</p>
+
+<h4>Method three — summarise when the desk is full</h4>
+<p>Wait until the pile crosses some size, then summarise. This is what most production systems actually do. It's better than the timer, because it only acts under pressure. But it still decides using <em>size</em>, not <em>importance</em>. A fat folder containing nothing gets treated exactly like a fat folder containing the answer.</p>
+
+<div class="box warn">
+  <span class="label">The flaw all three share</span>
+  <p>None of them ever asks: <em>have I extracted what I needed from this before I destroy it?</em></p>
+  <p>They delete based on <strong>when</strong> something arrived or <strong>how big</strong> it is. Never on <strong>whether it still matters</strong>. And crucially, when they get it wrong, nothing complains — the information is simply gone, and the agent carries on confidently with a hole in its memory.</p>
+</div>
+
+<h2 class="pagebreak">4. The one-sentence idea</h2>
+
+<p class="lead">Hold the AI model completely fixed. Change only the deletion policy. Measure whether the agent still gets the right answer, and how much memory it needed.</p>
+
+<p>That's the whole project. It sounds almost too simple, and the simplicity is deliberate — it's what makes the results mean anything.</p>
+
+<p>In experimental terms:</p>
+
+<table class="kv">
+  <tr><td>Independent variable</td><td>The compaction policy (what gets deleted, and when). This is the <em>only</em> thing that changes.</td></tr>
+  <tr><td>Held constant</td><td>The AI model, the tools available, the task list, and the maximum budget per attempt.</td></tr>
+  <tr><td>Measured — did it work?</td><td>A plain script checks the answer. Not another AI's opinion — an ordinary program that compares against the known correct answer.</td></tr>
+  <tr><td>Measured — peak cost</td><td>The largest single amount of text sent to the model at any one moment. This is what determines whether you hit the wall.</td></tr>
+  <tr><td>Measured — total cost</td><td>Everything, added up — including the cost of running the summarisation itself. This matters: some methods look cheap until you count the price of the compression.</td></tr>
+</table>
+
+<div class="box good">
+  <span class="label">Why "hold everything fixed" is the important part</span>
+  <p>If you change the model <em>and</em> the strategy at the same time and results improve, you have learned nothing — you can't tell which change caused it. By freezing everything except one variable, any difference observed must be caused by that variable. This is the foundation of the entire project, and it's why the results can be trusted even though they were produced on a shoestring budget.</p>
+</div>
+
+<h2>5. How the experiment is designed</h2>
+
+<p>Two different ways of running each test, and the distinction matters.</p>
+
+<h3>The "oracle" runs</h3>
+
+<p>Here, the sequence of actions is <strong>scripted in advance</strong>. Every strategy performs exactly the same actions in exactly the same order — reads the same files, runs the same commands. At the very end, the AI is asked to produce the final answer <em>using only whatever survived compaction</em>.</p>
+
+<p>This is a pure memory test. Since every strategy did identical work, any difference in the final answer is caused entirely by what the compaction destroyed. There's no possibility of one run being luckier or smarter than another.</p>
+
+<h3>The "live" runs</h3>
+
+<p>Here, a real AI drives. It decides what to do, makes mistakes, gets confused, sometimes loops. This is messier and more expensive, but it's the realistic test — it shows whether the strategy survives contact with an actual agent making its own decisions.</p>
+
+<p>Both matter. The oracle runs prove the mechanism works in isolation; the live runs prove it works in practice.</p>
+
+<h3>Two different AI models were used</h3>
+
+<p>Partway through the project, the AI service being used stopped working — the specific model vanished with a "not found" error. Rather than pretend this didn't happen, both models are kept in the results as <strong>separate columns</strong>:</p>
+
+<table>
+  <tr><th>Label</th><th>Model</th><th>Status</th></tr>
+  <tr><td>Snapshot A</td><td>Qwen3.6-35B (a mid-sized open model)</td><td>Endpoint stopped working 16 Aug 2026. All results kept.</td></tr>
+  <tr><td>Snapshot B</td><td>DeepSeek-V4-Flash</td><td>Current. Added as a second column, not a replacement.</td></tr>
+</table>
+
+<p>Overwriting the old numbers with new ones would have been much tidier and completely dishonest — the two models produce different numbers, and hiding that would misrepresent how stable the findings are.</p>
+
+<h2 class="pagebreak">6. The seven strategies being compared</h2>
+
+<p>Each is given a code name. C4 is the one being proposed; everything else exists to be compared against it.</p>
+
+<table>
+  <tr><th style="width:8%">ID</th><th style="width:30%">What it does</th><th>In plain terms</th></tr>
+  <tr>
+    <td><strong>C0</strong></td>
+    <td>Keep absolutely everything</td>
+    <td>Never delete anything until the hard budget limit is hit. The gold standard for accuracy and the worst case for cost. This is the ceiling everything else is measured against.</td>
+  </tr>
+  <tr>
+    <td><strong>C1</strong></td>
+    <td>Keep the last 8 steps only</td>
+    <td>The simplest possible approach. No thinking, no summarising, pure recency. Anything older than 8 steps ago is gone.</td>
+  </tr>
+  <tr>
+    <td><strong>C2</strong></td>
+    <td>Summarise every 6 steps</td>
+    <td>On a fixed timer, ask an AI to write a summary of everything so far, then discard the originals.</td>
+  </tr>
+  <tr>
+    <td><strong>C3</strong></td>
+    <td>Summarise when history exceeds a size limit</td>
+    <td>The realistic baseline — this is roughly what shipping AI products actually do. It's modelled on the trigger used by a published system called ACON.</td>
+  </tr>
+  <tr>
+    <td><strong>C4</strong></td>
+    <td><strong>The proposed method</strong></td>
+    <td>Protected notes that are never deleted, plus a rule that a big document can only be shrunk <em>after</em> a fact has been extracted from it. Explained in full in section 8.</td>
+  </tr>
+  <tr>
+    <td><strong>C5</strong></td>
+    <td>Delay before pruning</td>
+    <td>Wait 2 steps before considering anything for deletion. Modelled on the timing rule from a system called AgentDiet.</td>
+  </tr>
+  <tr>
+    <td><strong>C6</strong></td>
+    <td>Delete aggressively, but keep the files on disk</td>
+    <td>Added late in the project. Don't compress anything — just throw history away and let the agent re-read files from disk when it needs them. This is what many real coding assistants do, and it turned out to be an important comparison.</td>
+  </tr>
+</table>
+
+<div class="box">
+  <span class="label">An important honesty note</span>
+  <p>C3 and C5 are <strong>not</strong> full reimplementations of the published systems they're modelled on. C3 borrows ACON's <em>trigger</em> — when to compress — but not their learned compression method. C5 borrows AgentDiet's <em>timing</em> but not their AI-based pruning model.</p>
+  <p>This is stated repeatedly and prominently throughout the project, because claiming to have reimplemented and beaten someone else's system when you've only borrowed one component would be a serious misrepresentation.</p>
+</div>
+
+<h2>7. The test tasks, and why each one exists</h2>
+
+<p>Ordinary benchmarks are useless here, because most of them are short. If a task takes four steps, there's nothing to compact, and every strategy scores identically. Each task below was designed to <em>stress</em> memory specifically.</p>
+
+<h3>T20 — the chain of seals</h3>
+
+<p>Twelve files, each containing a short code (a "seal"). The agent must collect all twelve and join them into one 48-character string. The correct answer is exactly this:</p>
+
+<p><code>7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS</code></p>
+
+<p>Two things make this brutal for memory:</p>
+<ul>
+  <li><strong>Every part matters equally.</strong> Get eleven of twelve and you score zero. There is no partial credit. This makes it a perfect detector for information loss — any forgetting at all shows up immediately.</li>
+  <li><strong>The files are full of decoys.</strong> Fake seals, placeholder text, junk that <em>looks</em> like a real code. An agent that grabs the wrong thing fails just as hard as one that forgets.</li>
+</ul>
+
+<h4>Why the answer can't just be summarised</h4>
+<p>A random 48-character string cannot be compressed into a sentence. Summarising "the seals were collected from twelve files" preserves the <em>story</em> and destroys the <em>content</em>. This is exactly what the task is designed to expose.</p>
+
+<h3>T21 — the broken pipeline</h3>
+
+<p>A small software project with four deliberate bugs. The agent must find and fix them so the tests pass. The project also contains enormous data tables — huge, boring, and mostly irrelevant.</p>
+
+<p>This tests a different risk: the agent must <em>edit</em> files, not just read them. Compress the wrong thing and you've hidden the source code the agent needs to modify. As you'll see in the failures section, this is exactly what happened.</p>
+
+<h3>T30 — eight questions</h3>
+
+<p>Eight questions, eight files, one answer in each. The agent must read all eight and produce a single answer file. Scoring is exact — all eight or it doesn't count.</p>
+
+<p>This mirrors the shape of a task from the published ACON paper, which allows a rough comparison — with the honest caveat that it's a reconstruction, not their actual test data.</p>
+
+<h3>T31 — eight questions, two hops each</h3>
+
+<p>The nastiest task. Same eight questions, but now the answer isn't in the first file. The first file contains a <em>clue</em> pointing to a second file, and the answer is there. So the agent must follow sixteen steps, not eight.</p>
+
+<div class="box warn">
+  <span class="label">The trap inside T31</span>
+  <p>The evidence files deliberately contain <strong>rumours</strong> — text that looks like an answer to a <em>different</em> question. For example, the file for question one contains a line that looks like the answer to question two, but it's wrong.</p>
+  <p>Why? Because it breaks the lazy version of the method. A naive implementation would say "this file contains the text of a fact I already know, so it must be safe to compress." The rumours punish that shortcut severely. There is a specific test in the codebase that fails if anyone ever simplifies the logic in that direction.</p>
+</div>
+
+<h3>The official outside test</h3>
+
+<p>Finally, real test data from the actual ACON project, downloaded from their public repository. This is the only test not designed in-house — and, as documented later, it's where the method performs worst. That result is reported prominently rather than buried.</p>
+
+<h2 class="pagebreak">8. The nine rules that make the method work</h2>
+
+<p class="lead">This is the heart of the project. C4 is not one idea — it's nine rules working together.</p>
+
+<h3>Rule 1 — Protected notes (the wall)</h3>
+
+<p>Certain things are copied into a permanent notes section that is <strong>never</strong> summarised, shortened, or deleted:</p>
+<ul>
+  <li>The goal — what the agent is trying to achieve</li>
+  <li>The success criteria — what "done" looks like</li>
+  <li>Any error message it hit (kept "sticky" — it persists until resolved)</li>
+  <li>Any confirmed fact it has established</li>
+</ul>
+
+<p>Everything else is fair game. These are not.</p>
+
+<div class="box good">
+  <span class="label">Proof this rule matters</span>
+  <p>An experiment was run with the protected notes switched off, everything else identical. The result was striking: <strong>memory usage barely changed, but the agent started failing.</strong></p>
+  <table>
+    <tr><th>Task</th><th>Notes ON</th><th>Notes OFF</th></tr>
+    <tr><td>T20</td><td><span class="pass">pass</span>, peak 13,599</td><td><span class="fail">FAIL</span>, peak 13,402</td></tr>
+    <tr><td>T30</td><td><span class="pass">pass</span>, peak 10,292</td><td><span class="fail">FAIL</span>, peak 10,151</td></tr>
+  </table>
+  <p>Read that carefully. Turning off the notes made memory usage <em>slightly smaller</em> and made the agent <em>wrong</em>. The savings don't come from the notes — they come from the shrinking. But the <em>correctness</em> comes entirely from the notes. Both halves are needed.</p>
+</div>
+
+<h3>Rule 2 — Harvesting facts</h3>
+
+<p>Whenever the agent reads something, the system scans it for concrete, durable facts: a code, an answer, an error identifier, a pointer to another file. Anything found is copied into the protected notes.</p>
+
+<p>Critically, this scanning is done by <strong>plain pattern-matching, not by an AI</strong>. It looks for literal text patterns. This choice turns out to be far more important than it first appears — section 11 explains why the alternative failed badly.</p>
+
+<p>The harvester also actively rejects junk: placeholder text, decoy codes, filenames that look like answers. Earlier versions were fooled by these, and each new trap produced a new rejection rule.</p>
+
+<h3>Rule 3 — The coverage gate (the central idea)</h3>
+
+<p class="lead">A big document may only be shrunk <em>after</em> a fact has been successfully extracted from it. Until then, it stays in full.</p>
+
+<div class="analogy">
+  <span class="label">Don't shred the film before you've developed it</span>
+  <p>If you've read a 400-line file and pulled out "the answer to question 3 is Canberra," the file is now redundant — you have what you needed, and it's safely in the notes. Shrink away.</p>
+  <p>But if you read a 400-line file and understood nothing from it, throwing it away means the information is gone permanently. So it stays, in full, however inconvenient that is.</p>
+</div>
+
+<p>This inverts what every other method does. C2 and C3 compress because the pile is <em>large</em>. C4 compresses only because a document is <em>redundant</em>. Size is not a reason to delete — having a copy elsewhere is.</p>
+
+<h3>Rule 4 — Sketching</h3>
+
+<p>When a document does qualify, it isn't deleted outright. It's replaced with a compact marker recording where it came from and what was learned from it — roughly: <em>"file q03.md, established: Q3=Canberra."</em></p>
+
+<p>This is smaller than any summary and leaves a trail. The agent can see that it read the file and what it got, without carrying the 400 lines.</p>
+
+<h3>Rule 5 — The invertibility check (the safety catch)</h3>
+
+<p>Before any replacement actually happens, one final test: <em>after this change, will every important fact still be visible somewhere?</em></p>
+
+<p>If a fact would vanish from both the sketch and the notes, the replacement is <strong>refused</strong>. The document stays in full, even though the rules said it qualified.</p>
+
+<p>This is a last line of defence against bugs in the other eight rules. If something has gone wrong upstream, this catches it before information is lost.</p>
+
+<h3>Rule 6 — Superseded reads</h3>
+
+<p>If the agent reads the same file twice, the newer read replaces the older one. Obvious, but worth stating — early versions carried both copies.</p>
+
+<h3>Rule 7 — The second pass</h3>
+
+<p>If memory is <em>still</em> too large after all of the above, the system makes a second, more aggressive pass over anything already marked safe — while always leaving the two most recent steps completely untouched, because those are what the agent is actively working on.</p>
+
+<h3>Rule 8 — Removing duplicates</h3>
+
+<p>If two documents establish exactly the same fact, one of them is redundant. Keep one, stub out the other.</p>
+
+<p>This fires rarely — in most tasks each file contributes something unique — but it's proven by a specific test and it did fire in a real run on T31.</p>
+
+<h3>Rule 9 — Retroactive linking (the clever one)</h3>
+
+<p>This is the rule that produced the single largest improvement in the project.</p>
+
+<div class="analogy">
+  <span class="label">Understanding something in hindsight</span>
+  <p>The detective reads folder 3 early in the case. It's a list of shipping records — meaningless, so it stays on the desk, taking up space.</p>
+  <p>Twenty steps later he finds a note: <em>"the shipment in folder 3 is the key."</em> Now folder 3 makes sense. The fact goes into his notebook, and only <em>now</em> can folder 3 be filed away.</p>
+</div>
+
+<p>So the system goes back through old documents and re-evaluates whether they're now explained by facts learned since.</p>
+
+<p><strong>The impact:</strong> on task T31, peak memory dropped from 43,168 to <strong>10,125</strong> — a 76% improvement over the previous version of the method, on top of savings it already had.</p>
+
+<div class="box warn">
+  <span class="label">Why this rule is dangerous if done carelessly</span>
+  <p>The obvious implementation is: "if a fact I know appears anywhere in this old document, it's explained — compress it." That implementation <strong>destroys T31</strong>, because of the planted rumours. A file that merely <em>mentions</em> a fact isn't necessarily <em>about</em> that fact.</p>
+  <p>So the real rule is stricter: the document must genuinely <em>support</em> the fact — same question ID, a real answer marker, or an explicit pointer. Coincidental mentions don't count. A dedicated function enforces this, with tests that fail if anyone weakens it.</p>
+</div>
+
+<h3>And one thing that was switched off</h3>
+
+<p>Early versions used an AI to write intelligent summaries of old material. It was <strong>turned off</strong> and never turned back on, because simply masking bulky content worked better and cost nothing. This matches findings from other research groups. Sometimes the sophisticated option loses.</p>
+
+<h2 class="pagebreak">9. What's actually in the codebase</h2>
+
+<table>
+  <tr><th>Component</th><th>What it does</th></tr>
+  <tr><td>The agent loop</td><td>Runs think → act → observe. Includes a safety check that stops the moment the answer is already correct.</td></tr>
+  <tr><td>The model client</td><td>Talks to the AI service. Retries six times, because the free service used is unreliable.</td></tr>
+  <tr><td>The notes store</td><td>Holds protected facts, decides what's worth keeping, rejects decoys.</td></tr>
+  <tr><td>The tools</td><td>List folder, read file, write file, edit file, search, run command, finish.</td></tr>
+  <tr><td>The policies</td><td>All seven strategies, C0 through C6.</td></tr>
+  <tr><td>The compactor</td><td>Sketching, the safety catch, duplicate removal, the support test.</td></tr>
+  <tr><td>The evaluation harness</td><td>Runs any combination of tasks and strategies and writes results to a data file.</td></tr>
+  <tr><td>The endurance tester</td><td>Runs increasingly long tasks to find each strategy's breaking point.</td></tr>
+  <tr><td>The verifier</td><td>Plain scripts that check answers. No AI involved.</td></tr>
+  <tr><td>Test suite</td><td>21 automated tests, all passing.</td></tr>
+</table>
+
+<div class="box good">
+  <span class="label">A bug worth mentioning, because it was expensive</span>
+  <p>One run consumed <strong>1.38 million</strong> units of text. Investigation showed the agent had written the correct answer early — and then kept rewriting the same correct file over and over, unable to recognise it was finished.</p>
+  <p>The fix was three lines: after any write, check whether the answer is now correct, and if so, stop. The same task then completed in <strong>43,000</strong> units. A 32× cost reduction from noticing a loop.</p>
+  <p>This is explicitly <em>not</em> claimed as part of the method's results — it's a fix to the test harness, and it benefits every strategy equally. Recording it separately is the honest treatment.</p>
+</div>
+
+<h2>10. The headline numbers</h2>
+
+<h3>Pure memory test (scripted actions, identical for all strategies)</h3>
+
+<table>
+  <tr><th>Task</th><th>C0 keep-all</th><th>C1 last-8</th><th>C3 threshold</th><th>C4 method</th><th>Saving</th></tr>
+  <tr><td>T20 seals</td><td class="num">85,023</td><td class="fail">failed</td><td class="fail">failed</td><td class="num pass">13,599</td><td><strong>−84%</strong></td></tr>
+  <tr><td>T30 eight questions</td><td class="num">52,244</td><td class="fail">failed</td><td class="fail">failed</td><td class="num pass">10,292</td><td><strong>−80%</strong></td></tr>
+  <tr><td>T31 two-hop</td><td class="num">92,065</td><td class="fail">failed</td><td class="fail">failed</td><td class="num pass">10,125</td><td><strong>−89%</strong></td></tr>
+</table>
+<p class="caption">"Failed" means the strategy produced a wrong answer, not that it crashed. The information needed had been deleted.</p>
+
+<p>The important detail: C1 and C3 didn't just cost more — they got the answer <strong>wrong</strong>. They deleted the crucial files. So this isn't a trade-off between cost and accuracy; on these tasks, the proposed method was both cheaper <em>and</em> the only compacting strategy that stayed correct.</p>
+
+<h3>Real agent runs (DeepSeek model)</h3>
+
+<table>
+  <tr><th>Task</th><th>Strategy</th><th>Correct?</th><th>Peak</th><th>Total</th><th>Steps</th></tr>
+  <tr><td rowspan="3">T30</td><td>C0 keep-all</td><td class="pass">8/8</td><td class="num">49,241</td><td class="num">231,830</td><td>16</td></tr>
+  <tr><td>C3 threshold</td><td class="pass">8/8</td><td class="num">48,673</td><td class="num">126,703</td><td>13</td></tr>
+  <tr><td><strong>C4 method</strong></td><td class="pass">8/8</td><td class="num pass">7,488</td><td class="num pass">32,218</td><td>28</td></tr>
+  <tr><td rowspan="2">T31</td><td>C0 keep-all</td><td class="pass">8/8</td><td class="num">88,753</td><td class="num">532,508</td><td>18</td></tr>
+  <tr><td><strong>C4 method</strong></td><td class="pass">8/8</td><td class="num pass">6,618</td><td class="num pass">43,021</td><td>28</td></tr>
+</table>
+
+<p>On T31: <strong>92.5% less peak memory, 91.9% less total cost</strong>, with all eight answers correct.</p>
+
+<div class="box warn">
+  <span class="label">A cost that is deliberately not hidden</span>
+  <p>Look at the step counts. C0 finished T30 in 16 steps; C4 took 28. On T31, 18 versus 28.</p>
+  <p>The method takes <strong>60–75% more steps.</strong> Because it discards detail, the agent sometimes has to re-derive things it would otherwise have had in front of it. Total cost still drops massively, so it's a clear win — but "more steps" means more time and more opportunities to go wrong.</p>
+  <p>No published paper in this area reports this number. It's reported here in its own table, because a cost you hide is a cost someone else will find.</p>
+</div>
+
+<h2 class="pagebreak">11. The endurance test — the best thing we found</h2>
+
+<p class="lead">This is the most original part of the project, and it came from asking a question nobody in the field seems to ask.</p>
+
+<p>Published papers report a single average: "our method uses 54% less memory and quality is maintained." What they never report is the <strong>breaking point</strong> — how hard can the task get before this strategy stops working entirely?</p>
+
+<p>So a chain-following task was built where the length can be dialled up: 6 links, 9 links, 15, 18, 24, 30, 36. Then every strategy was run at every length to find where each one first fails.</p>
+
+<table>
+  <tr><th>Strategy</th><th>First fails at</th><th>What that means</th></tr>
+  <tr><td>C5 delayed pruning</td><td class="fail">6 links</td><td>Fails almost immediately</td></tr>
+  <tr><td>C1 last-8</td><td class="fail">9 links</td><td>Fails once the chain outruns the window</td></tr>
+  <tr><td>C2 timed summaries</td><td class="fail">9 links</td><td>Same</td></tr>
+  <tr><td>C3 threshold summaries</td><td class="fail">9 links</td><td>The production-standard approach — same breaking point</td></tr>
+  <tr><td>C6 re-read from disk</td><td class="fail">9 links</td><td>Also fails, despite files remaining available</td></tr>
+  <tr><td>C0 keep everything</td><td>24 links</td><td>Not wrong — ran out of budget entirely</td></tr>
+  <tr><td><strong>C4 method</strong></td><td class="pass">still working at 36</td><td>Never failed within the range tested</td></tr>
+</table>
+
+<div class="box good">
+  <span class="label">The sentence this table supports</span>
+  <p>Last-k, threshold summarisation, delayed pruning, and re-reading from disk all lose the thread somewhere between 6 and 9 links. The proposed method was still solving the task at 36 links — four times deeper — while using a seventh of the memory.</p>
+</div>
+
+<h3>How the memory cost grows</h3>
+
+<p>Measured across the whole range, with the growth rate fitted properly:</p>
+
+<table>
+  <tr><th>Strategy</th><th>Extra memory per additional link</th><th>Fit quality</th></tr>
+  <tr><td>C0 keep everything</td><td class="num">≈ 6,774 units per link</td><td class="num">0.9997</td></tr>
+  <tr><td><strong>C4 method</strong></td><td class="num pass">≈ 25–27 units per link</td><td class="num">0.996</td></tr>
+</table>
+<p class="caption">Fit quality (R²) close to 1.0 means the straight-line relationship is very reliable.</p>
+
+<p>That's roughly <strong>250 times shallower growth</strong>. Keep-everything grows so fast it hits the budget ceiling at 24 links. The method grows so slowly that going from 15 links to 36 — more than doubling the task — increased peak memory from 13,503 to 14,005. About 4%.</p>
+
+<div class="box warn">
+  <span class="label">A claim that had to be corrected</span>
+  <p>For a while the project claimed the method's memory cost was "flat" — that it didn't grow with task length at all.</p>
+  <p>That was wrong, and the project's own better data disproved it. The numbers rise steadily: 13,503 → 13,587 → 13,771 → 13,910 → 14,005. It <em>must</em> grow, because every new fact adds a line to the protected notes.</p>
+  <p>The claim was rewritten to "grows about 250× slower than the alternative." That's both true and still a strong result. Defending "flat" against four rising numbers would have been indefensible in a viva.</p>
+</div>
+
+<h2>12. Three completely different ways things break</h2>
+
+<p>A discovery that came out of the endurance testing: "it failed" was hiding three unrelated phenomena.</p>
+
+<dl>
+  <dt>Failure type 1 — Ran out of resources</dt>
+  <dd>The keep-everything strategy at 24 links didn't give a wrong answer. It never finished. It exhausted the entire budget mid-task. Note this depends on the budget limit chosen — a different limit moves the breaking point. It's not a property of the strategy alone.</dd>
+
+  <dt>Failure type 2 — Lost the information</dt>
+  <dd>Last-8, the summarisers, delayed pruning, and re-reading all confidently produce a <em>wrong</em> answer, because the necessary information was deleted. This is intrinsic to the strategy and no budget increase fixes it.</dd>
+
+  <dt>Failure type 3 — Couldn't see what it remembered</dt>
+  <dd>The strangest one, discovered overnight. The proposed method failed at 15 links. Investigation showed the facts had been correctly captured and stored — but the code that <em>displays</em> the notes to the AI only printed the first 24 lines, and pointer entries were consuming half of them. The answers were in the notebook; the notebook was showing page one only.</dd>
+</dl>
+
+<p>Once the display was fixed, the method passed 15, 18, 24, 30 and 36. Confirmed across three separate random configurations.</p>
+
+<div class="box">
+  <span class="label">Why this taxonomy is worth something</span>
+  <p>Three different mechanisms were being reported as one number. Nobody else separates them, because nobody else is measuring the breaking point in the first place. Being able to say <em>which kind</em> of failure occurred is genuinely more informative than a single pass/fail.</p>
+  <p>It has already proved useful: two runs that were about to be discarded as "didn't finish" were correctly classified as type-1 resource failures, turning wasted runs into usable data points.</p>
+</div>
+
+<h2 class="pagebreak">13. Everything that failed</h2>
+
+<p class="lead">This section exists because a project that only reports its wins is not a research project.</p>
+
+<h3>Failure 1 — The method does not work on open-domain questions</h3>
+
+<p>The most serious limitation. Tested on the <em>actual</em> public test data from the ACON project — real Wikipedia questions, not anything designed in-house:</p>
+
+<table>
+  <tr><th>Configuration</th><th>Baseline accuracy</th><th>Method accuracy</th><th>Memory saved</th></tr>
+  <tr><td>Aggressive settings</td><td class="num">0.208</td><td class="num fail">0.000</td><td>−62.5%</td></tr>
+  <tr><td>Gentle settings</td><td class="num">0.292</td><td class="num">0.250</td><td>−8%</td></tr>
+  <tr><td>Newer model</td><td class="num">0.667</td><td class="num fail">0.167</td><td>−22.5%</td></tr>
+</table>
+
+<p>Aggressive settings save a lot of memory and <strong>destroy the answers entirely</strong>. Gentle settings preserve the answers and save almost nothing. Neither is a good result, and neither approaches what ACON published.</p>
+
+<p><strong>The project states plainly: we have not beaten ACON.</strong> Their published result — 54.5% memory saved with accuracy maintained, on a proper benchmark with a far stronger model and a full Wikipedia index — has not been matched.</p>
+
+<h3>Failure 2 — Removing the hand-written patterns broke it</h3>
+
+<p>This was the big overnight experiment, and it failed.</p>
+
+<p>The concern was legitimate and serious: the fact-harvester searches for specific text patterns, and <em>those patterns were placed in the test files by the same person who wrote the harvester</em>. An examiner would reasonably say: <em>"You hid the treasure in a box marked TREASURE, then wrote a detector that finds boxes marked TREASURE."</em></p>
+
+<p>So the pattern-matcher was replaced with an AI that reads each document and reports what facts it established — no planted markers at all. Three different versions were tried.</p>
+
+<table>
+  <tr><th>Version</th><th>T20 seals</th><th>T30</th><th>T31</th></tr>
+  <tr><td>Original patterns</td><td class="pass">pass</td><td class="pass">8/8</td><td class="pass">8/8</td></tr>
+  <tr><td>AI extractor v1</td><td class="fail">fail</td><td class="fail">2/8</td><td class="fail">6/8</td></tr>
+  <tr><td>AI extractor v2</td><td class="fail">fail</td><td class="fail">1/8</td><td class="fail">1/8</td></tr>
+  <tr><td>AI extractor v3</td><td>—</td><td class="fail">3/8</td><td>—</td></tr>
+</table>
+
+<p>It got dramatically worse. But <em>why</em> it got worse turned out to be the most interesting thing found all night.</p>
+
+<div class="box good">
+  <span class="label">The diagnosis, which is more valuable than the experiment</span>
+  <p>The AI didn't fail by <em>missing</em> facts. It failed by <strong>inventing</strong> them — in one case, recording the question text as though it were the answer.</p>
+  <p>And a false fact isn't merely useless. It's <em>permission</em>. It marks a document as "already extracted," which authorises shrinking it, which destroys information that was never actually captured.</p>
+  <p>This produces a sharp asymmetry:</p>
+  <ul>
+    <li><strong>Missing a fact is harmless.</strong> The document stays in full. You just save less memory.</li>
+    <li><strong>Inventing a fact is fatal.</strong> It licenses the deletion of something still needed.</li>
+  </ul>
+  <p>The old pattern-matcher couldn't invent anything — a pattern is either literally present or it isn't. The AI can invent, and does. So the finding is not "AI extraction is worse." It is:</p>
+  <p><strong>This method requires a fact-detector that never lies. Being thorough is optional; being trustworthy is mandatory. AI extractors are thorough and untrustworthy — exactly the wrong combination.</strong></p>
+  <p>That's a design principle, derived from a failed experiment, that appears in no published work in this area.</p>
+</div>
+
+<h3>Failure 3 — Compression broke the coding task</h3>
+
+<p>On T21, aggressive compression hid the source files the agent needed to <em>edit</em>. Fine for reading tasks; fatal when the agent has to modify what it's looking at. The earlier, gentler version of the method remains the better result for coding work, and the fix is still pending.</p>
+
+<h3>Failure 4 — One model couldn't follow the seal task</h3>
+
+<p>The newer model failed T20 twice, looping between two files and collecting only three of twelve seals. Investigation showed this was the <em>model</em> failing to follow instructions, not the compaction strategy losing data. It's recorded as a model limitation, and the older model's result stands as the reference for that task.</p>
+
+<h3>Failure 5 — A baseline that "succeeded" expensively</h3>
+
+<p>In one run, the threshold-summarisation strategy technically got the right answer — by re-reading every file after its own summarisation had wiped the information. It consumed 2 million units to do so. Counting that as a success would be misleading, so it's flagged explicitly as a false win.</p>
+
+<h3>Failure 6 — Re-reading from disk is not cheaper</h3>
+
+<p>The C6 strategy — don't compress, just re-read files as needed — succeeded on T30, but:</p>
+
+<table>
+  <tr><th>Strategy</th><th>Peak</th><th>Total</th></tr>
+  <tr><td>C0 keep everything</td><td class="num">49,241</td><td class="num">231,830</td></tr>
+  <tr><td>C6 re-read from disk</td><td class="num">48,738</td><td class="num fail">314,875</td></tr>
+  <tr><td>C4 method</td><td class="num pass">7,488</td><td class="num pass">32,218</td></tr>
+</table>
+
+<p>Re-reading matched keep-everything on peak memory and cost <strong>36% more in total</strong> — to reach an answer the method obtained for a tenth of the price. This matters, because re-reading is what many real AI coding assistants actually do.</p>
+
+<h3>Failure 7 — A theory that was written after the fact</h3>
+
+<p>When the method failed at 15 links, the project's notes contained an assumption that described exactly that failure. It looked like the theory had <em>predicted</em> it.</p>
+
+<p>On checking, the note had been written <em>after</em> the failure was diagnosed. That's a reasonable explanation but not a prediction, and it's now labelled as such in the notes. Future experiments in this project now require predictions to be written down and timestamped <em>before</em> the run.</p>
+
+<h2 class="pagebreak">14. Why this is really a garbage collection problem</h2>
+
+<p>The framing that ties everything together.</p>
+
+<p>In computer science, <strong>garbage collection</strong> is the decades-old problem of automatically freeing memory a program is no longer using. It's one of the most thoroughly studied problems in the field.</p>
+
+<p>A garbage collector is judged on two things:</p>
+<ol>
+  <li><strong>How much memory did it free?</strong></li>
+  <li><strong>Did it free anything still being used?</strong></li>
+</ol>
+
+<p>The second is non-negotiable. A collector that frees memory a program still needs causes catastrophic bugs. No serious collector optimises the first at the expense of the second.</p>
+
+<div class="box">
+  <span class="label">The observation this project makes</span>
+  <p>Existing AI compaction research reports the first number almost exclusively. Papers headline "26% less memory," "54% less memory," "40–60% less." What they don't report is a reachability story: which pieces of information were still needed, and whether the compressor was entitled to delete them.</p>
+</div>
+
+<p>The mapping is remarkably clean:</p>
+
+<table>
+  <tr><th>Garbage collection concept</th><th>This project</th></tr>
+  <tr><td>The heap (allocated objects)</td><td>Everything in the agent's history</td></tr>
+  <tr><td>Roots (never collected)</td><td>The protected notes</td></tr>
+  <tr><td>Reachable object</td><td>Information the task still needs</td></tr>
+  <tr><td>FIFO eviction</td><td>C1 last-8</td></tr>
+  <tr><td>Lossy compression with no reachability check</td><td>C2 and C3 summarisation</td></tr>
+  <tr><td>Don't collect until it's referenced from a root</td><td>The coverage gate</td></tr>
+  <tr><td>Don't free still-reachable memory</td><td>The invertibility check</td></tr>
+  <tr><td>Weak references, cleared late</td><td>Retroactive linking</td></tr>
+  <tr><td>Nursery (young objects, collected rarely)</td><td>The last 2 steps, never touched</td></tr>
+  <tr><td>Conservative collection (if unsure, keep it)</td><td>The refuse-if-uncertain rule</td></tr>
+  <tr><td><strong>Use-after-free bug</strong></td><td><strong>The agent confidently answering with information that was deleted</strong></td></tr>
+</table>
+
+<p>Which gives the project its central sentence:</p>
+
+<div class="box good">
+  <p style="font-size:11.5pt; margin:0;"><strong>Current context compaction is an unsafe collector. It frees objects that are still reachable, and the field measures only how much it freed — never whether it corrupted the heap.</strong></p>
+</div>
+
+<p>This framing also explains the biggest failure. A conservative garbage collector is safe because when uncertain, it <em>keeps</em> things — it can only err toward wasting space, never toward losing data. The AI fact-extractor breaks that guarantee: it can confidently assert something false, which authorises a deletion that should never have happened. It's not an aggressive collector; it's a collector with a lying detector, which is a failure mode classical collectors structurally cannot have.</p>
+
+<h2>15. What is genuinely new, and what isn't</h2>
+
+<h3>Not new — and cited accordingly</h3>
+<ul>
+  <li>Compaction itself. ACON, ReSum and AgentDiet published first.</li>
+  <li>Protecting important information. Every production agent does this.</li>
+  <li>Replacing bulky tool output with something smaller. Documented by other groups in 2025.</li>
+  <li>Summarising when a threshold is crossed. Standard practice.</li>
+</ul>
+
+<h3>Genuinely contributed here</h3>
+<ol>
+  <li><strong>The coverage gate</strong> — refusing to compress until information has been extracted. This reframes compaction as a safety problem rather than a compression problem.</li>
+  <li><strong>The invertibility check</strong> — verifying nothing important disappears before committing to a deletion.</li>
+  <li><strong>Retroactive linking</strong> — going back to re-classify old material once later facts explain it. Produced the largest single improvement measured.</li>
+  <li><strong>The breaking-point curve</strong> — measuring the task depth at which each strategy fails. No published paper in this area reports this.</li>
+  <li><strong>The three-way failure taxonomy</strong> — separating out-of-budget, information-lost, and couldn't-display failures.</li>
+  <li><strong>The soundness principle</strong> — that this class of method requires a fact-detector that never invents, and that precision matters far more than thoroughness.</li>
+</ol>
+
+<div class="box warn">
+  <span class="label">The scope limit, stated honestly</span>
+  <p>How much this method compresses depends entirely on how reliably facts can be detected. On material containing machine-checkable items — identifiers, codes, error numbers, file paths, structured answers — it compresses 85–90% while staying correct. On free-flowing prose, it must fall back to cautious mode and saves almost nothing.</p>
+  <p>So the honest positioning is: this targets agent workloads full of concrete identifiers — software engineering, tool orchestration, API work. Open-domain question answering is the worst case, and that has been measured rather than avoided.</p>
+</div>
+
+<h2 class="pagebreak">16. The story of how it got built</h2>
+
+<h4>Phase 1 — Reading and freezing the questions</h4>
+<p>Existing papers were read and summarised, and the research questions were written down and <strong>frozen</strong> before results existed. This matters: it means the questions weren't quietly reshaped later to match whatever the data happened to show.</p>
+
+<h4>Phase 2 — Building the machinery</h4>
+<p>The agent loop, the tools, the verifiers, and the first few strategies.</p>
+
+<h4>Phase 3 — The API ordeal</h4>
+<p>Three different AI providers were tried before one worked. The first was too limited, the second unreliable, the third workable but flaky — it still needs six retry attempts on every call. Then, mid-project, the specific model being used disappeared entirely with a "not found" error, forcing a switch and the decision to keep both sets of results as separate columns.</p>
+
+<h4>Phase 4 — The method evolving</h4>
+<ul>
+  <li><strong>Version 1:</strong> protected notes plus AI-written summaries.</li>
+  <li><strong>Version 2:</strong> summaries dropped in favour of masking bulky content. Large improvement.</li>
+  <li><strong>Version 3:</strong> the coverage gate, sketching, and the safety catch added.</li>
+  <li><strong>Version 4:</strong> duplicate removal.</li>
+  <li><strong>Version 5:</strong> retroactive linking. Biggest single improvement of the project — T31 peak fell from 43,168 to 10,125.</li>
+  <li><strong>Harness fix:</strong> stop when the answer is already right. Cut one run from 1.38M to 43K.</li>
+</ul>
+
+<h4>Phase 5 — The overnight session (16–17 August 2026)</h4>
+<p>An unattended run with strict rules: don't modify the tasks, don't overwrite results, every number must trace to a data file, kill anything that runs away. It produced:</p>
+<ul>
+  <li>The endurance test extended to 36 links across three configurations</li>
+  <li>The growth rates measured properly with fit quality</li>
+  <li>The "flat memory" claim disproved and corrected</li>
+  <li>The AI-extractor experiment, which failed — and the diagnosis, which was the night's real result</li>
+  <li>The three-way failure taxonomy</li>
+  <li>The garbage collection mapping written up in full</li>
+  <li>An honest admission that a theoretical note had been written after the fact, not before</li>
+</ul>
+
+<div class="box">
+  <span class="label">Worth noticing</span>
+  <p>The overnight session killed three of the project's own claims and confirmed one embarrassing limitation. That's a productive night. In research, a claim you disprove yourself costs you a paragraph; a claim someone else disproves in your viva costs you considerably more.</p>
+</div>
+
+<h2>17. What's left to do</h2>
+
+<ol>
+  <li><strong>The grounded-extraction experiment.</strong> Let an AI <em>propose</em> facts, but only accept them if the proposed text actually appears in the document. This keeps the method free of hand-written patterns while restoring the guarantee that it can't invent things. It's the one remaining experiment that could change the headline claim.</li>
+  <li><strong>Fix the coding task</strong> so compression never hides files the agent must edit.</li>
+  <li><strong>Complete the failure catalogue</strong> — counting, across all failed runs, exactly what kind of information was lost each time. This answers the project's second research question, which currently has no numbers at all.</li>
+  <li><strong>Write the thesis.</strong> Not started. This is the largest remaining piece of work.</li>
+</ol>
+
+<h2>18. Glossary</h2>
+
+<dl>
+  <dt>Agent</dt><dd>An AI that performs tasks by taking actions — reading files, running commands — in a loop, rather than only conversing.</dd>
+
+  <dt>Context window</dt><dd>The maximum amount of text a model can accept at once. A hard ceiling: exceed it and the request fails.</dd>
+
+  <dt>Token</dt><dd>The unit AI systems count and charge in — roughly three-quarters of a word. All the numbers in this document are token counts.</dd>
+
+  <dt>Compaction</dt><dd>Deliberately shrinking or deleting parts of an agent's history so it can keep working.</dd>
+
+  <dt>Peak memory</dt><dd>The largest single amount of text sent to the model at any one moment during a task. Determines whether the ceiling is hit.</dd>
+
+  <dt>Total cost</dt><dd>Everything sent and received across the whole task, including the cost of running the compression itself.</dd>
+
+  <dt>Protected notes</dt><dd>Information marked as never-deletable: the goal, the rules, errors, and confirmed facts.</dd>
+
+  <dt>Coverage gate</dt><dd>The rule that a document may only be shrunk after a fact has been extracted from it.</dd>
+
+  <dt>Invertibility check</dt><dd>A final safety test confirming no important fact disappears as a result of a deletion.</dd>
+
+  <dt>Retroactive linking</dt><dd>Re-examining old material and marking it safe to compress once later discoveries explain it.</dd>
+
+  <dt>Breaking point</dt><dd>The task depth at which a strategy first fails. The project's most original measurement.</dd>
+
+  <dt>Oracle run</dt><dd>A test where all strategies perform identical scripted actions, isolating the effect of compaction alone.</dd>
+
+  <dt>Garbage collection</dt><dd>The long-studied problem of automatically freeing unused memory in a program. The framing this project borrows.</dd>
+
+  <dt>Use-after-free</dt><dd>A serious bug where a program uses memory that was already freed. The analogue here: an agent answering confidently using information that was deleted.</dd>
+</dl>
+
+<div class="box" style="margin-top:24pt">
+  <span class="label">One last thing</span>
+  <p>The most important number in this document isn't 92% or 250×. It's the three claims this project disproved about its own work — the "flat memory" claim, the "it generalises" claim, and the theory that turned out to be written after the fact.</p>
+  <p>Any project can produce an impressive number. What makes this one defensible is that when the data contradicted the story, the story got changed.</p>
+</div>

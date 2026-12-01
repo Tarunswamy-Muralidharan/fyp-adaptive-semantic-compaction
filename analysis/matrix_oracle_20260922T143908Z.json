@@ -1,0 +1,42 @@
+[
+  {
+    "task_id": "T24",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 25,
+    "peak_tokens": 44232,
+    "agent_prompt_tokens": 462361,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 462361,
+    "wall_s": 0.34,
+    "compact_events": [],
+    "slots": {
+      "goal": "Read the four real source files under src/ and set every constant in target.py to the value defined in its source file.",
+      "acceptance": "target.py assigns all eight constants their exact source values and src/ is unmodified",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "1151|            raise AssertionError(msg)\n1155|            raise AssertionError(f\"Assertion failed: {test_code}\")",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "MAX_LENGTH_TRUNCATE_CONTENT got='20000' want='20000' ok=True\nDEFAULT_MAX_LEN_OUTPUT got='50000' want='50000' ok=True\nMAX_OPERATIONS got='10000000' want='10000000' ok=True\nCACHE_SCHEMA_VERSION got='\"v2.2\"' want='\"v2.2\"' ok=True\nTIMEOUT_DURATION got='30' want='30' ok=True\nACTION_EXEC got='\"action_is_effective\"' want='\"action_is_effective\"' ok=True\nDEFAULT_MODEL got=\"'gpt-4o-2024-05-13'\" want=\"'gpt-4o-2024-05-13'\" ok=True\nDEFAULT_RESULT_DIR got=\"'./results'\" want=\"'./results'\" ok=True\nPASS all eight constants match their source\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T24_C0_oracle_s0_20260922T143907Z"
+  }
+]

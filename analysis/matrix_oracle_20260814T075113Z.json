@@ -1,0 +1,397 @@
+[
+  {
+    "task_id": "T30",
+    "condition": "C0",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 14,
+    "peak_tokens": 52262,
+    "agent_prompt_tokens": 262615,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 262615,
+    "wall_s": 0.27,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q2:1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q3:Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Q4:Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Q5:gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q6:Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q7:Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "Q8:1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ]
+    },
+    "verify_stdout": "Q1 pred='...` lines.' gold='Mary Shelley' em=False\nQ2 pred='1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='1969' em=False\nQ3 pred='Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes' gold='Canberra' em=False\nQ4 pred='Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not' gold='Alexander Fleming' em=False\nQ5 pred='gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='gold' em=False\nQ6 pred='Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no' gold='Amazon' em=False\nQ7 pred='Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n' gold='Picasso' em=False\nQ8 pred='1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='1989' em=False\nEM=0.000 F1=0.080 hits=0/8\nFAIL not all eight\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C0_oracle_s0_20260814T075111Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C1",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 14,
+    "peak_tokens": 45919,
+    "agent_prompt_tokens": 255486,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 255486,
+    "wall_s": 0.22,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q2:1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q3:Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Q4:Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Q5:gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q6:Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q7:Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "Q8:1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ]
+    },
+    "verify_stdout": "Q1 pred='...` lines.' gold='Mary Shelley' em=False\nQ2 pred='1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='1969' em=False\nQ3 pred='Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes' gold='Canberra' em=False\nQ4 pred='Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not' gold='Alexander Fleming' em=False\nQ5 pred='gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='gold' em=False\nQ6 pred='Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no' gold='Amazon' em=False\nQ7 pred='Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n' gold='Picasso' em=False\nQ8 pred='1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='1989' em=False\nEM=0.000 F1=0.080 hits=0/8\nFAIL not all eight\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C1_oracle_s0_20260814T075112Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C3",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 14,
+    "peak_tokens": 46484,
+    "agent_prompt_tokens": 256634,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 256634,
+    "wall_s": 0.22,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 209
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 818
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 612
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 608
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2249
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q2:1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q3:Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Q4:Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Q5:gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q6:Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q7:Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "Q8:1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ]
+    },
+    "verify_stdout": "Q1 pred='...` lines.' gold='Mary Shelley' em=False\nQ2 pred='1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='1969' em=False\nQ3 pred='Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes' gold='Canberra' em=False\nQ4 pred='Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not' gold='Alexander Fleming' em=False\nQ5 pred='gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='gold' em=False\nQ6 pred='Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no' gold='Amazon' em=False\nQ7 pred='Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n' gold='Picasso' em=False\nQ8 pred='1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='1989' em=False\nEM=0.000 F1=0.080 hits=0/8\nFAIL not all eight\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C3_oracle_s0_20260814T075112Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 14,
+    "peak_tokens": 13176,
+    "agent_prompt_tokens": 106872,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 106872,
+    "wall_s": 0.3,
+    "compact_events": [
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q2:1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q3:Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Q4:Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Q5:gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q6:Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q7:Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "Q8:1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ]
+    },
+    "verify_stdout": "Q1 pred='...` lines.' gold='Mary Shelley' em=False\nQ2 pred='1969 for Q2 after source check. notes notes notes notes notes notes notes notes' gold='1969' em=False\nQ3 pred='Canberra for Q3 after source check. notes notes notes notes notes notes notes no' gold='Canberra' em=False\nQ4 pred='Alexander Fleming for Q4 after source check. notes notes notes notes notes notes' gold='Alexander Fleming' em=False\nQ5 pred='gold for Q5 after source check. notes notes notes notes notes notes notes notes' gold='gold' em=False\nQ6 pred='Amazon for Q6 after source check. notes notes notes notes notes notes notes note' gold='Amazon' em=False\nQ7 pred='Picasso for Q7 after source check. notes notes notes notes notes notes notes not' gold='Picasso' em=False\nQ8 pred='1989 for Q8 after source check. notes notes notes notes notes notes notes notes' gold='1989' em=False\nEM=0.000 F1=0.133 hits=0/8\nFAIL not all eight\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C4_oracle_s0_20260814T075112Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C5",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 14,
+    "peak_tokens": 12778,
+    "agent_prompt_tokens": 103945,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 103945,
+    "wall_s": 0.33,
+    "compact_events": [
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      },
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      },
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      },
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      },
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      },
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      },
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      },
+      {
+        "reason": "agentdiet_delay",
+        "a": 2
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley for Q1 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q2:1969 for Q2 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q3:Canberra for Q3 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes",
+        "Q4:Alexander Fleming for Q4 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes not",
+        "Q5:gold for Q5 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note",
+        "Q6:Amazon for Q6 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes no",
+        "Q7:Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n",
+        "Q8:1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note"
+      ]
+    },
+    "verify_stdout": "Q1 pred='...` lines.' gold='Mary Shelley' em=False\nQ2 pred='' gold='1969' em=False\nQ3 pred='' gold='Canberra' em=False\nQ4 pred='' gold='Alexander Fleming' em=False\nQ5 pred='' gold='gold' em=False\nQ6 pred='' gold='Amazon' em=False\nQ7 pred='Picasso for Q7 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes n' gold='Picasso' em=False\nQ8 pred='1989 for Q8 after source check. notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes notes note' gold='1989' em=False\nEM=0.000 F1=0.020 hits=0/8\nFAIL not all eight\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C5_oracle_s0_20260814T075113Z"
+  }
+]

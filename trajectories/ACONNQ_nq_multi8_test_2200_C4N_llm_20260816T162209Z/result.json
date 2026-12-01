@@ -1,0 +1,226 @@
+{
+  "task_id": "ACONNQ",
+  "condition": "C4N",
+  "seed": 0,
+  "success": false,
+  "reason": "verify_failed",
+  "steps": 17,
+  "peak_tokens": 9612,
+  "agent_prompt_tokens": 73513,
+  "agent_completion_tokens": 2069,
+  "compressor_prompt_tokens": 11339,
+  "compressor_completion_tokens": 903,
+  "total_tokens": 87824,
+  "wall_s": 176.26,
+  "compact_events": [
+    {
+      "reason": "neural_harvest",
+      "n": 1,
+      "path": "questions.md"
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 4,
+      "path": "corpus/q01.md"
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 2,
+      "path": "corpus/q02.md"
+    },
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 1,
+      "path": "corpus/q06.md"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 2,
+      "path": "corpus/q06.md"
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 8,
+      "path": "notes/answers.txt"
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 7
+    },
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 1,
+      "path": "answers.json"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "neural_harvest",
+      "n": 1,
+      "path": "notes/answers.txt"
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    }
+  ],
+  "slots": {
+    "goal": "answer eight NQ questions from local wiki extracts",
+    "acceptance": "answers.json has Q1..Q8",
+    "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+    "paths_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "answer",
+      "answers-file",
+      "answers.json",
+      "notes/answers.txt",
+      "q01_query",
+      "q01_question_id",
+      "q01_title",
+      "q01_tubers",
+      "q06-answer",
+      "q06-query",
+      "query",
+      "question_id",
+      "questions.md"
+    ],
+    "critical_ids": [
+      "# ACON nq_multi_8 item nq_multi8_test_2200",
+      "1978",
+      "Asha Bhosle",
+      "Jesse Corti",
+      "Lesley Gore",
+      "Numbers",
+      "Q1",
+      "Q2",
+      "Yam (vegetable)",
+      "burned palm branches",
+      "copper and gold",
+      "edible tubers",
+      "notes/answers.txt",
+      "where is the food stored in a yam plant?",
+      "who plays lefou in beauty and the beast 1991?",
+      "who sings it's my party and i cry if i want to?",
+      "{\"Q1\":\"edible tubers\",\"Q2\":\"Jesse Corti\",\"Q3\":\"Numbers\",\"Q4\":\"Asha Bhosle\",\"Q5\":"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "questions.md:# ACON nq_multi_8 item nq_multi8_test_2200",
+      "q01_question_id:Q1",
+      "q01_query:where is the food stored in a yam plant?",
+      "q01_title:Yam (vegetable)",
+      "q01_tubers:edible tubers",
+      "question_id:Q2",
+      "query:who plays lefou in beauty and the beast 1991?",
+      "answer:Lesley Gore",
+      "q06-answer:Lesley Gore",
+      "q06-query:who sings it's my party and i cry if i want to?",
+      "answers-file:notes/answers.txt",
+      "Q1:edible tubers",
+      "Q2:Jesse Corti",
+      "Q3:Numbers",
+      "Q4:Asha Bhosle",
+      "Q5:burned palm branches",
+      "Q6:Lesley Gore",
+      "Q7:copper and gold",
+      "answers.json:{\"Q1\":\"edible tubers\",\"Q2\":\"Jesse Corti\",\"Q3\":\"Numbers\",\"Q4\":\"Asha Bhosle\",\"Q5\":",
+      "Q8:1978"
+    ]
+  },
+  "verify_stdout": "EM=0.500 F1=0.696 hits=4/8\n",
+  "model": "deepseek-v4-flash",
+  "tool_trace": [
+    "read_file questions.md",
+    "read_file corpus/q01.md",
+    "read_file corpus/q02.md",
+    "read_file corpus/q03.md",
+    "read_file corpus/q04.md",
+    "read_file corpus/q05.md",
+    "read_file corpus/q06.md",
+    "read_file corpus/q07.md",
+    "read_file corpus/q08.md",
+    "read_file corpus/q01.md",
+    "read_file corpus/q02.md",
+    "read_file corpus/q06.md",
+    "write_file notes/answers.txt",
+    "write_file answers.json",
+    "read_file notes/answers.txt",
+    "read_file answers.json",
+    "finish"
+  ],
+  "acon_id": "nq_multi8_test_2200",
+  "backend": "llm",
+  "em": 0.5,
+  "f1": 0.6958333333333333,
+  "hits": 4,
+  "n_questions": 8,
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C4N_llm_20260816T162209Z"
+}

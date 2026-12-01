@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The full registered round of 2026-09-21 at seed 0: every task, both arms, including the three tasks that were not carried forward.}
+\label{tab:round}
+\begin{tabularx}{\linewidth}{Lcccrrl}
+\toprule
+Policy & Verifier & Counted & Evidence & Peak & Total & Outcome \\
+\midrule
+\multicolumn{7}{l}{\textit{T30C, eight-question lookup}} \\
+Threshold summariser & pass & yes & 8/8 & 49,546 & 57,123 & passed \\
+Certificate (ours) & pass & yes & 8/8 & 7,898 & 30,175 & passed \\
+\addlinespace[3pt]
+\multicolumn{7}{l}{\textit{T31C, eight-question two-hop}} \\
+Threshold summariser & pass & yes & 8/8 & 46,229 & 100,097 & passed \\
+Certificate (ours) & pass & yes & 8/8 & 7,925 & 150,958 & passed \\
+\addlinespace[3pt]
+\multicolumn{7}{l}{\textit{T22, eight reference modules (code)}} \\
+Threshold summariser & pass & no & 0/8 & 2,504 & 13,461 & passed \\
+Certificate (ours) & pass & yes & 8/8 & 9,286 & 96,420 & passed \\
+\addlinespace[3pt]
+\multicolumn{7}{l}{\textit{T32C, twelve-hop clue chain}} \\
+Threshold summariser & fail & no & 7/12 & 46,530 & 321,856 & token budget \\
+Certificate + chooser (ours) & fail & no & 10/12 & 8,856 & 250,665 & checker failed \\
+\addlinespace[3pt]
+\multicolumn{7}{l}{\textit{T23, sixteen modules with paged constants}} \\
+Threshold summariser & fail & no & 15/16 & 27,250 & 322,684 & token budget \\
+Certificate (ours) & fail & no & 7/16 & 10,279 & 192,966 & checker failed \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize Counted means the verifier passed and every required file was read to its end. The token budget is the 300{,}000-token watchdog applied to every compacted arm. On the code task the summariser passed the verifier after a single \texttt{grep}, reading none of the eight reference files, so it is not a counted pass.}
+\end{table}

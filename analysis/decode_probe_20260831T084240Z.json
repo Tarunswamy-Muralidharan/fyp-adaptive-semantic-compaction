@@ -1,0 +1,53 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "rows": [
+    {
+      "file": "q01",
+      "arm": "raw",
+      "gold": "Mary Shelley",
+      "pred": "ent's ANSWER line is \"Mary Shelley\". The user wants the answ",
+      "correct": true,
+      "prompt_tokens": 6230
+    },
+    {
+      "file": "q01",
+      "arm": "encoded",
+      "gold": "Mary Shelley",
+      "pred": " mention of Q<> candidate Alexander Fleming is not valid in ",
+      "correct": false,
+      "prompt_tokens": 2307
+    },
+    {
+      "file": "q02",
+      "arm": "raw",
+      "gold": "1969",
+      "pred": "1969",
+      "correct": true,
+      "prompt_tokens": 6175
+    },
+    {
+      "file": "q02",
+      "arm": "encoded",
+      "gold": "1969",
+      "pred": " `Q<>`\n   - T7: `Distractor mention of Q<> candidate gold is",
+      "correct": false,
+      "prompt_tokens": 2327
+    },
+    {
+      "file": "q03",
+      "arm": "raw",
+      "gold": "Canberra",
+      "pred": "'",
+      "correct": false,
+      "prompt_tokens": 6223
+    },
+    {
+      "file": "q03",
+      "arm": "encoded",
+      "gold": "Canberra",
+      "pred": "ours\n   - T20: Empty template `=`\n\n   Key observation: T12 i",
+      "correct": false,
+      "prompt_tokens": 2295
+    }
+  ]
+}

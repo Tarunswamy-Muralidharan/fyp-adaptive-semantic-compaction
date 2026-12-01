@@ -1,0 +1,5 @@
+id: T32C
+name: ledger_chain
+goal: Answer twelve questions by following clue files to evidence files and write answers.json.
+acceptance: answers.json matches gold on all twelve after Hotpot-style normalize (EM)
+progress: answers.json or notes/answers.txt

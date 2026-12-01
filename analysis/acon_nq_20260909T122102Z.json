@@ -1,0 +1,1283 @@
+{
+  "rows": [
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 9159,
+      "agent_prompt_tokens": 38377,
+      "agent_completion_tokens": 955,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 39332,
+      "wall_s": 71.36,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1977",
+          "Lesley Gore",
+          "Numbers 22",
+          "Rex Everhart",
+          "copper",
+          "not found",
+          "tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:tubers",
+          "Q2:Rex Everhart",
+          "Q3:Numbers 22",
+          "Q4:not found",
+          "Q5:not found",
+          "Q6:Lesley Gore",
+          "Q7:copper",
+          "Q8:1977"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.271 hits=1/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "shell mkdir -p notes",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.2708333333333333,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C0_llm_20260909T120531Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C3",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 8596,
+      "agent_prompt_tokens": 33607,
+      "agent_completion_tokens": 1195,
+      "compressor_prompt_tokens": 4308,
+      "compressor_completion_tokens": 797,
+      "total_tokens": 39907,
+      "wall_s": 86.9,
+      "compact_events": [
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 441
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 591
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 708
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 518
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 520
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1977",
+          "Lata Mangeshkar",
+          "Lesley Gore",
+          "Numbers 22",
+          "Rex Everhart",
+          "burnt palm branches",
+          "gold",
+          "tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:tubers",
+          "Q2:Rex Everhart",
+          "Q3:Numbers 22",
+          "Q4:Lata Mangeshkar",
+          "Q5:burnt palm branches",
+          "Q6:Lesley Gore",
+          "Q7:gold",
+          "Q8:1977"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.250 F1=0.333 hits=2/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.3333333333333333,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C3_llm_20260909T120645Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 21,
+      "peak_tokens": 8981,
+      "agent_prompt_tokens": 93838,
+      "agent_completion_tokens": 1978,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 95816,
+      "wall_s": 47.87,
+      "compact_events": [
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "retroactive_cover",
+          "linked": 14
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 6
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 13
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1977",
+          "Lesley Gore",
+          "Numbers 22",
+          "Queen",
+          "Rex Everhart",
+          "church",
+          "copper and gold",
+          "tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:tubers",
+          "Q2:Rex Everhart",
+          "Q3:Numbers 22",
+          "Q4:Queen",
+          "Q5:church",
+          "Q6:Lesley Gore",
+          "Q7:copper and gold",
+          "Q8:1977"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.250 F1=0.300 hits=2/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.3,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C4_llm_20260909T120814Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 9488,
+      "agent_prompt_tokens": 39455,
+      "agent_completion_tokens": 1205,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 40660,
+      "wall_s": 36.29,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1997",
+          "2024",
+          "Cristela Alonzo",
+          "Dome of the Rock",
+          "Kris Kristofferson",
+          "Los Angeles",
+          "Major General Clarence L. Tinker"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Major General Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Kris Kristofferson",
+          "Q6:Los Angeles",
+          "Q7:Dome of the Rock",
+          "Q8:1997"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.625 F1=0.625 hits=5/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "shell mkdir -p notes",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.625,
+      "f1": 0.625,
+      "hits": 5,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C0_llm_20260909T120904Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C3",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 8657,
+      "agent_prompt_tokens": 34022,
+      "agent_completion_tokens": 1157,
+      "compressor_prompt_tokens": 3987,
+      "compressor_completion_tokens": 624,
+      "total_tokens": 39790,
+      "wall_s": 145.91,
+      "compact_events": [
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 238
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 469
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 495
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 365
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 396
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1997",
+          "2024",
+          "Chicago",
+          "Clarence L. Tinker",
+          "Cristela Alonzo",
+          "Dome of the Rock",
+          "Glen Campbell",
+          "Los Angeles"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Glen Campbell",
+          "Q6:Chicago",
+          "Q7:Dome of the Rock",
+          "Q8:1997"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.375 F1=0.469 hits=3/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.375,
+      "f1": 0.46875,
+      "hits": 3,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C3_llm_20260909T120943Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 8741,
+      "agent_prompt_tokens": 20612,
+      "agent_completion_tokens": 1129,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 21741,
+      "wall_s": 39.03,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 6
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 5
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 5
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1997",
+          "2024",
+          "Arkansas",
+          "Clarence L. Tinker",
+          "Cristela Alonzo",
+          "Dome of the Rock",
+          "Glen Campbell",
+          "Los Angeles"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Glen Campbell",
+          "Q6:Arkansas",
+          "Q7:Dome of the Rock",
+          "Q8:1997"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.375 F1=0.469 hits=3/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.375,
+      "f1": 0.46875,
+      "hits": 3,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C4_llm_20260909T121211Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 9031,
+      "agent_prompt_tokens": 28753,
+      "agent_completion_tokens": 1348,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 30101,
+      "wall_s": 81.85,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1987",
+          "2014",
+          "Fred Astaire",
+          "June 29",
+          "Mena Suvari",
+          "Richard Armitage",
+          "Universal Studios",
+          "presiding judge"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Richard Armitage",
+          "Q2:Universal Studios",
+          "Q3:presiding judge",
+          "Q4:Fred Astaire",
+          "Q5:June 29",
+          "Q6:2014",
+          "Q7:1987",
+          "Q8:Mena Suvari"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.250 F1=0.454 hits=2/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.45416666666666666,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C0_llm_20260909T121252Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C3",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 8120,
+      "agent_prompt_tokens": 24759,
+      "agent_completion_tokens": 1085,
+      "compressor_prompt_tokens": 3545,
+      "compressor_completion_tokens": 781,
+      "total_tokens": 30170,
+      "wall_s": 86.14,
+      "compact_events": [
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 393
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 503
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 816
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 1329
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1987",
+          "Richard Armitage",
+          "Universal Studios",
+          "not in corpus",
+          "presiding judge"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Richard Armitage",
+          "Q2:Universal Studios",
+          "Q3:presiding judge",
+          "Q4:not in corpus",
+          "Q5:not in corpus",
+          "Q6:not in corpus",
+          "Q7:1987",
+          "Q8:not in corpus"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.287 hits=1/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.2875,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C3_llm_20260909T121416Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "max_steps",
+      "steps": 31,
+      "peak_tokens": 8387,
+      "agent_prompt_tokens": 173361,
+      "agent_completion_tokens": 1739,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 175100,
+      "wall_s": 103.1,
+      "compact_events": [
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        },
+        {
+          "reason": "same_path_delta",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [],
+        "critical_ids": [],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.000 hits=0/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.0,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C4_llm_20260909T121544Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 9756,
+      "agent_prompt_tokens": 40627,
+      "agent_completion_tokens": 1144,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 41771,
+      "wall_s": 48.39,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1979",
+          "Category 4",
+          "Christina Applegate",
+          "Frank Langella",
+          "LeBron James",
+          "New Testament",
+          "Tilda Swinton",
+          "adrenaline"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Category 4",
+          "Q2:New Testament",
+          "Q3:Frank Langella",
+          "Q4:LeBron James",
+          "Q5:1979",
+          "Q6:Christina Applegate",
+          "Q7:adrenaline",
+          "Q8:Tilda Swinton"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.625 F1=0.725 hits=5/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "shell mkdir -p notes",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2392",
+      "backend": "llm",
+      "em": 0.625,
+      "f1": 0.725,
+      "hits": 5,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2392_C0_llm_20260909T121729Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C3",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 9098,
+      "agent_prompt_tokens": 34587,
+      "agent_completion_tokens": 1098,
+      "compressor_prompt_tokens": 4851,
+      "compressor_completion_tokens": 1050,
+      "total_tokens": 41586,
+      "wall_s": 87.27,
+      "compact_events": [
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 608
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 633
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 479
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 819
+        },
+        {
+          "reason": "token_threshold",
+          "retired": 1,
+          "summary_chars": 1053
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1979",
+          "Anthony Edwards",
+          "Category 4",
+          "Christina Applegate",
+          "Jared Leto",
+          "New Testament",
+          "Tilda Swinton",
+          "adrenaline"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Category 4",
+          "Q2:New Testament",
+          "Q3:Jared Leto",
+          "Q4:Anthony Edwards",
+          "Q5:1979",
+          "Q6:Christina Applegate",
+          "Q7:adrenaline",
+          "Q8:Tilda Swinton"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.500 F1=0.600 hits=4/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "shell mkdir -p notes",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2392",
+      "backend": "llm",
+      "em": 0.5,
+      "f1": 0.6,
+      "hits": 4,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2392_C3_llm_20260909T121820Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 9071,
+      "agent_prompt_tokens": 17410,
+      "agent_completion_tokens": 1002,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 18412,
+      "wall_s": 71.35,
+      "compact_events": [
+        {
+          "reason": "retroactive_cover",
+          "linked": 8
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 7
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 7
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "sketch",
+          "masked": 1
+        },
+        {
+          "reason": "redundant_cover",
+          "stubbed": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1979",
+          "Anthony Edwards",
+          "Category 4",
+          "Christina Applegate",
+          "Idris Elba",
+          "New Testament",
+          "Tilda Swinton",
+          "adrenaline"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Category 4",
+          "Q2:New Testament",
+          "Q3:Idris Elba",
+          "Q4:Anthony Edwards",
+          "Q5:1979",
+          "Q6:Christina Applegate",
+          "Q7:adrenaline",
+          "Q8:Tilda Swinton"
+        ],
+        "visited": []
+      },
+      "verify_stdout": "EM=0.500 F1=0.600 hits=4/8\n",
+      "model": "Qwen3.6-35B-A3B-FP8",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2392",
+      "backend": "llm",
+      "em": 0.5,
+      "f1": 0.6,
+      "hits": 4,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2392_C4_llm_20260909T121949Z"
+    }
+  ],
+  "summary": [
+    {
+      "condition": "C0",
+      "mean_em": 0.40625,
+      "mean_f1": 0.51875,
+      "mean_peak": 9358.5,
+      "mean_total": 37966.0,
+      "n": 4
+    },
+    {
+      "condition": "C3",
+      "mean_em": 0.3125,
+      "mean_f1": 0.4223958333333333,
+      "mean_peak": 8617.75,
+      "mean_total": 37863.25,
+      "n": 4
+    },
+    {
+      "condition": "C4",
+      "mean_em": 0.28125,
+      "mean_f1": 0.3421875,
+      "mean_peak": 8795.0,
+      "mean_total": 77767.25,
+      "n": 4
+    }
+  ]
+}

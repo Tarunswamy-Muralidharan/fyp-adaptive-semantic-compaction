@@ -1,0 +1,145 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C6",
+    "seed": 0,
+    "success": false,
+    "reason": "watchdog_tokens",
+    "steps": 21,
+    "peak_tokens": 39507,
+    "agent_prompt_tokens": 636192,
+    "agent_completion_tokens": 2643,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 638835,
+    "wall_s": 325.04,
+    "compact_events": [
+      {
+        "reason": "retrieval_externalise",
+        "stubbed": 1
+      },
+      {
+        "reason": "retrieval_externalise",
+        "stubbed": 1
+      },
+      {
+        "reason": "retrieval_externalise",
+        "stubbed": 1
+      },
+      {
+        "reason": "retrieval_externalise",
+        "stubbed": 1
+      },
+      {
+        "reason": "retrieval_externalise",
+        "stubbed": 1
+      },
+      {
+        "reason": "retrieval_externalise",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "notes/seals.txt",
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next",
+        "p10.md",
+        "p10.md.next"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "P9KF",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md",
+        "p10.md:1ZNA",
+        "p10.md.next:p11.md"
+      ]
+    },
+    "verify_stdout": "",
+    "model": "deepseek-v4-flash",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p02.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p03.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p04.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p05.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p06.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p07.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p08.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p09.md",
+      "write_file notes/seals.txt",
+      "read_file packets/p10.md",
+      "write_file notes/seals.txt"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C6_llm_s0_20260821T054914Z"
+  }
+]

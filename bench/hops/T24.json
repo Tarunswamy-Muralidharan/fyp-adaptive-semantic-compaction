@@ -1,0 +1,8 @@
+{
+ "T24": [
+  "src/local_python_executor.py",
+  "src/analysis_utils.py",
+  "src/env.py",
+  "src/eval_main.py"
+ ]
+}

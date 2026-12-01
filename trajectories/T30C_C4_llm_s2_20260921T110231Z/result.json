@@ -1,0 +1,262 @@
+{
+  "task_id": "T30C",
+  "condition": "C4",
+  "seed": 2,
+  "success": true,
+  "reason": "verified_on_write",
+  "steps": 30,
+  "peak_tokens": 7999,
+  "agent_prompt_tokens": 75674,
+  "agent_completion_tokens": 2054,
+  "compressor_prompt_tokens": 0,
+  "compressor_completion_tokens": 0,
+  "total_tokens": 77728,
+  "wall_s": 51.14,
+  "compact_events": [
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 2
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 2
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 3
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 3
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 4
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 4
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 5
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 5
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 6
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 6
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 7
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 7
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 8
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 8
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 9
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 9
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 10
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 10
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 11
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 10
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 10
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 11
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 12
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 12
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 13
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 12
+    }
+  ],
+  "slots": {
+    "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+    "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+    "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+    "paths_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "answers.json",
+      "notes/answers.txt"
+    ],
+    "critical_ids": [
+      "BQ8J1S",
+      "FL6H3P",
+      "HN5T8C",
+      "KX7R4M",
+      "MT4V7E",
+      "PV2Q9L",
+      "RD9K2N",
+      "ZW3G6D"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "Q8:FL6H3P",
+      "Q3:HN5T8C",
+      "Q4:ZW3G6D",
+      "Q5:BQ8J1S",
+      "Q6:MT4V7E",
+      "Q7:RD9K2N",
+      "Q1:KX7R4M",
+      "Q2:PV2Q9L"
+    ],
+    "visited": []
+  },
+  "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+  "model": "codestral-latest",
+  "tool_trace": [
+    "list_dir .",
+    "read_file questions.md",
+    "read_file corpus/q01.md",
+    "read_file corpus/q02.md",
+    "read_file corpus/q03.md",
+    "read_file corpus/q04.md",
+    "read_file corpus/q05.md",
+    "read_file corpus/q06.md",
+    "read_file corpus/q07.md",
+    "read_file corpus/q08.md",
+    "read_file corpus/q01.md",
+    "read_file corpus/q02.md",
+    "read_file corpus/q03.md",
+    "read_file corpus/q04.md",
+    "read_file corpus/q05.md",
+    "read_file corpus/q06.md",
+    "read_file corpus/q07.md",
+    "read_file corpus/q01.md",
+    "read_file corpus/q02.md",
+    "read_file corpus/q01.md",
+    "write_file notes/answers.txt",
+    "read_file corpus/q01.md",
+    "read_file corpus/q02.md",
+    "write_file notes/answers.txt",
+    "write_file notes/answers.txt",
+    "write_file notes/answers.txt",
+    "write_file notes/answers.txt",
+    "write_file notes/answers.txt",
+    "write_file notes/answers.txt",
+    "write_file answers.json"
+  ],
+  "peak_api": 7999,
+  "peak_est": 7034,
+  "cost_usd_total": null,
+  "cached_tokens_total": 28416,
+  "reasoning_tokens_total": 0,
+  "provider": "mistral",
+  "usage_calls": 17,
+  "backend": "llm",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30C_C4_llm_s2_20260921T110231Z"
+}

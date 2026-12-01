@@ -1,0 +1,486 @@
+[
+  {
+    "task_id": "T21",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "max_steps",
+    "steps": 81,
+    "peak_tokens": 3458,
+    "agent_prompt_tokens": 248720,
+    "agent_completion_tokens": 2909,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 251629,
+    "wall_s": 83.4,
+    "compact_events": [
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": []
+    },
+    "verify_stdout": "FAIL leftovers:\nBATCH_LIMIT is not 32\nVAT_BPS is not 2000\nemit.py does not mention summary.json\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file tests/test_pipeline.py",
+      "list_dir pipeline",
+      "read_file pipeline/config.py",
+      "read_file pipeline/skus.py",
+      "read_file pipeline/vat.py",
+      "read_file pipeline/emit.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py",
+      "read_file pipeline/orders.py",
+      "read_file pipeline/skus.py",
+      "read_file tests/test_pipeline.py"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T21_C4_llm_s0_20260814T073224Z"
+  }
+]

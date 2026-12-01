@@ -1,0 +1,5 @@
+id: T21
+name: pipeline_blast
+goal: Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.
+acceptance: python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)
+progress: pytest fail count decreases or a source file is edited

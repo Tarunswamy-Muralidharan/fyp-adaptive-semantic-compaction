@@ -1,0 +1,5 @@
+id: T20
+name: packet_chain
+goal: Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.
+acceptance: workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order
+progress: ticket.json created or PROGRESS line with a seal

@@ -1,0 +1,81 @@
+{
+  "stamp_utc": "20260920T043733Z",
+  "purpose": "V1-frozen-inputs re-check after restoring analysis/matrix_latest.json",
+  "backup_zip": "C:\\Users\\tmswa\\Projects\\backups\\fyp_code_backup_20260919T135214Z.zip",
+  "scope": {
+    "dirs": [
+      "tasks/",
+      "configs/",
+      "compactor/",
+      "harness/",
+      "eval/",
+      "bench/",
+      "tests/"
+    ],
+    "analysis": "top-level *.json and RESULTS.md only",
+    "excluded": [
+      "__pycache__",
+      "*.pyc"
+    ]
+  },
+  "counts": {
+    "backup_files": 576,
+    "tree_files": 720,
+    "deleted": 0,
+    "new": 144,
+    "changed": 9
+  },
+  "changed": [
+    {
+      "path": "bench/metrics/hop_coverage.py",
+      "backup_sha256": "ded0311f50db82f132fe046b07e68f653d9d087336c3ef917ef03abd2a5ce8c5",
+      "tree_sha256": "28c8ae433f65850f126730e6fda3d1903577ca01012d4ff880f22a6dd1dac8a1"
+    },
+    {
+      "path": "bench/metrics/parametric_floor.py",
+      "backup_sha256": "586eaa80f07960cad0086936a9d6dd92c0a45420def2de99d3377c93da304cf4",
+      "tree_sha256": "e0f7c6c8fd7456713835150685061c3facf6b7efbf08534fb951f01f4fbbf82b"
+    },
+    {
+      "path": "compactor/policies.py",
+      "backup_sha256": "ac7776d369597bb86d568e58b10378983db6232ae7cc652d2345b0dcb7db1372",
+      "tree_sha256": "f8240147f6141063c39c1d90f6c9a0be7ca52e4b5e9f15cd9cfa713d5f3aecfe"
+    },
+    {
+      "path": "eval/knob_sweep.py",
+      "backup_sha256": "f978cedf7b9a1ead003d266d0cf14eab0d15be77e298d005bb9516869211381a",
+      "tree_sha256": "7547f76b33b0795279b13e683681725f9680c20cb0b9d167321a6d1efbc9d9bb"
+    },
+    {
+      "path": "eval/matrix.py",
+      "backup_sha256": "22e2c443ed8ec5c184a8637a9357a3ec1ae5b718031e9b368d231ce9624e1789",
+      "tree_sha256": "96a17f63a3781fc67be0eb868e239eb325b79909a4032ca3eb3b45480dfadad7"
+    },
+    {
+      "path": "eval/oracle_agent.py",
+      "backup_sha256": "9ec1bda995634d89d76a10beb6c3d94124d949c13f47baa44a2a5edae09d75a8",
+      "tree_sha256": "7fc7dfdd854253e5df86f7054f622101cd507103715391f1507f5b6b83f5e67e"
+    },
+    {
+      "path": "eval/summarize.py",
+      "backup_sha256": "96682f1167acfde23574f4cbb1cabf448bd4f84546a60e92d214777e18802981",
+      "tree_sha256": "7274c891f153ccb6ac38ea5d8ba9eb0a8471b8b343d86efc851e69db9930d9e9"
+    },
+    {
+      "path": "harness/llm.py",
+      "backup_sha256": "164798dd59721c200b3f2dccf659513fc95386d0d9502cedf4abb8f1259e77f3",
+      "tree_sha256": "8abea829ce3e84dacc097832701e0d62186a6e70fa358b57b0864d0c6e23d4a2"
+    },
+    {
+      "path": "tests/test_bench_metrics.py",
+      "backup_sha256": "7cfc71c045c338b3f2c95b2c96a09c56beccb116c6c6e0ae0fd19634c925dd58",
+      "tree_sha256": "b55c070f1314093494bc8592fa60bceb8a2a2c58e05df67e5670a79e86b3fa52"
+    }
+  ],
+  "deleted_paths": [],
+  "matrix_latest": {
+    "backup_sha256": "765ddab24351d1ffdbfa21c49fdf2b1b7694820150df00a5343a06eb19cbdf4d",
+    "tree_sha256": "765ddab24351d1ffdbfa21c49fdf2b1b7694820150df00a5343a06eb19cbdf4d",
+    "identical": true
+  }
+}

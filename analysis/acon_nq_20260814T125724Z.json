@@ -1,0 +1,2770 @@
+{
+  "rows": [
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 9361,
+      "agent_prompt_tokens": 29211,
+      "agent_completion_tokens": 1147,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 30358,
+      "wall_s": 17.98,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "answers.json"
+        ],
+        "critical_ids": [],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.237 hits=1/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "list_dir corpus",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.2375,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C0_llm_20260814T124137Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "max_steps",
+      "steps": 158,
+      "peak_tokens": 3719,
+      "agent_prompt_tokens": 269534,
+      "agent_completion_tokens": 9308,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 278842,
+      "wall_s": 157.13,
+      "compact_events": [
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [],
+        "critical_ids": [],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.000 hits=0/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.0,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C4_llm_20260814T124158Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 11,
+      "peak_tokens": 9156,
+      "agent_prompt_tokens": 20369,
+      "agent_completion_tokens": 981,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 21350,
+      "wall_s": 14.19,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "answers.json"
+        ],
+        "critical_ids": [],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": []
+      },
+      "verify_stdout": "EM=0.375 F1=0.375 hits=3/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.375,
+      "f1": 0.375,
+      "hits": 3,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C0_llm_20260814T124437Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "max_steps",
+      "steps": 150,
+      "peak_tokens": 4608,
+      "agent_prompt_tokens": 321254,
+      "agent_completion_tokens": 8432,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 329686,
+      "wall_s": 359.7,
+      "compact_events": [
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [],
+        "critical_ids": [],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.000 hits=0/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.0,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C4_llm_20260814T124453Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 18,
+      "peak_tokens": 14243,
+      "agent_prompt_tokens": 104421,
+      "agent_completion_tokens": 1921,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 106342,
+      "wall_s": 37.79,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "answers.json"
+        ],
+        "critical_ids": [],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": []
+      },
+      "verify_stdout": "EM=0.125 F1=0.287 hits=1/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "list_dir corpus",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q08.md",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.2875,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C0_llm_20260814T125055Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "max_steps",
+      "steps": 154,
+      "peak_tokens": 3957,
+      "agent_prompt_tokens": 252557,
+      "agent_completion_tokens": 9034,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 261591,
+      "wall_s": 346.52,
+      "compact_events": [
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [],
+        "critical_ids": [],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": []
+      },
+      "verify_stdout": "EM=0.000 F1=0.000 hits=0/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.0,
+      "f1": 0.0,
+      "hits": 0,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C4_llm_20260814T125135Z"
+    }
+  ],
+  "summary": [
+    {
+      "condition": "C0",
+      "mean_em": 0.20833333333333334,
+      "mean_f1": 0.3,
+      "mean_peak": 10920.0,
+      "mean_total": 52683.333333333336,
+      "n": 3
+    },
+    {
+      "condition": "C4",
+      "mean_em": 0.0,
+      "mean_f1": 0.0,
+      "mean_peak": 4094.6666666666665,
+      "mean_total": 290039.6666666667,
+      "n": 3
+    }
+  ]
+}

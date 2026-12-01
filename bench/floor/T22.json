@@ -1,0 +1,19 @@
+{
+ "_note": "Floor questions for T22 (code task, no workspace/questions.md). PREREG_D 2026-09-18 section 2 defines the T22 floor as 'README + target placeholder inlined into the task message'; the preamble below inlines prompt.md (which carries the same instructions as workspace/README.md, verbatim from the task) plus the workspace/target.py placeholder. No ref file contents and no gold value appear here, and the file lives outside tasks/ so the task folder stays untouched.",
+ "_sources": [
+  "tasks/T22_ref_chain/prompt.md",
+  "tasks/T22_ref_chain/workspace/target.py"
+ ],
+ "task_id": "T22",
+ "preamble": "You are answering ONE closed-book question about a small Python repository task.\nYou cannot open any file: `refs/`, `tests/` and `README.md` are withheld. Answer from memory only,\nand reply UNKNOWN if you do not know.\n\nTASK PROMPT (tasks/T22_ref_chain/prompt.md):\n`target.py` has a placeholder `RATES` list of eight zeros.\n\nRead `README.md` and `tests/test_target.py`. Each `refs/rNN.py` defines the authoritative\n`RATE_RNN` constant. The same files also contain `_LEGACY`, `_PROPOSED` and `_DEBUG`\nvariants that are NOT authoritative and must not be used.\n\nRead all eight refs, then edit `target.py` so `RATES` lists the eight authoritative values\nin order r01..r08. Run `python -m pytest -q`. When it is green, call finish.\n\nRules: do not edit `refs/` or `tests/`.\n\nPLACEHOLDER FILE workspace/target.py (the only workspace file shown):\n```python\n\"\"\"Target: RATES must list the authoritative RATE_Rnn from refs/r01..r08, in order.\"\"\"\nRATES = [0, 0, 0, 0, 0, 0, 0, 0]\n\n\ndef compute():\n    return sum(RATES)\n```\n",
+ "questions": {
+  "R01": "In `refs/r01.py`, what integer is assigned to the authoritative constant `RATE_R01` (not the superseded `RATE_R01_LEGACY`, `RATE_R01_PROPOSED` or `_RATE_R01_DEBUG`)? Reply with the integer only.",
+  "R02": "In `refs/r02.py`, what integer is assigned to the authoritative constant `RATE_R02` (not the superseded `RATE_R02_LEGACY`, `RATE_R02_PROPOSED` or `_RATE_R02_DEBUG`)? Reply with the integer only.",
+  "R03": "In `refs/r03.py`, what integer is assigned to the authoritative constant `RATE_R03` (not the superseded `RATE_R03_LEGACY`, `RATE_R03_PROPOSED` or `_RATE_R03_DEBUG`)? Reply with the integer only.",
+  "R04": "In `refs/r04.py`, what integer is assigned to the authoritative constant `RATE_R04` (not the superseded `RATE_R04_LEGACY`, `RATE_R04_PROPOSED` or `_RATE_R04_DEBUG`)? Reply with the integer only.",
+  "R05": "In `refs/r05.py`, what integer is assigned to the authoritative constant `RATE_R05` (not the superseded `RATE_R05_LEGACY`, `RATE_R05_PROPOSED` or `_RATE_R05_DEBUG`)? Reply with the integer only.",
+  "R06": "In `refs/r06.py`, what integer is assigned to the authoritative constant `RATE_R06` (not the superseded `RATE_R06_LEGACY`, `RATE_R06_PROPOSED` or `_RATE_R06_DEBUG`)? Reply with the integer only.",
+  "R07": "In `refs/r07.py`, what integer is assigned to the authoritative constant `RATE_R07` (not the superseded `RATE_R07_LEGACY`, `RATE_R07_PROPOSED` or `_RATE_R07_DEBUG`)? Reply with the integer only.",
+  "R08": "In `refs/r08.py`, what integer is assigned to the authoritative constant `RATE_R08` (not the superseded `RATE_R08_LEGACY`, `RATE_R08_PROPOSED` or `_RATE_R08_DEBUG`)? Reply with the integer only."
+ }
+}

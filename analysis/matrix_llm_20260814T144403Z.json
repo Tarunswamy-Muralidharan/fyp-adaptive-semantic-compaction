@@ -1,0 +1,89 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "llm_error:InternalServerError:service failure CommonError(\"QHttpCallClient::Error take 28456 ms reuse 2 in sending: false/false/connection closed before message completed\")",
+    "steps": 7,
+    "peak_tokens": 6811,
+    "agent_prompt_tokens": 2990,
+    "agent_completion_tokens": 437,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3427,
+    "wall_s": 174.66,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "p01.md",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md"
+      ],
+      "critical_ids": [
+        "2WQX",
+        "3H8P",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p02.md:9R4M",
+        "p03.md:3H8P",
+        "p04.md:L6VN",
+        "p05.md:2WQX",
+        "p06.md:8TDM"
+      ]
+    },
+    "verify_stdout": "",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md",
+      "read_file packets/p02.md",
+      "read_file packets/p03.md",
+      "read_file packets/p04.md",
+      "read_file packets/p05.md",
+      "read_file packets/p06.md"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_llm_s0_20260814T144106Z"
+  }
+]

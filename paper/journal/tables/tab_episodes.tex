@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Every episode of the head-to-head.}
+\label{tab:episodes}
+\begin{tabularx}{\linewidth}{Lccccrrrr}
+\toprule
+Policy & Seed & Counted & Evidence & Re-reads & Peak & Total & Compressor & Steps \\
+\midrule
+\multicolumn{9}{l}{\textit{T30C, eight-question lookup}} \\
+Threshold summariser & 0 & pass & 8/8 & 0 & 49,546 & 57,123 & 3,420 & 12 \\
+Threshold summariser & 1 & pass & 8/8 & 0 & 49,533 & 57,045 & 3,355 & 12 \\
+Threshold summariser & 2 & pass & 8/8 & 0 & 49,528 & 56,734 & 3,049 & 12 \\
+ACON compressor (ported) & 0 & fail & 8/8 & 0 & 7,390 & 71,975 & 58,827 & 13 \\
+ACON compressor (ported) & 1 & pass & 8/8 & 0 & 7,876 & 73,871 & 61,838 & 12 \\
+ACON compressor (ported) & 2 & pass & 8/8 & 0 & 7,584 & 72,778 & 59,452 & 12 \\
+Certificate (ours) & 0 & pass & 8/8 & 8 & 7,898 & 30,175 & 0 & 20 \\
+Certificate (ours) & 1 & pass & 8/8 & 34 & 9,817 & 280,854 & 0 & 59 \\
+Certificate (ours) & 2 & pass & 8/8 & 12 & 7,999 & 77,728 & 0 & 30 \\
+\addlinespace[3pt]
+\multicolumn{9}{l}{\textit{T31C, eight-question two-hop}} \\
+Threshold summariser & 0 & pass & 8/8 & 0 & 46,229 & 100,097 & 11,389 & 19 \\
+Threshold summariser & 1 & pass & 8/8 & 0 & 46,272 & 100,555 & 11,634 & 19 \\
+Threshold summariser & 2 & pass & 8/8 & 0 & 46,350 & 104,211 & 15,171 & 19 \\
+ACON compressor (ported) & 0 & fail & 1/8 & 0 & 6,698 & 73,684 & 53,567 & 14 \\
+ACON compressor (ported) & 1 & fail & 1/8 & 0 & 6,712 & 75,423 & 55,440 & 14 \\
+ACON compressor (ported) & 2 & fail & 1/8 & 0 & 6,691 & 72,342 & 53,882 & 13 \\
+Certificate (ours) & 0 & pass & 8/8 & 2 & 7,925 & 150,958 & 0 & 29 \\
+Certificate (ours) & 1 & fail & 2/8 & 9 & 7,610 & 103,728 & 0 & 28 \\
+Certificate (ours) & 2$^\dagger$ & pass & 8/8 & 2 & 7,925 & 150,998 & 0 & 29 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize $^\dagger$ Ledgered re-run of an episode that ended in an API connection error. Re-reads are reads of a page already read earlier in the same episode.}
+\end{table}

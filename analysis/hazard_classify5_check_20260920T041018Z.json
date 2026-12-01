@@ -1,0 +1,123 @@
+{
+ "per_file": [
+  {
+   "file": "divergence_probe_20260915T064822Z.json",
+   "run_dir": "T31_C7_llm_s0_20260915T064209Z",
+   "decision_step": 5,
+   "read_order": [
+    "questions.md",
+    "clues/c01.md",
+    "clues/c02.md",
+    "clues/c03.md",
+    "clues/c04.md",
+    "clues/c05.md",
+    "clues/c06.md",
+    "clues/c07.md",
+    "clues/c08.md",
+    "evidence/e08.md"
+   ],
+   "recorded_raw": [
+    "questions.md",
+    "evidence/e08.md"
+   ],
+   "k_recorded": 2,
+   "per_variant": {
+    "recorded": {
+     "ACT": 7,
+     "READ-UNREAD": 0,
+     "REREAD-IN-WINDOW": 0,
+     "REREAD-OUT-OF-WINDOW": 3,
+     "TEXT": 0,
+     "OTHER": 0
+    },
+    "k=4": {
+     "ACT": 10,
+     "READ-UNREAD": 0,
+     "REREAD-IN-WINDOW": 0,
+     "REREAD-OUT-OF-WINDOW": 0,
+     "TEXT": 0,
+     "OTHER": 0
+    },
+    "k=10": {
+     "ACT": 0,
+     "READ-UNREAD": 10,
+     "REREAD-IN-WINDOW": 0,
+     "REREAD-OUT-OF-WINDOW": 0,
+     "TEXT": 0,
+     "OTHER": 0
+    }
+   }
+  },
+  {
+   "file": "divergence_probe_20260915T065814Z.json",
+   "run_dir": "T31_C7_llm_s0_20260915T064209Z",
+   "decision_step": 5,
+   "read_order": [
+    "questions.md",
+    "clues/c01.md",
+    "clues/c02.md",
+    "clues/c03.md",
+    "clues/c04.md",
+    "clues/c05.md",
+    "clues/c06.md",
+    "clues/c07.md",
+    "clues/c08.md",
+    "evidence/e08.md"
+   ],
+   "recorded_raw": [
+    "questions.md",
+    "evidence/e08.md"
+   ],
+   "k_recorded": 2,
+   "per_variant": {
+    "recorded": {
+     "ACT": 10,
+     "READ-UNREAD": 0,
+     "REREAD-IN-WINDOW": 0,
+     "REREAD-OUT-OF-WINDOW": 0,
+     "TEXT": 0,
+     "OTHER": 0
+    },
+    "k=3": {
+     "ACT": 10,
+     "READ-UNREAD": 0,
+     "REREAD-IN-WINDOW": 0,
+     "REREAD-OUT-OF-WINDOW": 0,
+     "TEXT": 0,
+     "OTHER": 0
+    },
+    "k=6": {
+     "ACT": 10,
+     "READ-UNREAD": 0,
+     "REREAD-IN-WINDOW": 0,
+     "REREAD-OUT-OF-WINDOW": 0,
+     "TEXT": 0,
+     "OTHER": 0
+    }
+   }
+  }
+ ],
+ "recorded_pooled": {
+  "ACT": 17,
+  "READ-UNREAD": 0,
+  "REREAD-IN-WINDOW": 0,
+  "REREAD-OUT-OF-WINDOW": 3,
+  "TEXT": 0,
+  "OTHER": 0,
+  "REREAD": 3,
+  "n": 20
+ },
+ "gate_w2": {
+  "expected": {
+   "ACT": 17,
+   "REREAD": 3,
+   "n": 20
+  },
+  "got": {
+   "ACT": 17,
+   "REREAD": 3,
+   "n": 20
+  },
+  "pass": true
+ }
+}

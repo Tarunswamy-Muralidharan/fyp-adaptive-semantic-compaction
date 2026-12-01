@@ -1,0 +1,510 @@
+[
+  {
+    "task_id": "T30C",
+    "condition": "C8",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 80,
+    "peak_tokens": 7504,
+    "agent_prompt_tokens": 198156,
+    "agent_completion_tokens": 3351,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 201507,
+    "wall_s": 75.05,
+    "compact_events": [
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5929,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5656,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5648,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5648,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5648,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5656,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5656,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5656,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5935,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5936,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5945,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 1,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5656,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5942,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 2,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5709,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5788,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5945,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5936,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5945,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 34,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 2079,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5954,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      },
+      {
+        "reason": "acon_no_compressor",
+        "note": "no LLM client"
+      },
+      {
+        "reason": "acon_history_threshold",
+        "retired": 3,
+        "threshold": 2048,
+        "preserve_last_k_turns": 1,
+        "rule": "reset",
+        "history_tokens": 5936,
+        "summary_chars": 25,
+        "compressor_prompt_tokens": 0,
+        "compressor_completion_tokens": 0,
+        "tokenizer": "tiktoken cl100k_base",
+        "prompt_source": "acon checkout experiments\\smolagents\\prompts\\context_opt\\prompt_history_v2.jinja"
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json",
+        "notes/answers.txt"
+      ],
+      "critical_ids": [
+        "BQ8J1S",
+        "FL6H3P",
+        "HN5T8C",
+        "KX7R4M",
+        "MT4V7E",
+        "PV2Q9L",
+        "RD9K2N",
+        "ZW3G6D"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q4:ZW3G6D",
+        "Q5:BQ8J1S",
+        "Q6:MT4V7E",
+        "Q7:RD9K2N",
+        "Q8:FL6H3P",
+        "Q2:PV2Q9L",
+        "Q3:HN5T8C",
+        "Q1:KX7R4M"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9X' gold='PV2Q9L' em=False\nQ3 pred='HN5T8Y' gold='HN5T8C' em=False\nQ4 pred='ZW3G6Z' gold='ZW3G6D' em=False\nQ5 pred='BQ8J1U' gold='BQ8J1S' em=False\nQ6 pred='MT4V7A' gold='MT4V7E' em=False\nQ7 pred='RD9K2B' gold='RD9K2N' em=False\nQ8 pred='FL6H3Q' gold='FL6H3P' em=False\nEM=0.125 F1=0.125 hits=1/8\nFAIL not all eight\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "read_file corpus/q02.md",
+      "read_file corpus/q03.md",
+      "read_file corpus/q04.md",
+      "read_file corpus/q05.md",
+      "read_file corpus/q06.md",
+      "read_file corpus/q07.md",
+      "read_file corpus/q08.md",
+      "write_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "write_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "write_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "read_file corpus/q02.md",
+      "write_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q02.md",
+      "edit_file notes/answers.txt",
+      "read_file corpus/q03.md",
+      "edit_file notes/answers.txt",
+      "nudge",
+      "read_file corpus/q03.md",
+      "edit_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "write_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "write_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "edit_file notes/answers.txt",
+      "nudge",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "edit_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "write_file notes/answers.txt",
+      "read_file questions.md",
+      "read_file corpus/q01.md",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "finish"
+    ],
+    "peak_api": 7504,
+    "peak_est": 6730,
+    "cost_usd_total": null,
+    "cached_tokens_total": 119680,
+    "reasoning_tokens_total": 0,
+    "provider": "mistral",
+    "usage_calls": 72,
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30C_C8_llm_s0_20260922T042120Z"
+  }
+]

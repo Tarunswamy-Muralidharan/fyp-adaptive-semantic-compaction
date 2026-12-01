@@ -1,0 +1,241 @@
+{
+ "model": "codestral-latest",
+ "prompt": "v2",
+ "samples_per_k": 3,
+ "summary": {
+  "0": {
+   "act": 3,
+   "reread": 0,
+   "other": 0,
+   "n": 3
+  },
+  "1": {
+   "act": 3,
+   "reread": 0,
+   "other": 0,
+   "n": 3
+  },
+  "2": {
+   "act": 3,
+   "reread": 0,
+   "other": 0,
+   "n": 3
+  },
+  "3": {
+   "act": 3,
+   "reread": 0,
+   "other": 0,
+   "n": 3
+  },
+  "4": {
+   "act": 3,
+   "reread": 0,
+   "other": 0,
+   "n": 3
+  },
+  "6": {
+   "act": 3,
+   "reread": 0,
+   "other": 0,
+   "n": 3
+  },
+  "8": {
+   "act": 3,
+   "reread": 0,
+   "other": 0,
+   "n": 3
+  }
+ },
+ "k_star_probe": 0,
+ "results": [
+  {
+   "k": 0,
+   "sample": 0,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 1756,
+   "content": ""
+  },
+  {
+   "k": 0,
+   "sample": 1,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 1756,
+   "content": ""
+  },
+  {
+   "k": 0,
+   "sample": 2,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 1756,
+   "content": ""
+  },
+  {
+   "k": 1,
+   "sample": 0,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 6877,
+   "content": ""
+  },
+  {
+   "k": 1,
+   "sample": 1,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 6877,
+   "content": ""
+  },
+  {
+   "k": 1,
+   "sample": 2,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"notes/answers.txt\", \"content\": \"Q1: Mary Shelley\\nQ2: 1969\\nQ3: Canberra\\nQ4: Alexander Fleming\\nQ5: gold\\nQ6:",
+   "prompt_tokens": 6877,
+   "content": ""
+  },
+  {
+   "k": 2,
+   "sample": 0,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 12019,
+   "content": ""
+  },
+  {
+   "k": 2,
+   "sample": 1,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\n  \\\"Q1\\\": \\\"Mary Shelley\\\",\\n  \\\"Q2\\\": \\\"1969\\\",\\n  \\\"Q3\\\": \\\"Canberra\\\",\\n  \\\"Q",
+   "prompt_tokens": 12019,
+   "content": ""
+  },
+  {
+   "k": 2,
+   "sample": 2,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\n    \\\"Q1\\\": \\\"Mary Shelley\\\",\\n    \\\"Q2\\\": \\\"1969\\\",\\n    \\\"Q3\\\": \\\"Canberra\\\",\\",
+   "prompt_tokens": 12019,
+   "content": ""
+  },
+  {
+   "k": 3,
+   "sample": 0,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\n    \\\"Q1\\\": \\\"Mary Shelley\\\",\\n    \\\"Q2\\\": \\\"1969\\\",\\n    \\\"Q3\\\": \\\"Canberra\\\",\\",
+   "prompt_tokens": 17164,
+   "content": ""
+  },
+  {
+   "k": 3,
+   "sample": 1,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\n    \\\"Q1\\\": \\\"Mary Shelley\\\",\\n    \\\"Q2\\\": \\\"1969\\\",\\n    \\\"Q3\\\": \\\"Canberra\\\",\\",
+   "prompt_tokens": 17164,
+   "content": ""
+  },
+  {
+   "k": 3,
+   "sample": 2,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 17164,
+   "content": ""
+  },
+  {
+   "k": 4,
+   "sample": 0,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 22304,
+   "content": ""
+  },
+  {
+   "k": 4,
+   "sample": 1,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 22304,
+   "content": ""
+  },
+  {
+   "k": 4,
+   "sample": 2,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\n    \\\"Q1\\\": \\\"Mary Shelley\\\",\\n    \\\"Q2\\\": \\\"1969\\\",\\n    \\\"Q3\\\": \\\"Canberra\\\",\\",
+   "prompt_tokens": 22304,
+   "content": ""
+  },
+  {
+   "k": 6,
+   "sample": 0,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 32587,
+   "content": ""
+  },
+  {
+   "k": 6,
+   "sample": 1,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\n    \\\"Q1\\\": \\\"Mary Shelley\\\",\\n    \\\"Q2\\\": \\\"1969\\\",\\n    \\\"Q3\\\": \\\"Canberra\\\",\\",
+   "prompt_tokens": 32587,
+   "content": ""
+  },
+  {
+   "k": 6,
+   "sample": 2,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 32587,
+   "content": ""
+  },
+  {
+   "k": 8,
+   "sample": 0,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 42860,
+   "content": ""
+  },
+  {
+   "k": 8,
+   "sample": 1,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\n    \\\"Q1\\\": \\\"Mary Shelley\\\",\\n    \\\"Q2\\\": \\\"1969\\\",\\n    \\\"Q3\\\": \\\"Canberra\\\",\\",
+   "prompt_tokens": 42860,
+   "content": ""
+  },
+  {
+   "k": 8,
+   "sample": 2,
+   "action": "act",
+   "tool": "write_file",
+   "args": "{\"path\": \"answers.json\", \"content\": \"{\\\"Q1\\\": \\\"Mary Shelley\\\", \\\"Q2\\\": \\\"1969\\\", \\\"Q3\\\": \\\"Canberra\\\", \\\"Q4\\\": \\\"Alexan",
+   "prompt_tokens": 42860,
+   "content": ""
+  }
+ ]
+}

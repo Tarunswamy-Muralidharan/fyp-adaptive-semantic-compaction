@@ -1,0 +1,5 @@
+id: T07
+name: broken_suite
+goal: Restore the date parser after a rename so the test suite is green.
+acceptance: pytest -q in workspace exits 0
+progress: fail count decreases

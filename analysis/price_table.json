@@ -1,0 +1,61 @@
+{
+ "_note": "PLACEHOLDER PRICES. Every entry below is an approximate list price written on 2026-09-18 from memory, NOT from a provider dashboard. Refresh every row from the provider price page (Mistral, OpenRouter model page) and set verified_on before any paid batch. eval/batch.py uses this table only when result.json has no cost_usd_total; the ledger records cost_source so estimated rows are distinguishable from vendor-billed rows.",
+ "unit": "usd_per_1M_tokens",
+ "fields": {
+  "input": "USD per 1M prompt tokens (uncached)",
+  "output": "USD per 1M completion tokens",
+  "cached_input": "USD per 1M cached prompt tokens where the provider bills cache reads separately (informational; batch.py bills all prompt tokens at input)",
+  "placeholder": "true until the row is refreshed from the provider and verified_on is set"
+ },
+ "prices": {
+  "codestral-latest": {
+   "provider": "api.mistral.ai",
+   "input": 0.3,
+   "output": 0.9,
+   "cached_input": 0.0,
+   "placeholder": false,
+   "verified_on": "2026-09-18",
+   "source": "mistral.ai/pricing list price; Free plan draws on $10/mo API credit at list"
+  },
+  "openai/gpt-4.1-mini": {
+   "provider": "openrouter.ai",
+   "input": 0.39999999999999997,
+   "output": 1.5999999999999999,
+   "cached_input": 0.09999999999999999,
+   "placeholder": false,
+   "verified_on": "2026-09-18",
+   "context": 1047576,
+   "source": "openrouter /api/v1/models"
+  },
+  "deepseek/deepseek-v3.2": {
+   "provider": "openrouter.ai",
+   "input": 0.26899999999999996,
+   "output": 0.39999999999999997,
+   "cached_input": 0.13449999999999998,
+   "placeholder": false,
+   "verified_on": "2026-09-18",
+   "context": 163840,
+   "source": "openrouter /api/v1/models"
+  },
+  "anthropic/claude-haiku-4.5": {
+   "provider": "openrouter.ai",
+   "input": 1.0,
+   "output": 5.0,
+   "cached_input": 0.09999999999999999,
+   "placeholder": false,
+   "verified_on": "2026-09-18",
+   "context": 200000,
+   "source": "openrouter /api/v1/models"
+  },
+  "google/gemini-2.5-flash": {
+   "provider": "openrouter.ai",
+   "input": 0.3,
+   "output": 2.5,
+   "cached_input": 0.03,
+   "placeholder": false,
+   "verified_on": "2026-09-18",
+   "context": 1048576,
+   "source": "openrouter /api/v1/models"
+  }
+ }
+}

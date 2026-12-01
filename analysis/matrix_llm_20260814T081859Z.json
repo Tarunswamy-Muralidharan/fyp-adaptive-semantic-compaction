@@ -1,0 +1,517 @@
+[
+  {
+    "task_id": "T31",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 13,
+    "peak_tokens": 12000,
+    "agent_prompt_tokens": 44712,
+    "agent_completion_tokens": 997,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 45709,
+    "wall_s": 19.62,
+    "compact_events": [
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q7",
+        "Q8",
+        "answers.json"
+      ],
+      "critical_ids": [
+        "1989",
+        "Picasso"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nFAIL must read each evidence/e0N.md, missing ['e01.md', 'e02.md', 'e03.md', 'e04.md', 'e05.md', 'e06.md']\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "write_file answers.json",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C4_llm_s0_20260814T081320Z"
+  },
+  {
+    "task_id": "T31",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 20,
+    "peak_tokens": 88909,
+    "agent_prompt_tokens": 292974,
+    "agent_completion_tokens": 1494,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 294468,
+    "wall_s": 75.15,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json",
+        "notes/answers.txt"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C0_llm_s0_20260814T081343Z"
+  },
+  {
+    "task_id": "T31",
+    "condition": "C3",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 36,
+    "peak_tokens": 46412,
+    "agent_prompt_tokens": 832743,
+    "agent_completion_tokens": 2622,
+    "compressor_prompt_tokens": 32380,
+    "compressor_completion_tokens": 4538,
+    "total_tokens": 872283,
+    "wall_s": 199.01,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 313
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 357
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 350
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 340
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 336
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 311
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 311
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 296
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 306
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 521
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 535
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 528
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 532
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 538
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 530
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 517
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 507
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 425
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 418
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 411
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 407
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 417
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 417
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 402
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 412
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 1062
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 783
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 842
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json",
+        "notes/answers.txt"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C3_llm_s0_20260814T081500Z"
+  },
+  {
+    "task_id": "T31",
+    "condition": "C1",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 20,
+    "peak_tokens": 46691,
+    "agent_prompt_tokens": 159576,
+    "agent_completion_tokens": 1603,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 161179,
+    "wall_s": 36.54,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "answers.json",
+        "notes/answers.txt"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ]
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file questions.md",
+      "read_file clues/c01.md",
+      "read_file clues/c02.md",
+      "read_file clues/c03.md",
+      "read_file clues/c04.md",
+      "read_file clues/c05.md",
+      "read_file clues/c06.md",
+      "read_file clues/c07.md",
+      "read_file clues/c08.md",
+      "read_file evidence/e01.md",
+      "read_file evidence/e02.md",
+      "read_file evidence/e03.md",
+      "read_file evidence/e04.md",
+      "read_file evidence/e05.md",
+      "read_file evidence/e06.md",
+      "read_file evidence/e07.md",
+      "read_file evidence/e08.md",
+      "write_file notes/answers.txt",
+      "write_file answers.json",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T31_C1_llm_s0_20260814T081821Z"
+  }
+]

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{How each failed episode failed. A wrong answer here is always a decoy code copied from a line that states it is not valid.}
+\label{tab:failures}
+\begin{tabularx}{\linewidth}{Lcrrrc}
+\toprule
+Policy & Seed & Right & Wrong & Blank & Evidence read \\
+\midrule
+\multicolumn{6}{l}{\textit{T30C, eight-question lookup}} \\
+ACON compressor (ported) & 0 & 2 & 6 & 0 & 8/8 \\
+\addlinespace[3pt]
+\multicolumn{6}{l}{\textit{T31C, eight-question two-hop}} \\
+ACON compressor (ported) & 0 & 1 & 7 & 0 & 1/8 \\
+ACON compressor (ported) & 1 & 1 & 0 & 7 & 1/8 \\
+ACON compressor (ported) & 2 & 1 & 7 & 0 & 1/8 \\
+Certificate (ours) & 1 & 2 & 0 & 6 & 2/8 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize Counted from each run's own verifier output.}
+\end{table}

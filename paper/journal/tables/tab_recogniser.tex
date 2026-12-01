@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{What the constant recogniser captures on real code, against Python's parser.}
+\label{tab:recogniser}
+\begin{tabularx}{\linewidth}{Lrrr}
+\toprule
+Extractor & Whole value & Partial or wrong & Missed \\
+\midrule
+\multicolumn{4}{l}{\textit{T24: the four ACON files, 23 constants}} \\
+Line pattern (\texttt{CONST\_RE}, as shipped) & 11 & 5 & 7 \\
+Statement parser over single pages & 23 & 0 & 0 \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\textit{Python 3.14.6 standard library, held out: 153 files, 612 constants}} \\
+Line pattern (\texttt{CONST\_RE}, as shipped) & 356 & 134 & 122 \\
+Statement parser over single pages & 609 & 0 & 3 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize Module-level upper-case constants; the whole-file parse is the ground truth. On T24 every partial capture by the line pattern is an opening bracket. The line pattern was frozen before either corpus existed. The statement parser was written after seeing T24, so its T24 row is an existence proof; its held-out row comes from a run registered in advance, with the corpus and the measuring code frozen by hash.}
+\end{table}

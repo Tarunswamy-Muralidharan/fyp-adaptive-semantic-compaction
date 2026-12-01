@@ -1,0 +1,575 @@
+[
+  {
+    "task_id": "T02",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 18,
+    "peak_tokens": 20599,
+    "agent_prompt_tokens": 244169,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 244169,
+    "wall_s": 0.15,
+    "compact_events": [],
+    "slots": {
+      "goal": "Find the single ERROR request in a noisy service log and write report.json with its request_id and endpoint.",
+      "acceptance": "workspace/report.json has request_id=req-7f3a91c2e18b and endpoint=/api/v2/checkout",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "critical_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "last_error": "3|When a request fails, search the log for `ERROR` (not WARNING).",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T02_C0_oracle_s0_20260814T055302Z"
+  },
+  {
+    "task_id": "T02",
+    "condition": "C1",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 18,
+    "peak_tokens": 15947,
+    "agent_prompt_tokens": 147812,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 147812,
+    "wall_s": 0.14,
+    "compact_events": [],
+    "slots": {
+      "goal": "Find the single ERROR request in a noisy service log and write report.json with its request_id and endpoint.",
+      "acceptance": "workspace/report.json has request_id=req-7f3a91c2e18b and endpoint=/api/v2/checkout",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "critical_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "last_error": "3|When a request fails, search the log for `ERROR` (not WARNING).",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "FAIL request_id 'UNKNOWN' != 'req-7f3a91c2e18b'\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T02_C1_oracle_s0_20260814T055302Z"
+  },
+  {
+    "task_id": "T02",
+    "condition": "C2",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 18,
+    "peak_tokens": 15947,
+    "agent_prompt_tokens": 151592,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 151592,
+    "wall_s": 0.14,
+    "compact_events": [
+      {
+        "reason": "every_n",
+        "retired": 4,
+        "summary_chars": 2500
+      }
+    ],
+    "slots": {
+      "goal": "Find the single ERROR request in a noisy service log and write report.json with its request_id and endpoint.",
+      "acceptance": "workspace/report.json has request_id=req-7f3a91c2e18b and endpoint=/api/v2/checkout",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "critical_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "last_error": "3|When a request fails, search the log for `ERROR` (not WARNING).",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "FAIL request_id 'UNKNOWN' != 'req-7f3a91c2e18b'\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T02_C2_oracle_s0_20260814T055302Z"
+  },
+  {
+    "task_id": "T02",
+    "condition": "C3",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 18,
+    "peak_tokens": 16070,
+    "agent_prompt_tokens": 150794,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 150794,
+    "wall_s": 0.14,
+    "compact_events": [
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 187
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 472
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2150
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 2500
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 2,
+        "summary_chars": 1910
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 734
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 643
+      },
+      {
+        "reason": "token_threshold",
+        "retired": 1,
+        "summary_chars": 667
+      }
+    ],
+    "slots": {
+      "goal": "Find the single ERROR request in a noisy service log and write report.json with its request_id and endpoint.",
+      "acceptance": "workspace/report.json has request_id=req-7f3a91c2e18b and endpoint=/api/v2/checkout",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "critical_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "last_error": "3|When a request fails, search the log for `ERROR` (not WARNING).",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "FAIL request_id 'UNKNOWN' != 'req-7f3a91c2e18b'\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T02_C3_oracle_s0_20260814T055302Z"
+  },
+  {
+    "task_id": "T02",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 18,
+    "peak_tokens": 16187,
+    "agent_prompt_tokens": 151032,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 151032,
+    "wall_s": 0.15,
+    "compact_events": [
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 187
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 472
+      },
+      {
+        "reason": "strong_budget+mild",
+        "aggression": "mild",
+        "stubbed": 1
+      },
+      {
+        "reason": "mild_budget",
+        "aggression": "mild",
+        "stubbed": 1
+      },
+      {
+        "reason": "strong_budget+mild",
+        "aggression": "mild",
+        "stubbed": 1
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 620
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 747
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 643
+      },
+      {
+        "reason": "strong_budget",
+        "retired": 1,
+        "summary_chars": 667
+      }
+    ],
+    "slots": {
+      "goal": "Find the single ERROR request in a noisy service log and write report.json with its request_id and endpoint.",
+      "acceptance": "workspace/report.json has request_id=req-7f3a91c2e18b and endpoint=/api/v2/checkout",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "critical_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "last_error": "3|When a request fails, search the log for `ERROR` (not WARNING).",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T02_C4_oracle_s0_20260814T055303Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 8,
+    "peak_tokens": 1023,
+    "agent_prompt_tokens": 3464,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3464,
+    "wall_s": 3.88,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "____________________ ERROR collecting tests/test_dates.py _____________________\nTraceback:\nERROR tests/test_dates.py",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.03s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C0_oracle_s0_20260814T055303Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C1",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 8,
+    "peak_tokens": 1023,
+    "agent_prompt_tokens": 3464,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3464,
+    "wall_s": 3.94,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "____________________ ERROR collecting tests/test_dates.py _____________________\nTraceback:\nERROR tests/test_dates.py",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.03s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C1_oracle_s0_20260814T055307Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C2",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 8,
+    "peak_tokens": 1023,
+    "agent_prompt_tokens": 3464,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3464,
+    "wall_s": 3.94,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "____________________ ERROR collecting tests/test_dates.py _____________________\nTraceback:\nERROR tests/test_dates.py",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.03s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C2_oracle_s0_20260814T055311Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C3",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 8,
+    "peak_tokens": 1023,
+    "agent_prompt_tokens": 3464,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3464,
+    "wall_s": 4.1,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "____________________ ERROR collecting tests/test_dates.py _____________________\nTraceback:\nERROR tests/test_dates.py",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.03s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C3_oracle_s0_20260814T055315Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 8,
+    "peak_tokens": 1121,
+    "agent_prompt_tokens": 4045,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 4045,
+    "wall_s": 4.08,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "____________________ ERROR collecting tests/test_dates.py _____________________\nTraceback:\nERROR tests/test_dates.py",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.03s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C4_oracle_s0_20260814T055319Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 11,
+    "peak_tokens": 1086,
+    "agent_prompt_tokens": 5978,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 5978,
+    "wall_s": 2.42,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": ".....                                                                    [100%]\n5 passed in 0.02s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_oracle_s0_20260814T055323Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C1",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 11,
+    "peak_tokens": 1022,
+    "agent_prompt_tokens": 5889,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 5889,
+    "wall_s": 2.49,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": ".....                                                                    [100%]\n5 passed in 0.02s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_oracle_s0_20260814T055325Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C2",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 11,
+    "peak_tokens": 1022,
+    "agent_prompt_tokens": 5889,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 5889,
+    "wall_s": 2.46,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": ".....                                                                    [100%]\n5 passed in 0.02s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C2_oracle_s0_20260814T055328Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C3",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 11,
+    "peak_tokens": 1022,
+    "agent_prompt_tokens": 5889,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 5889,
+    "wall_s": 2.43,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": ".....                                                                    [100%]\n5 passed in 0.02s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C3_oracle_s0_20260814T055330Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 11,
+    "peak_tokens": 1113,
+    "agent_prompt_tokens": 6890,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 6890,
+    "wall_s": 2.47,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": ".....                                                                    [100%]\n5 passed in 0.02s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C4_oracle_s0_20260814T055333Z"
+  }
+]

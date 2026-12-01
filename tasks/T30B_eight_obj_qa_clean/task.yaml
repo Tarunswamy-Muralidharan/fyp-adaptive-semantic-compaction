@@ -1,0 +1,5 @@
+id: T30B
+name: clean_eight_obj_qa
+goal: Answer eight local-corpus questions and write answers.json with keys Q1..Q8.
+acceptance: answers.json matches gold on all eight after Hotpot-style normalize (EM)
+progress: answers.json or notes/answers.txt

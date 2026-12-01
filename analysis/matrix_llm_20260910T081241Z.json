@@ -1,0 +1,48 @@
+[
+  {
+    "task_id": "T22",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 10,
+    "peak_tokens": 2962,
+    "agent_prompt_tokens": 14528,
+    "agent_completion_tokens": 640,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 15168,
+    "wall_s": 32.63,
+    "compact_events": [],
+    "slots": {
+      "goal": "Set RATES in target.py to the eight authoritative RATE_Rnn constants from refs/r01..r08 in order so pytest is green.",
+      "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "target.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "..                                                                       [100%]\n2 passed in 0.53s\n\n",
+    "model": "deepseek-v4-flash-0731",
+    "tool_trace": [
+      "list_dir .",
+      "read_file README.md",
+      "read_file target.py",
+      "read_file tests/test_target.py",
+      "list_dir refs",
+      "grep refs",
+      "grep refs",
+      "edit_file target.py",
+      "shell python -m pytest -q",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C0_llm_s0_20260910T081206Z"
+  }
+]

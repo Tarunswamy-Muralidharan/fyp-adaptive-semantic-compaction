@@ -1,0 +1,262 @@
+{
+  "note": "lossless template/grammar encoding of tool output; round-trip verified per file",
+  "total_raw_chars": 796672,
+  "total_encoded_chars": 293471,
+  "overall_ratio": 0.3684,
+  "files_lossless": 28,
+  "files": 28,
+  "rows": [
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p01.md",
+      "raw_chars": 33044,
+      "enc_chars": 19630,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.5941,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p02.md",
+      "raw_chars": 33041,
+      "enc_chars": 19873,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.6015,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p03.md",
+      "raw_chars": 33041,
+      "enc_chars": 19873,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.6015,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p04.md",
+      "raw_chars": 33040,
+      "enc_chars": 19955,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.604,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p05.md",
+      "raw_chars": 33042,
+      "enc_chars": 19793,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.599,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p06.md",
+      "raw_chars": 33042,
+      "enc_chars": 19796,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.5991,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p07.md",
+      "raw_chars": 33043,
+      "enc_chars": 19712,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.5966,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p08.md",
+      "raw_chars": 33042,
+      "enc_chars": 19796,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.5991,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p09.md",
+      "raw_chars": 33041,
+      "enc_chars": 19874,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.6015,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p10.md",
+      "raw_chars": 33040,
+      "enc_chars": 19955,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.604,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p11.md",
+      "raw_chars": 33043,
+      "enc_chars": 19709,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.5965,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T20_packet_chain/workspace/packets/p12.md",
+      "raw_chars": 33040,
+      "enc_chars": 19704,
+      "templates": 30,
+      "lines": 192,
+      "ratio": 0.5964,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q01.md",
+      "raw_chars": 27711,
+      "enc_chars": 4411,
+      "templates": 21,
+      "lines": 167,
+      "ratio": 0.1592,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q02.md",
+      "raw_chars": 27681,
+      "enc_chars": 4689,
+      "templates": 23,
+      "lines": 167,
+      "ratio": 0.1694,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q03.md",
+      "raw_chars": 27678,
+      "enc_chars": 4376,
+      "templates": 21,
+      "lines": 167,
+      "ratio": 0.1581,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q04.md",
+      "raw_chars": 27683,
+      "enc_chars": 4383,
+      "templates": 21,
+      "lines": 167,
+      "ratio": 0.1583,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q05.md",
+      "raw_chars": 27680,
+      "enc_chars": 4380,
+      "templates": 21,
+      "lines": 167,
+      "ratio": 0.1582,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q06.md",
+      "raw_chars": 27682,
+      "enc_chars": 4380,
+      "templates": 21,
+      "lines": 167,
+      "ratio": 0.1582,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q07.md",
+      "raw_chars": 27668,
+      "enc_chars": 4368,
+      "templates": 21,
+      "lines": 167,
+      "ratio": 0.1579,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T30_eight_obj_qa/workspace/corpus/q08.md",
+      "raw_chars": 27675,
+      "enc_chars": 4682,
+      "templates": 23,
+      "lines": 167,
+      "ratio": 0.1692,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e01.md",
+      "raw_chars": 22355,
+      "enc_chars": 2494,
+      "templates": 13,
+      "lines": 135,
+      "ratio": 0.1116,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e02.md",
+      "raw_chars": 22340,
+      "enc_chars": 2632,
+      "templates": 14,
+      "lines": 135,
+      "ratio": 0.1178,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e03.md",
+      "raw_chars": 22337,
+      "enc_chars": 2474,
+      "templates": 13,
+      "lines": 135,
+      "ratio": 0.1108,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e04.md",
+      "raw_chars": 22342,
+      "enc_chars": 2481,
+      "templates": 13,
+      "lines": 135,
+      "ratio": 0.111,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e05.md",
+      "raw_chars": 22339,
+      "enc_chars": 2478,
+      "templates": 13,
+      "lines": 135,
+      "ratio": 0.1109,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e06.md",
+      "raw_chars": 22341,
+      "enc_chars": 2478,
+      "templates": 13,
+      "lines": 135,
+      "ratio": 0.1109,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e07.md",
+      "raw_chars": 22327,
+      "enc_chars": 2466,
+      "templates": 13,
+      "lines": 135,
+      "ratio": 0.1104,
+      "lossless": true
+    },
+    {
+      "file": "tasks/T31_twohop_qa/workspace/evidence/e08.md",
+      "raw_chars": 22334,
+      "enc_chars": 2629,
+      "templates": 14,
+      "lines": 135,
+      "ratio": 0.1177,
+      "lossless": true
+    }
+  ]
+}

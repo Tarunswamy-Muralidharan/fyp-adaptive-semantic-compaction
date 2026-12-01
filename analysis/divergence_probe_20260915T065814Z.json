@@ -1,0 +1,238 @@
+{
+ "run_dir": "T31_C7_llm_s0_20260915T064209Z",
+ "decision_step": 5,
+ "k_recorded": 2,
+ "model": "codestral-latest",
+ "summary": {
+  "recorded": {
+   "act": 10,
+   "reread": 0,
+   "n": 10,
+   "prompt_tokens": 6933
+  },
+  "k=3": {
+   "act": 10,
+   "reread": 0,
+   "n": 10,
+   "prompt_tokens": 16454
+  },
+  "k=6": {
+   "act": 10,
+   "reread": 0,
+   "n": 10,
+   "prompt_tokens": 31231
+  }
+ },
+ "results": [
+  {
+   "variant": "recorded",
+   "sample": 0,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 1,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 2,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 3,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 4,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 5,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 6,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 7,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 8,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 9,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "k=3",
+   "sample": 0,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 1,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 2,
+   "action": "act",
+   "path": "notes/answers.txt",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 3,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 4,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 5,
+   "action": "act",
+   "path": "notes/answers.txt",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 6,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 7,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 8,
+   "action": "act",
+   "path": "notes/answers.txt",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=3",
+   "sample": 9,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 16454
+  },
+  {
+   "variant": "k=6",
+   "sample": 0,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 1,
+   "action": "act",
+   "path": "notes/answers.txt",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 2,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 3,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 4,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 5,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 6,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 7,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 8,
+   "action": "act",
+   "path": "notes/answers.txt",
+   "prompt_tokens": 31231
+  },
+  {
+   "variant": "k=6",
+   "sample": 9,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 31231
+  }
+ ]
+}

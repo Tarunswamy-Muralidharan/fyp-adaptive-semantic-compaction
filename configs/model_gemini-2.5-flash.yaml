@@ -1,0 +1,101 @@
+# Per-model config: google/gemini-2.5-flash via OpenRouter (Track A'/D' FULL tier only; CONDITIONAL family).
+# Kept in the grid ONLY if eval/pong_probe.py shows zero hidden reasoning tokens with
+# reasoning max_tokens 0 (FOUR_TRACK_PROGRAM_20260918.md, Track A' families; Track D' correction 3).
+# Copy of configs/default.yaml with ONLY the model block changed, plus a
+# model_notes block (informational; no code path reads it) and a price placeholder.
+# Written 2026-09-18 (Week-1 item). Do not edit default.yaml; select this file with
+# ASCC_CONFIG (see configs/README_models.md). All conditions share the same model / caps.
+
+run:
+  seed: 0
+  condition: C0   # C0 | C1 | C2 | C3 | C4
+  notes: "phase0-skeleton"
+
+model:
+  provider: openrouter
+  snapshot: google/gemini-2.5-flash       # OpenRouter id; thinking is ON by default upstream, must be forced to 0
+  base_url: https://openrouter.ai/api/v1  # key: OPENROUTER_API_KEY from .env (LLMClient.from_config picks it by host)
+  temperature: 0.0
+  max_tokens: 1024                        # with thinking budget 0 the non-reasoning shape applies; if the probe shows reasoning tokens, the family is DROPPED, not re-shaped
+  extra_body:
+    usage: {include: true}                # usage.cost + prompt_tokens_details.cached_tokens (Gemini implicit caching)
+    reasoning: {max_tokens: 0, exclude: true}   # thinking budget 0; the PONG probe verifies completion_tokens_details.reasoning_tokens == 0
+
+model_notes:
+  family: gemini-2.5-flash
+  tier: full                              # not in the minimum tier
+  prompt: v2                              # REQUIRED: ASCC_PROMPT=v2 everywhere
+  tool_shim: required                     # REQUIRED: ASCC_TOOL_SHIM=1 everywhere
+  reasoning_tokens: must-be-zero          # gate: PONG probe reasoning_tokens == 0 with reasoning.max_tokens 0; else drop the family (no 4096/effort re-shape for this one)
+  usage_fields: "usage.cost, prompt_tokens_details.cached_tokens (implicit caching on long shared prefixes), completion_tokens_details.reasoning_tokens"
+  known_quirks:
+    - "Hidden reasoning tokens contaminate completion accounting and the dollar column; that is why the family is probe-gated."
+    - "Gemini function calling can reject tool schemas with unsupported JSON-schema keywords; smoke check the tool list before any grid call."
+    - "Some routes reject reasoning.max_tokens 0 and silently apply a minimum budget; the probe, not the request, decides."
+    - "Implicit caching makes the cached-USD column provider-dependent; report tokens and USD side by side as for every family."
+  price_usd_per_million:
+    input: null                           # PLACEHOLDER: fill from analysis/price_ledger.json (Week 1), never from memory
+    output: null                          # PLACEHOLDER
+    cached_input: null                    # PLACEHOLDER
+    source: "PLACEHOLDER: OpenRouter model page URL + fetch date"
+  status: probe-gated                     # run eval/pong_probe.py first; family exists in the grid only after the probe passes
+
+caps:
+  max_steps: 80
+  max_tokens_episode: 2000000   # agent + compressor; hard kill
+  tokenizer: vendor_usage      # vendor_usage | local_tiktoken
+
+logging:
+  trajectory_dir: trajectories/
+  log_tokens_in: true
+  log_tokens_out: true
+  log_compressor_tokens: true
+  log_peak_tokens: true
+
+# C1
+window:
+  k: 8
+
+# C2
+schedule:
+  every_n_turns: 6
+
+# C3 (ACON-like history threshold)
+threshold:
+  T_hist: 4096
+  T_obs: 1024          # unused until we add obs-only compression
+
+# C4
+adaptive:
+  B_mild: 3000
+  B_strong: 5000
+  theta: 500
+  progress_events: true
+  slots_enabled: true   # Phase 4 ablation: set false
+  ingest_clip: true     # observation masking after harvest
+  ingest_chars: 1600    # extractive keep budget per old dump
+  k_raw: 2              # last N tool dumps stay raw
+  llm_strong: false     # LLM summary off; JetBrains found masking cheaper
+
+protected_slots:
+  - goal
+  - acceptance
+  - rules
+  - paths_ids
+  - last_error
+  - plan_status
+
+# C5 / C6 off until Phase 3+
+optional:
+  agentdiet:
+    enabled: false
+    a: 2
+    b: 1
+    theta: 500
+  llmlingua2:
+    enabled: false
+
+compressor:
+  # Same snapshot as model unless an ablation is pre-registered.
+  snapshot: inherit
+  prompt_id: generic_v0

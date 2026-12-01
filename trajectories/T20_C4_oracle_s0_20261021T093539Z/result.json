@@ -1,0 +1,237 @@
+{
+  "task_id": "T20",
+  "condition": "C4",
+  "seed": 0,
+  "success": true,
+  "reason": "verified",
+  "steps": 22,
+  "peak_tokens": 13668,
+  "agent_prompt_tokens": 181951,
+  "agent_completion_tokens": 0,
+  "compressor_prompt_tokens": 0,
+  "compressor_completion_tokens": 0,
+  "total_tokens": 181951,
+  "wall_s": 0.44,
+  "compact_events": [
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "same_path_delta",
+      "stubbed": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 2
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 2
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 1
+    },
+    {
+      "reason": "retroactive_cover",
+      "linked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 2
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 1
+    },
+    {
+      "reason": "same_path_delta",
+      "stubbed": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 2
+    },
+    {
+      "reason": "redundant_cover",
+      "stubbed": 1
+    }
+  ],
+  "slots": {
+    "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+    "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+    "rules": "Oracle uses only compacted context for the final write.",
+    "paths_ids": [
+      "p01.md",
+      "p01.md.next",
+      "p02.md",
+      "p02.md.next",
+      "p03.md",
+      "p03.md.next",
+      "p04.md",
+      "p04.md.next",
+      "p05.md",
+      "p05.md.next",
+      "p06.md",
+      "p06.md.next",
+      "p07.md",
+      "p07.md.next",
+      "p08.md",
+      "p08.md.next",
+      "p09.md",
+      "p09.md.next",
+      "p10.md",
+      "p10.md.next",
+      "p11.md",
+      "p11.md.next",
+      "p12.md"
+    ],
+    "critical_ids": [
+      "1ZNA",
+      "2WQX",
+      "3H8P",
+      "4YCB",
+      "5JHR",
+      "6UQE",
+      "7K2Q",
+      "8TDM",
+      "9R4M",
+      "L6VN",
+      "M3GS",
+      "P9KF",
+      "p02.md",
+      "p03.md",
+      "p04.md",
+      "p05.md",
+      "p06.md",
+      "p07.md",
+      "p08.md",
+      "p09.md",
+      "p10.md",
+      "p11.md",
+      "p12.md"
+    ],
+    "last_error": "",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "p01.md:7K2Q",
+      "p01.md.next:p02.md",
+      "p02.md:9R4M",
+      "p02.md.next:p03.md",
+      "p03.md:3H8P",
+      "p03.md.next:p04.md",
+      "p04.md:L6VN",
+      "p04.md.next:p05.md",
+      "p05.md:2WQX",
+      "p05.md.next:p06.md",
+      "p06.md:8TDM",
+      "p06.md.next:p07.md",
+      "p07.md:4YCB",
+      "p07.md.next:p08.md",
+      "p08.md:P9KF",
+      "p08.md.next:p09.md",
+      "p09.md:5JHR",
+      "p09.md.next:p10.md",
+      "p10.md:1ZNA",
+      "p10.md.next:p11.md",
+      "p11.md:6UQE",
+      "p11.md.next:p12.md",
+      "p12.md:M3GS"
+    ],
+    "visited": []
+  },
+  "verify_stdout": "PASS\n",
+  "model": "oracle-script",
+  "tool_trace": [],
+  "peak_api": 0,
+  "peak_est": 0,
+  "cost_usd_total": null,
+  "cached_tokens_total": 0,
+  "reasoning_tokens_total": 0,
+  "provider": "",
+  "usage_calls": 0,
+  "backend": "oracle",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_oracle_s0_20261021T093539Z"
+}

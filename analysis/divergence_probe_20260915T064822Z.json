@@ -1,0 +1,238 @@
+{
+ "run_dir": "T31_C7_llm_s0_20260915T064209Z",
+ "decision_step": 5,
+ "k_recorded": 2,
+ "model": "codestral-latest",
+ "summary": {
+  "recorded": {
+   "act": 7,
+   "reread": 3,
+   "n": 10,
+   "prompt_tokens": 6933
+  },
+  "k=4": {
+   "act": 10,
+   "reread": 0,
+   "n": 10,
+   "prompt_tokens": 21379
+  },
+  "k=10": {
+   "act": 0,
+   "reread": 10,
+   "n": 10,
+   "prompt_tokens": 46298
+  }
+ },
+ "results": [
+  {
+   "variant": "recorded",
+   "sample": 0,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 1,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 2,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 3,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 4,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 5,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 6,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 7,
+   "action": "reread",
+   "path": "clues/c01.md",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 8,
+   "action": "reread",
+   "path": "clues/c01.md",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "recorded",
+   "sample": 9,
+   "action": "reread",
+   "path": "clues/c01.md",
+   "prompt_tokens": 6933
+  },
+  {
+   "variant": "k=4",
+   "sample": 0,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 1,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 2,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 3,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 4,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 5,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 6,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 7,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 8,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=4",
+   "sample": 9,
+   "action": "act",
+   "path": "answers.json",
+   "prompt_tokens": 21379
+  },
+  {
+   "variant": "k=10",
+   "sample": 0,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 1,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 2,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 3,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 4,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 5,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 6,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 7,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 8,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  },
+  {
+   "variant": "k=10",
+   "sample": 9,
+   "action": "reread",
+   "path": "evidence/e07.md",
+   "prompt_tokens": 46298
+  }
+ ]
+}

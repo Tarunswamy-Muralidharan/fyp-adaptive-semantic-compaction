@@ -1,0 +1,57 @@
+[
+  {
+    "model": "deepseek-v4-flash",
+    "ping_ok": true,
+    "ping_http": 200,
+    "ping_text": "pong",
+    "ping_s": 31.4,
+    "tool_ok": true,
+    "tool_http": 200,
+    "tool_detail": "add {\"a\": 7, \"b\": 5}",
+    "tool_s": 15.09
+  },
+  {
+    "model": "Qwen3.6-35B-A3B-FP8",
+    "ping_ok": false,
+    "ping_http": 200,
+    "ping_text": "Here's a thinking process:  1.  **Analyze User Input:**",
+    "ping_s": 1.1,
+    "tool_ok": true,
+    "tool_http": 200,
+    "tool_detail": "add {\"a\": 7, \"b\": 5}",
+    "tool_s": 15.75
+  },
+  {
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "ping_ok": true,
+    "ping_http": 200,
+    "ping_text": "pong",
+    "ping_s": 1.06,
+    "tool_ok": true,
+    "tool_http": 200,
+    "tool_detail": "add {\"a\": 7, \"b\": 5}",
+    "tool_s": 1.2
+  },
+  {
+    "model": "Qwen3.6-27B-FP8",
+    "ping_ok": false,
+    "ping_http": 404,
+    "ping_text": "service failure: endpoint not found",
+    "ping_s": 0.75,
+    "tool_ok": false,
+    "tool_http": 404,
+    "tool_detail": "service failure: endpoint not found",
+    "tool_s": 0.76
+  },
+  {
+    "model": "gemma-4-31B-it-fp8",
+    "ping_ok": false,
+    "ping_http": 404,
+    "ping_text": "service failure: endpoint not found",
+    "ping_s": 0.75,
+    "tool_ok": false,
+    "tool_http": 404,
+    "tool_detail": "service failure: endpoint not found",
+    "tool_s": 0.73
+  }
+]

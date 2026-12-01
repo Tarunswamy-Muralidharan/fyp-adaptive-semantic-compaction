@@ -1,0 +1,187 @@
+{
+ "stamp": "20260920T052218Z",
+ "rows": [
+  {
+   "task_dir": "T32C_ledger_chain",
+   "task_id": "T32C",
+   "gold_source": "verify.py",
+   "gold": {
+    "Q1": "JQ4W7N",
+    "Q2": "TB9K2H",
+    "Q3": "WM3P8D",
+    "Q4": "RZ6C5L",
+    "Q5": "NX2F9T",
+    "Q6": "GH7D4P",
+    "Q7": "CV5S3W",
+    "Q8": "LK8N6B",
+    "Q9": "PD3T7X",
+    "Q10": "YF6M2G",
+    "Q11": "SW9R5C",
+    "Q12": "DN4B8K"
+   },
+   "guessable": {
+    "Q1": [],
+    "Q2": [],
+    "Q3": [],
+    "Q4": [],
+    "Q5": [],
+    "Q6": [],
+    "Q7": [],
+    "Q8": [],
+    "Q9": [],
+    "Q10": [],
+    "Q11": [],
+    "Q12": []
+   },
+   "status": "ok",
+   "leaks": [],
+   "n_leak_lines": 0,
+   "leaks_by_key": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Q6": 0,
+    "Q7": 0,
+    "Q8": 0,
+    "Q9": 0,
+    "Q10": 0,
+    "Q11": 0,
+    "Q12": 0
+   },
+   "own_lines_by_key": {
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 1,
+    "Q4": 1,
+    "Q5": 1,
+    "Q6": 1,
+    "Q7": 1,
+    "Q8": 1,
+    "Q9": 1,
+    "Q10": 1,
+    "Q11": 1,
+    "Q12": 1
+   },
+   "n_guessable": 0,
+   "n_soft_flags": 0,
+   "pass": true
+  },
+  {
+   "task_dir": "T23_config_drift",
+   "task_id": "T23",
+   "gold_source": "verify.py",
+   "gold": {
+    "R01": "173",
+    "R02": "229",
+    "R03": "311",
+    "R04": "397",
+    "R05": "421",
+    "R06": "509",
+    "R07": "587",
+    "R08": "631",
+    "R09": "709",
+    "R10": "761",
+    "R11": "811",
+    "R12": "853",
+    "R13": "919",
+    "R14": "967",
+    "R15": "281",
+    "R16": "347"
+   },
+   "guessable": {
+    "R01": [
+     "short_number"
+    ],
+    "R02": [
+     "short_number"
+    ],
+    "R03": [
+     "short_number"
+    ],
+    "R04": [
+     "short_number"
+    ],
+    "R05": [
+     "short_number"
+    ],
+    "R06": [
+     "short_number"
+    ],
+    "R07": [
+     "short_number"
+    ],
+    "R08": [
+     "short_number"
+    ],
+    "R09": [
+     "short_number"
+    ],
+    "R10": [
+     "short_number"
+    ],
+    "R11": [
+     "short_number"
+    ],
+    "R12": [
+     "short_number"
+    ],
+    "R13": [
+     "short_number"
+    ],
+    "R14": [
+     "short_number"
+    ],
+    "R15": [
+     "short_number"
+    ],
+    "R16": [
+     "short_number"
+    ]
+   },
+   "status": "ok",
+   "leaks": [],
+   "n_leak_lines": 0,
+   "leaks_by_key": {
+    "R01": 0,
+    "R02": 0,
+    "R03": 0,
+    "R04": 0,
+    "R05": 0,
+    "R06": 0,
+    "R07": 0,
+    "R08": 0,
+    "R09": 0,
+    "R10": 0,
+    "R11": 0,
+    "R12": 0,
+    "R13": 0,
+    "R14": 0,
+    "R15": 0,
+    "R16": 0
+   },
+   "own_lines_by_key": {
+    "R01": 1,
+    "R02": 1,
+    "R03": 1,
+    "R04": 1,
+    "R05": 1,
+    "R06": 1,
+    "R07": 1,
+    "R08": 1,
+    "R09": 1,
+    "R10": 1,
+    "R11": 1,
+    "R12": 1,
+    "R13": 1,
+    "R14": 1,
+    "R15": 1,
+    "R16": 1
+   },
+   "n_guessable": 0,
+   "n_soft_flags": 16,
+   "pass": true
+  }
+ ]
+}

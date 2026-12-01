@@ -1,0 +1,65 @@
+{
+  "_note": "2026-09-22 EXPLORATORY, not a registered prediction: the first live run on a corpus of real third-party source files (four unmodified files from the MIT-licensed ACON repository, 156 KB, 3,663 lines). Full history, our certificate arm, and ACON's released compressor. Seed 0 only. Recorded as exploratory; any claim from it needs a registered replication.",
+  "cells": [
+    {
+      "id": "T24_C0",
+      "task": "T24",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "600000"
+      },
+      "est_prompt_tokens": 600000,
+      "est_completion_tokens": 6000,
+      "condition": "C0"
+    },
+    {
+      "id": "T24_ours",
+      "task": "T24",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 6000,
+      "arm": "C4_consts_visited"
+    },
+    {
+      "id": "T24_acon",
+      "task": "T24",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        0
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 6000,
+      "condition": "C8"
+    }
+  ]
+}

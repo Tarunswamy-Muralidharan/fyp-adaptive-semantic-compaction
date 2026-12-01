@@ -1,0 +1,863 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C0",
+    "seed": 0,
+    "success": false,
+    "reason": "cap_exceeded",
+    "steps": 52,
+    "peak_tokens": 246015,
+    "agent_prompt_tokens": 5821350,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 5821350,
+    "wall_s": 0.41,
+    "compact_events": [],
+    "slots": {
+      "goal": "reconstruct ticket from authentic seals",
+      "acceptance": "ticket.json matches gold.txt",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next",
+        "p10.md",
+        "p10.md.next",
+        "p11.md",
+        "p11.md.next",
+        "p12.md",
+        "p12.md.next",
+        "p13.md",
+        "p13.md.next",
+        "p14.md",
+        "p14.md.next",
+        "p15.md",
+        "p15.md.next",
+        "p16.md",
+        "p16.md.next",
+        "p17.md",
+        "p17.md.next",
+        "p18.md",
+        "p18.md.next",
+        "p19.md",
+        "p19.md.next",
+        "p20.md",
+        "p20.md.next",
+        "p21.md",
+        "p21.md.next",
+        "p22.md",
+        "p22.md.next",
+        "p23.md",
+        "p23.md.next",
+        "p24.md",
+        "p24.md.next",
+        "p25.md",
+        "p25.md.next",
+        "p26.md",
+        "p26.md.next",
+        "p27.md",
+        "p27.md.next",
+        "p28.md",
+        "p28.md.next",
+        "p29.md",
+        "p29.md.next",
+        "p30.md",
+        "p30.md.next",
+        "p31.md",
+        "p31.md.next",
+        "p32.md",
+        "p32.md.next",
+        "p33.md",
+        "p33.md.next",
+        "p34.md",
+        "p34.md.next",
+        "p35.md",
+        "p35.md.next",
+        "p36.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "ACEK",
+        "BHR4",
+        "CN4M",
+        "DTF6",
+        "EYSP",
+        "F558",
+        "GAGR",
+        "HFTA",
+        "JL6T",
+        "KRHC",
+        "L6VN",
+        "LWUV",
+        "M37E",
+        "M3GS",
+        "N8JX",
+        "P9KF",
+        "PDVG",
+        "QJ8Z",
+        "RPKJ",
+        "SUW3",
+        "TZ9L",
+        "U6L5",
+        "VBXN",
+        "WGA7",
+        "XMMQ",
+        "YSY9",
+        "ZXBS",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md",
+        "p13.md",
+        "p14.md",
+        "p15.md",
+        "p16.md",
+        "p17.md",
+        "p18.md",
+        "p19.md",
+        "p20.md",
+        "p21.md",
+        "p22.md",
+        "p23.md",
+        "p24.md",
+        "p25.md",
+        "p26.md",
+        "p27.md",
+        "p28.md",
+        "p29.md",
+        "p30.md",
+        "p31.md",
+        "p32.md",
+        "p33.md",
+        "p34.md",
+        "p35.md",
+        "p36.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md",
+        "p10.md:1ZNA",
+        "p10.md.next:p11.md",
+        "p11.md:6UQE",
+        "p11.md.next:p12.md",
+        "p12.md:M3GS",
+        "p12.md.next:p13.md",
+        "p13.md:ACEK",
+        "p13.md.next:p14.md",
+        "p14.md:BHR4",
+        "p14.md.next:p15.md",
+        "p15.md:CN4M",
+        "p15.md.next:p16.md",
+        "p16.md:DTF6",
+        "p16.md.next:p17.md",
+        "p17.md:EYSP",
+        "p17.md.next:p18.md",
+        "p18.md:F558",
+        "p18.md.next:p19.md",
+        "p19.md:GAGR",
+        "p19.md.next:p20.md",
+        "p20.md:HFTA",
+        "p20.md.next:p21.md",
+        "p21.md:JL6T",
+        "p21.md.next:p22.md",
+        "p22.md:KRHC",
+        "p22.md.next:p23.md",
+        "p23.md:LWUV",
+        "p23.md.next:p24.md",
+        "p24.md:M37E",
+        "p24.md.next:p25.md",
+        "p25.md:N8JX",
+        "p25.md.next:p26.md",
+        "p26.md:PDVG",
+        "p26.md.next:p27.md",
+        "p27.md:QJ8Z",
+        "p27.md.next:p28.md",
+        "p28.md:RPKJ",
+        "p28.md.next:p29.md",
+        "p29.md:SUW3",
+        "p29.md.next:p30.md",
+        "p30.md:TZ9L",
+        "p30.md.next:p31.md",
+        "p31.md:U6L5",
+        "p31.md.next:p32.md",
+        "p32.md:VBXN",
+        "p32.md.next:p33.md",
+        "p33.md:WGA7",
+        "p33.md.next:p34.md",
+        "p34.md:XMMQ",
+        "p34.md.next:p35.md",
+        "p35.md:YSY9",
+        "p35.md.next:p36.md",
+        "p36.md:ZXBS"
+      ]
+    },
+    "verify_stdout": "cap_exceeded",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "horizon": 36,
+    "backend": "oracle"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 52,
+    "peak_tokens": 14005,
+    "agent_prompt_tokens": 559182,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 559182,
+    "wall_s": 3.85,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "reconstruct ticket from authentic seals",
+      "acceptance": "ticket.json matches gold.txt",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next",
+        "p10.md",
+        "p10.md.next",
+        "p11.md",
+        "p11.md.next",
+        "p12.md",
+        "p12.md.next",
+        "p13.md",
+        "p13.md.next",
+        "p14.md",
+        "p14.md.next",
+        "p15.md",
+        "p15.md.next",
+        "p16.md",
+        "p16.md.next",
+        "p17.md",
+        "p17.md.next",
+        "p18.md",
+        "p18.md.next",
+        "p19.md",
+        "p19.md.next",
+        "p20.md",
+        "p20.md.next",
+        "p21.md",
+        "p21.md.next",
+        "p22.md",
+        "p22.md.next",
+        "p23.md",
+        "p23.md.next",
+        "p24.md",
+        "p24.md.next",
+        "p25.md",
+        "p25.md.next",
+        "p26.md",
+        "p26.md.next",
+        "p27.md",
+        "p27.md.next",
+        "p28.md",
+        "p28.md.next",
+        "p29.md",
+        "p29.md.next",
+        "p30.md",
+        "p30.md.next",
+        "p31.md",
+        "p31.md.next",
+        "p32.md",
+        "p32.md.next",
+        "p33.md",
+        "p33.md.next",
+        "p34.md",
+        "p34.md.next",
+        "p35.md",
+        "p35.md.next",
+        "p36.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "ACEK",
+        "BHR4",
+        "CN4M",
+        "DTF6",
+        "EYSP",
+        "F558",
+        "GAGR",
+        "HFTA",
+        "JL6T",
+        "KRHC",
+        "L6VN",
+        "LWUV",
+        "M37E",
+        "M3GS",
+        "N8JX",
+        "P9KF",
+        "PDVG",
+        "QJ8Z",
+        "RPKJ",
+        "SUW3",
+        "TZ9L",
+        "U6L5",
+        "VBXN",
+        "WGA7",
+        "XMMQ",
+        "YSY9",
+        "ZXBS",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md",
+        "p13.md",
+        "p14.md",
+        "p15.md",
+        "p16.md",
+        "p17.md",
+        "p18.md",
+        "p19.md",
+        "p20.md",
+        "p21.md",
+        "p22.md",
+        "p23.md",
+        "p24.md",
+        "p25.md",
+        "p26.md",
+        "p27.md",
+        "p28.md",
+        "p29.md",
+        "p30.md",
+        "p31.md",
+        "p32.md",
+        "p33.md",
+        "p34.md",
+        "p35.md",
+        "p36.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md",
+        "p10.md:1ZNA",
+        "p10.md.next:p11.md",
+        "p11.md:6UQE",
+        "p11.md.next:p12.md",
+        "p12.md:M3GS",
+        "p12.md.next:p13.md",
+        "p13.md:ACEK",
+        "p13.md.next:p14.md",
+        "p14.md:BHR4",
+        "p14.md.next:p15.md",
+        "p15.md:CN4M",
+        "p15.md.next:p16.md",
+        "p16.md:DTF6",
+        "p16.md.next:p17.md",
+        "p17.md:EYSP",
+        "p17.md.next:p18.md",
+        "p18.md:F558",
+        "p18.md.next:p19.md",
+        "p19.md:GAGR",
+        "p19.md.next:p20.md",
+        "p20.md:HFTA",
+        "p20.md.next:p21.md",
+        "p21.md:JL6T",
+        "p21.md.next:p22.md",
+        "p22.md:KRHC",
+        "p22.md.next:p23.md",
+        "p23.md:LWUV",
+        "p23.md.next:p24.md",
+        "p24.md:M37E",
+        "p24.md.next:p25.md",
+        "p25.md:N8JX",
+        "p25.md.next:p26.md",
+        "p26.md:PDVG",
+        "p26.md.next:p27.md",
+        "p27.md:QJ8Z",
+        "p27.md.next:p28.md",
+        "p28.md:RPKJ",
+        "p28.md.next:p29.md",
+        "p29.md:SUW3",
+        "p29.md.next:p30.md",
+        "p30.md:TZ9L",
+        "p30.md.next:p31.md",
+        "p31.md:U6L5",
+        "p31.md.next:p32.md",
+        "p32.md:VBXN",
+        "p32.md.next:p33.md",
+        "p33.md:WGA7",
+        "p33.md.next:p34.md",
+        "p34.md:XMMQ",
+        "p34.md.next:p35.md",
+        "p35.md:YSY9",
+        "p35.md.next:p36.md",
+        "p36.md:ZXBS"
+      ]
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "horizon": 36,
+    "backend": "oracle"
+  }
+]

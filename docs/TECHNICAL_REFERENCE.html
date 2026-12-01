@@ -1,0 +1,910 @@
+<title>Adaptive Semantic Context Compaction — Technical Reference</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.5pt; line-height: 1.5; color: #16181d; margin: 0;
+  }
+  h1 { font-size: 23pt; line-height: 1.1; margin: 0 0 6pt; letter-spacing: -0.6pt; }
+  h2 {
+    font-size: 13.5pt; margin: 22pt 0 8pt; padding: 4pt 0 4pt 8pt;
+    background: #16181d; color: #fff; page-break-after: avoid; letter-spacing: -0.2pt;
+  }
+  h3 {
+    font-size: 11pt; margin: 15pt 0 5pt; color: #16181d;
+    border-left: 3px solid #16181d; padding-left: 7pt; page-break-after: avoid;
+  }
+  h4 { font-size: 9.5pt; margin: 11pt 0 3pt; color: #444; page-break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  code {
+    font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 8.5pt;
+    background: #eef0f3; padding: 1pt 3pt; border-radius: 2pt; color: #1a3350;
+  }
+  pre {
+    font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 8pt;
+    background: #f7f8fa; border: 1px solid #d8dce2; border-left: 3px solid #16181d;
+    padding: 8pt 10pt; margin: 8pt 0 11pt; line-height: 1.42;
+    white-space: pre-wrap; page-break-inside: avoid; overflow-x: auto;
+  }
+  pre .c { color: #6b7280; font-style: italic; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 8pt 0 12pt;
+    font-size: 8.5pt; page-break-inside: avoid;
+  }
+  th {
+    background: #16181d; color: #fff; padding: 4pt 5pt; text-align: left;
+    font-size: 8pt; text-transform: uppercase; letter-spacing: 0.3pt; font-weight: 600;
+  }
+  td { padding: 4pt 5pt; border-bottom: 1px solid #dfe2e7; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  .n { font-family: "Consolas", monospace; font-size: 8pt; text-align: right; }
+  .mono { font-family: "Consolas", monospace; font-size: 8pt; }
+  .cover { page-break-after: always; padding-top: 45mm; }
+  .cover .rule { border-top: 3px solid #16181d; width: 70pt; margin: 14pt 0; }
+  .cover .sub { font-size: 12pt; color: #4a5058; margin-top: 8pt; line-height: 1.45; }
+  .cover .meta { margin-top: 32mm; font-size: 8.5pt; color: #6b7280; line-height: 1.9; }
+  .box {
+    background: #f7f8fa; border: 1px solid #d8dce2; border-left: 3px solid #16181d;
+    padding: 8pt 10pt; margin: 9pt 0; page-break-inside: avoid;
+  }
+  .box p:last-child, .box ul:last-child, .box table:last-child { margin-bottom: 0; }
+  .box .label {
+    font-size: 7pt; text-transform: uppercase; letter-spacing: 1pt;
+    color: #6b7280; margin-bottom: 4pt; display: block; font-weight: 600;
+  }
+  .warn { border-left-color: #9b2c2c; background: #fdf6f6; }
+  .warn .label { color: #9b2c2c; }
+  .good { border-left-color: #22633f; background: #f4f9f6; }
+  .good .label { color: #22633f; }
+  .key { border-left-color: #8a6410; background: #fdfaf2; }
+  .key .label { color: #8a6410; }
+  .pagebreak { page-break-before: always; }
+  .caption { font-size: 7.5pt; color: #6b7280; margin: -8pt 0 12pt; }
+  .fail { color: #9b2c2c; font-weight: 600; }
+  .pass { color: #22633f; font-weight: 600; }
+  .toc { page-break-after: always; }
+  .toc table { font-size: 9pt; }
+  .toc td { border-bottom: 1px dotted #ccd; padding: 3pt 5pt; }
+  .toc td:first-child { width: 8%; font-family: Consolas, monospace; color: #6b7280; }
+  .slide {
+    border: 1px solid #d8dce2; padding: 7pt 9pt; margin: 7pt 0;
+    page-break-inside: avoid; background: #fcfcfd;
+  }
+  .slide .hd {
+    font-weight: 700; font-size: 9.5pt; margin-bottom: 3pt;
+    display: flex; justify-content: space-between;
+  }
+  .slide .hd span:last-child { font-size: 7.5pt; color: #6b7280; font-weight: 400; }
+  .slide ul { margin-bottom: 0; font-size: 8.5pt; }
+  dl { margin: 0 0 8pt; }
+  dt { font-weight: 600; margin-top: 6pt; font-family: Consolas, monospace; font-size: 8.5pt; }
+  dd { margin: 1pt 0 0 14pt; }
+</style>
+
+<div class="cover">
+  <h1>Adaptive Semantic<br>Context Compaction</h1>
+  <div class="rule"></div>
+  <div class="sub">
+    Technical Reference and Presentation Source<br>
+    Coverage-gated observation masking for long-horizon LLM agents
+  </div>
+  <div class="meta">
+    <strong>Tarunswamy Muralidharan</strong> &nbsp;·&nbsp; PSG Institute of Technology<br>
+    Final Year Project &nbsp;·&nbsp; Compiled 18 August 2026<br>
+    Repository: <span class="mono">fyp-adaptive-semantic-compaction</span><br><br>
+    This document is the complete technical record. It is written to be<br>
+    mined directly for slide content — §20 maps every section to a deck.<br><br>
+    Every quantitative claim cites the JSON artifact it came from.<br>
+    Numbers without an artifact are marked as such.
+  </div>
+</div>
+
+<div class="toc">
+  <h2>Contents</h2>
+  <table>
+    <tr><td>§1</td><td>Problem formulation</td></tr>
+    <tr><td>§2</td><td>Related work and honest positioning</td></tr>
+    <tr><td>§3</td><td>Research questions (frozen)</td></tr>
+    <tr><td>§4</td><td>Experimental design</td></tr>
+    <tr><td>§5</td><td>Metric definitions</td></tr>
+    <tr><td>§6</td><td>System architecture</td></tr>
+    <tr><td>§7</td><td>Policy specifications C0–C6</td></tr>
+    <tr><td>§8</td><td>C4 algorithm — full specification</td></tr>
+    <tr><td>§9</td><td>Fact harvesting and the slot store</td></tr>
+    <tr><td>§10</td><td>Task suite specifications</td></tr>
+    <tr><td>§11</td><td>Results — oracle isolation</td></tr>
+    <tr><td>§12</td><td>Results — live agent runs</td></tr>
+    <tr><td>§13</td><td>Ablation studies</td></tr>
+    <tr><td>§14</td><td>Critical horizon analysis</td></tr>
+    <tr><td>§15</td><td>Failure mode taxonomy</td></tr>
+    <tr><td>§16</td><td>Negative results</td></tr>
+    <tr><td>§17</td><td>The soundness principle</td></tr>
+    <tr><td>§18</td><td>Garbage collection correspondence</td></tr>
+    <tr><td>§19</td><td>Threats to validity</td></tr>
+    <tr><td>§20</td><td>Suggested deck structure</td></tr>
+    <tr><td>§21</td><td>Appendix — configuration and artifact index</td></tr>
+  </table>
+</div>
+
+<h2>§1 Problem formulation</h2>
+
+<p>A ReAct-style agent executes a task as a sequence of steps. At step <em>t</em>, the model receives a message list constructed from the full interaction history <em>H<sub>t</sub></em> = ⟨(a<sub>1</sub>, o<sub>1</sub>), …, (a<sub>t−1</sub>, o<sub>t−1</sub>)⟩ where <em>a<sub>i</sub></em> is an action (thought plus tool call) and <em>o<sub>i</sub></em> is the resulting observation.</p>
+
+<p>Because the model is stateless across calls, <em>H<sub>t</sub></em> is re-transmitted in full on every step. Two consequences follow:</p>
+
+<pre>Cost:      Σ<sub>t=1..T</sub> |H<sub>t</sub>|  ∈  O(T²)      <span class="c">— quadratic in episode length</span>
+Feasibility:  max<sub>t</sub> |H<sub>t</sub>|  ≤  W          <span class="c">— hard context-window constraint</span></pre>
+
+<p>Observations dominate |H<sub>t</sub>| in tool-using agents: a single <code>read_file</code> can contribute thousands of tokens that are then re-sent on every subsequent step.</p>
+
+<p>A <strong>compaction policy</strong> <em>C</em> is a function applied between the raw history and the transmitted message list:</p>
+
+<pre>C : H<sub>t</sub> → H'<sub>t</sub>   where  |H'<sub>t</sub>| ≤ |H<sub>t</sub>|</pre>
+
+<p>The research problem is not <em>whether</em> to compact — every deployed agent must — but which <em>C</em> minimises cost subject to preserving task success. This project holds the model, tools, task suite and episode budget fixed, and treats <em>C</em> as the sole independent variable.</p>
+
+<div class="box key">
+  <span class="label">Core observation motivating the work</span>
+  <p>Existing policies select material for deletion by <strong>recency</strong> (last-<em>k</em>) or by <strong>volume</strong> (threshold-triggered summarisation). Neither criterion has any relationship to whether the deleted material is still required. Compaction is therefore performed without any liveness analysis, and failures are silent — the agent proceeds confidently with an incomplete history and produces a confidently wrong answer.</p>
+</div>
+
+<h2>§2 Related work and honest positioning</h2>
+
+<table>
+  <tr><th style="width:20%">System</th><th style="width:36%">Mechanism</th><th>Reported result</th></tr>
+  <tr><td><strong>ACON</strong><br>Kang et al.</td><td>Token-threshold gate plus a learned compression guideline optimiser (UT/CO)</td><td>−26% to −54% peak tokens, success ≈ no-compression. AppWorld, OfficeBench, multi-objective QA. Table 2b reports −54.5% on 8-object QA.</td></tr>
+  <tr><td><strong>AgentDiet</strong><br>Xiao et al.</td><td>Reflection LLM classifies waste; delayed pruning</td><td>−40% to −60% input tokens, Pass% held. SWE-bench.</td></tr>
+  <tr><td><strong>ReSum</strong><br>Wu et al.</td><td>Summarise on window-full, restart from summary</td><td>+≈4.5 pp accuracy vs plain ReAct. GAIA, BrowseComp. Not a peak-token claim.</td></tr>
+  <tr><td><strong>ACE</strong><br>Zhang et al.</td><td>Playbook rewriting</td><td>Names two failure modes: brevity bias, context collapse.</td></tr>
+  <tr><td><strong>SWE-agent / JetBrains 2025</strong></td><td>Observation masking — replace old tool output with a placeholder</td><td>Masking outperformed LLM summarisation.</td></tr>
+  <tr><td><strong>CWL</strong><br>Semenov &amp; Dorofeev</td><td>Typed, dependency-linked episode eviction</td><td>Enumerates four summarisation failure modes.</td></tr>
+</table>
+
+<div class="box warn">
+  <span class="label">Positioning constraints enforced throughout the project</span>
+  <ul>
+    <li><strong>C3 implements ACON's gate only</strong> — the token-threshold trigger. It is <em>not</em> ACON-UT/CO. The guideline optimiser is not implemented.</li>
+    <li><strong>C5 implements AgentDiet's delay only</strong> (<code>a=2</code>). Their reflection LLM is not implemented.</li>
+    <li><strong>Observation masking is not ours.</strong> SWE-agent and JetBrains published it. C4 uses it as a component.</li>
+    <li><strong>We have not beaten ACON</strong> on <code>nq_multi_8</code>, AppWorld, OfficeBench, SWE-bench, GAIA or BrowseComp. None of these were run except a partial reconstruction of <code>nq_multi_8</code> (§16.1).</li>
+    <li>The sentence "we beat ACON" must not appear in any output of this project.</li>
+  </ul>
+</div>
+
+<h2>§3 Research questions (frozen)</h2>
+
+<p>Both questions were written into <code>PROTOCOL.md</code> before any results existed and have not been modified since. This pre-registration is deliberate: it prevents retrofitting the questions to whatever the data produced.</p>
+
+<div class="box">
+  <p><strong>RQ1.</strong> Under a fixed model and long-horizon tool tasks, does adaptive semantic compaction (protected slots + budget/progress trigger + mild/strong aggression) improve the success–cost trade-off versus (i) full history, (ii) last-<em>k</em>, (iii) every-<em>N</em> / token-threshold summarisation?</p>
+  <p><strong>RQ2.</strong> When compaction hurts, which information is lost (goal, error, identifier, plan, completed work), and does C4 reduce those failures versus fixed-threshold summarisation?</p>
+</div>
+
+<p>RQ1 is answered (§11–§14). RQ2 has a codebook defined but incomplete counts — this is the largest outstanding gap in the project.</p>
+
+<h2 class="pagebreak">§4 Experimental design</h2>
+
+<table>
+  <tr><th style="width:26%">Element</th><th>Specification</th></tr>
+  <tr><td>Independent variable</td><td>Compaction policy <em>C</em> ∈ {C0, C1, C2, C3, C4, C5, C6}</td></tr>
+  <tr><td>Controlled</td><td>Model snapshot, temperature (0.0), tool set, task suite, <code>max_steps=80</code>, <code>max_tokens_episode=2×10⁶</code></td></tr>
+  <tr><td>Primary DV</td><td>Task success, determined solely by <code>verify.py</code></td></tr>
+  <tr><td>Secondary DVs</td><td>Peak input tokens, total tokens (agent + compressor), step count</td></tr>
+  <tr><td>Success criterion</td><td>Deterministic script comparison against gold. <strong>No LLM-as-judge.</strong></td></tr>
+  <tr><td>Seeds</td><td>0, 1, 2 on the horizon sweep. Single seed on most matrix runs — see §19.</td></tr>
+</table>
+
+<h3>4.1 Two execution backends</h3>
+
+<p><strong>Oracle backend</strong> (<code>eval/oracle_agent.py</code>). The action sequence is scripted and identical across all policies. Only the final answer is generated by the model, and it is generated <em>from the compacted context alone</em>. Because the trajectory is held constant, any difference in outcome is attributable exclusively to information destroyed by <em>C</em>. This isolates the compactor from agent competence.</p>
+
+<p><strong>Live backend</strong>. A real model drives the ReAct loop. Higher variance, higher cost, subject to model-following failures unrelated to compaction (§16.4), but establishes external validity.</p>
+
+<h3>4.2 Model snapshots</h3>
+
+<table>
+  <tr><th>Label</th><th>Snapshot</th><th>Endpoint</th><th>Status</th></tr>
+  <tr><td>A</td><td class="mono">Qwen3.6-35B-A3B-fp8-no-thinking</td><td>InferX</td><td>Endpoint returned 404 on 2026-08-16. All results retained.</td></tr>
+  <tr><td>B</td><td class="mono">deepseek-v4-flash</td><td>InferX</td><td>Current. Reported as a <strong>second column</strong>, never as a replacement.</td></tr>
+</table>
+
+<p>Transport is unreliable — 429s and dropped connections are routine. <code>harness/llm.py</code> retries 6×. Runs that terminate on transport errors are labelled <code>transport_failure</code> and are excluded from policy results; conflating them with genuine policy failures would corrupt every table.</p>
+
+<h2>§5 Metric definitions</h2>
+
+<dl>
+  <dt>peak_tokens</dt>
+  <dd>max over all agent calls of the input token count for that call. Determines context-window feasibility. This is the headline cost metric because it is what actually causes hard failures.</dd>
+
+  <dt>total_tokens</dt>
+  <dd>Σ (agent input + agent output + compressor input + compressor output). <strong>Compressor tokens are always counted.</strong> Omitting them would make summarisation policies appear artificially cheap — a policy that spends 50k tokens summarising to save 30k has not saved anything.</dd>
+
+  <dt>success</dt>
+  <dd>Boolean from <code>tasks/&lt;T&gt;/verify.py</code>. For QA tasks, exact match on all items (8/8 or fail). For T20, exact 48-character string equality. For T21, pytest exit status.</dd>
+
+  <dt>steps</dt>
+  <dd>Number of ReAct iterations to completion. Reported because C4 systematically inflates it (§12.2).</dd>
+
+  <dt>N*</dt>
+  <dd>Critical horizon: the smallest chain length N at which a policy first fails. Introduced by this project; not reported in any surveyed publication.</dd>
+</dl>
+
+<h2>§6 System architecture</h2>
+
+<pre>harness/
+  agent.py        ReAct loop; verified_on_write early-stop
+  llm.py          InferX OpenAI-compatible client; 6× retry on 429/5xx
+  slots.py        SlotStore — protected slots, fact harvest, render()
+  tools.py        list_dir, read_file, write_file, edit_file, grep, shell, finish
+  env.py          YAML config + ASCC_MODEL / ASCC_BASE_URL overrides
+
+compactor/
+  policies.py     C0–C6; PolicyState; trigger ladder; retroactive cover
+  extractive.py   sketch(), invertibility_ok(), unique_cover_indices(),
+                  dump_supports_fact(), extractive_keep()
+
+eval/
+  matrix.py       --tasks --conditions --backend oracle|llm
+  oracle_agent.py scripted trajectory; final answer from compacted context only
+  horizon.py      N* sweep over packet-chain length
+  acon_nq.py      official microsoft/acon nq_multi_8 items
+  nq_shape.py     T30 with ANSWER= stripped — NQ shape isolation
+  verify.py       dispatches to per-task verifiers
+
+tests/test_policies.py    21 tests, all passing</pre>
+
+<h3>6.1 Control flow per step</h3>
+
+<pre>1. agent.py obtains action from model
+2. tools.py executes → observation
+3. slots.update_from_tool(name, args, output)      <span class="c">— harvest into roots</span>
+4. policy.after_step(state, progressed)            <span class="c">— compaction decision</span>
+5. policy.build_messages(state)                    <span class="c">— assemble next prompt</span>
+6. if write_file and verify.py passes → STOP       <span class="c">— verified_on_write</span></pre>
+
+<h2 class="pagebreak">§7 Policy specifications C0–C6</h2>
+
+<table>
+  <tr><th style="width:6%">ID</th><th style="width:22%">Mechanism</th><th style="width:20%">Parameters</th><th>Role in the design</th></tr>
+  <tr><td><strong>C0</strong></td><td>No compaction until hard cap</td><td class="mono">—</td><td>Upper bound on fidelity and on cost. Reference denominator for all savings.</td></tr>
+  <tr><td><strong>C1</strong></td><td>Last-<em>k</em> FIFO, no summary</td><td class="mono">k = 8</td><td>Non-semantic recency baseline.</td></tr>
+  <tr><td><strong>C2</strong></td><td>Every-<em>N</em> LLM summary</td><td class="mono">N = 6</td><td>Fixed-schedule baseline.</td></tr>
+  <tr><td><strong>C3</strong></td><td>Token-threshold LLM summary</td><td class="mono">T_hist = 4096</td><td>Production-like trigger; ACON's <em>gate</em> only.</td></tr>
+  <tr><td><strong>C4</strong></td><td>Protected slots + coverage-gated sketching + retroactive cover</td><td class="mono">B_mild = 3000<br>B_strong = 5000<br>theta = 500<br>k_raw = 2<br>ingest_chars = 1600<br>llm_strong = false</td><td><strong>Proposed method.</strong> Full specification in §8.</td></tr>
+  <tr><td><strong>C5</strong></td><td>Delayed prune</td><td class="mono">a = 2</td><td>AgentDiet <em>timing</em> stub only.</td></tr>
+  <tr><td><strong>C6</strong></td><td>Aggressive prune, files remain on disk, agent retains grep/read</td><td class="mono">—</td><td>Retrieval / externalisation baseline. Added late; models what production coding agents actually do.</td></tr>
+</table>
+
+<h2>§8 C4 algorithm — full specification</h2>
+
+<h3>8.1 The trigger ladder</h3>
+
+<p>Executed once per step, in <code>AdaptivePolicy.after_step</code>:</p>
+
+<pre>def after_step(state, progressed):
+    if harvest_mode == "neural":
+        progressed |= _neural_harvest_last(state)
+    _retroactive_cover(state)                <span class="c">— §8.6</span>
+    _delta_same_path(state)                  <span class="c">— §8.5</span>
+    if ingest_clip: _mask_observations(state)
+
+    tokens_now = estimate_messages(build_messages(state))
+
+    if tokens_now >= B_strong:               <span class="c">— 5000</span>
+        _strong(state); _second_pass(state); _collapse_redundant_cover(state)
+    elif tokens_now >= B_mild:               <span class="c">— 3000</span>
+        _mild(state); _collapse_redundant_cover(state)
+    elif progress_events and progressed and _oldest_fat(state):
+        _mild(state, "progress_waste")       <span class="c">— opportunistic</span>
+    else:
+        _collapse_redundant_cover(state)</pre>
+
+<p>Three distinct triggers: a strong budget breach, a mild budget breach, and a <em>progress event</em> — when a fact was just harvested and an old dump exceeding <code>theta=500</code> chars exists, compaction runs opportunistically even under budget. The progress trigger is what distinguishes this from a pure threshold policy: it acts on <em>semantic events</em>, not only on size.</p>
+
+<h3>8.2 Protected slots (roots)</h3>
+
+<p><code>SlotStore</code> holds material that is copy-through and never summarised:</p>
+
+<table>
+  <tr><th>Slot</th><th>Contents</th><th>Update rule</th></tr>
+  <tr><td class="mono">goal</td><td>Task objective</td><td>Seeded once</td></tr>
+  <tr><td class="mono">acceptance</td><td>Success criteria</td><td>Seeded once</td></tr>
+  <tr><td class="mono">rules</td><td>Task constraints</td><td>Seeded once</td></tr>
+  <tr><td class="mono">critical_ids</td><td>IDs from ERROR lines, endpoints, fact values</td><td>Accumulating set</td></tr>
+  <tr><td class="mono">last_error</td><td>ERROR / FAILED / Traceback lines, ≤1600 chars</td><td><strong>Sticky</strong> — later non-ERROR output cannot overwrite</td></tr>
+  <tr><td class="mono">facts</td><td>Harvested <code>key:value</code> pairs</td><td>Append; overwrite only for QA answers</td></tr>
+  <tr><td class="mono">plan_status</td><td>Latest <code>PROGRESS:</code> line</td><td>Replaced</td></tr>
+</table>
+
+<h3>8.3 The coverage gate</h3>
+
+<p>The central control law. A bulky observation is eligible for replacement <strong>only if</strong> it has contributed a fact to the slots:</p>
+
+<pre>def _sketch_eligible(step, state):
+    if _is_protected_edit_path(path, state):  return False   <span class="c">— never mask edit targets</span>
+    if step.covered:                          return True    <span class="c">— fact was harvested</span>
+    ...                                       <span class="c">— otherwise ineligible</span></pre>
+
+<p>An unharvested observation remains raw regardless of size. Size is not a reason to delete; redundancy is. This inverts the criterion used by C2 and C3, which compress <em>because</em> the history is large.</p>
+
+<h3>8.4 Sketching and the invertibility check</h3>
+
+<p>An eligible dump is replaced by a compact marker rather than deleted:</p>
+
+<pre>def sketch(path, exit_code, n_chars, facts):
+    return f"&lt;sketch exit={exit_code} path={path} src_chars={n_chars} facts={facts[:16]}&gt;"</pre>
+
+<p>Before the replacement is committed, a syntactic safety check runs:</p>
+
+<pre>def invertibility_ok(compacted, facts):
+    for fact in facts:
+        val = fact.split(":", 1)[-1]
+        if val and val not in compacted:
+            return False        <span class="c">— refuse the replace; dump stays raw</span>
+    return True</pre>
+
+<p>The check is applied against <code>sketch + slots.render()</code>. If any fact token would become unreachable from both the sketch and the roots, the replacement is refused. This is a local, syntactic guarantee — it does not re-run <code>verify.py</code>, and §16.1 documents the case where a local check is insufficient.</p>
+
+<h3>8.5 Same-path delta</h3>
+
+<p>A later <code>read_file</code> of the same path and offset supersedes an earlier <em>uncovered</em> read of that path. The earlier object is unreachable from any root the newer read does not also satisfy.</p>
+
+<h3>8.6 Retroactive cover</h3>
+
+<p>The mechanism that produced the largest single improvement in the project. After a fact enters the slots, previously-uncovered dumps are re-examined: a dump may be marked covered retroactively if it <em>supports</em> that fact.</p>
+
+<p>Support is decided by <code>dump_supports_fact()</code>, which is deliberately strict:</p>
+
+<pre>def dump_supports_fact(blob, fact, path=""):
+    key, val = fact.split(":", 1)
+
+    if key matches Q&lt;n&gt;:
+        if blob has "ANSWER={val}":
+            return True if blob has "QUESTION_ID=Q&lt;n&gt;"     <span class="c">— explicit ID match</span>
+                        or path matches [qce]&lt;nn&gt;.md         <span class="c">— path convention</span>
+                        else False                            <span class="c">— ANSWER= for another Q</span>
+        if blob has "QUESTION_ID=Q&lt;n&gt;" and val in blob:  return True
+        if blob has "CLUE_FOR=Q&lt;n&gt;":                     return True
+        if path matches [qce]&lt;nn&gt;.md and val in blob:    return True
+        return False
+
+    if key ends with ".next":   return val in blob or val in path
+    if key matches p&lt;nn&gt;.md:    return path endswith key or "{{val}}" in blob
+    return False</pre>
+
+<div class="box warn">
+  <span class="label">Why the strictness is mandatory</span>
+  <p>T31 evidence files deliberately contain <strong>cross-question rumours</strong> — e.g. <code>e01.md</code> (evidence for Q1) contains a line reading <code>Q2=1969</code>, which is wrong for Q2.</p>
+  <p>A naive implementation — "if the fact's value appears anywhere in this dump, mark it covered" — would mark <code>e01.md</code> as covering Q2, sketch away the real Q2 evidence, and produce a wrong answer. <strong>This destroys T31.</strong> The requirement is that the dump be <em>about</em> the fact (matching question ID, explicit answer marker, clue pointer, or packet path), not merely that it <em>mentions</em> it.</p>
+  <p>A regression test enforces this. Any simplification of <code>dump_supports_fact</code> toward substring matching fails the suite.</p>
+</div>
+
+<p><strong>Measured impact:</strong> T31 oracle peak fell from <span class="mono">43,168</span> to <span class="mono">10,125</span> — a 76.5% reduction on top of existing savings. T20 and T30 were unchanged (13,599 / 10,292), because on those tasks dumps are already covered at harvest time.</p>
+
+<h3>8.7 Second pass and redundant-cover collapse</h3>
+
+<p>If the context still exceeds <code>B_strong</code> after the mild pass, a second pass sketches remaining covered dumps except the last <code>k_raw=2</code>.</p>
+
+<p>Separately, if two covered dumps have identical fact-key sets, one is redundant. <code>unique_cover_indices()</code> computes a minimum hitting set over fact-key sets — exhaustive bitmask search for n ≤ 18, greedy set-cover above that, with ties broken toward more recent dumps. The redundant dump is replaced by a shorter stub than a sketch.</p>
+
+<p>This does not affect T20/T30 peak (their dumps cover disjoint key sets) and fires on T31 and in unit tests.</p>
+
+<h3>8.8 Components deliberately disabled</h3>
+
+<p><code>llm_strong = false</code>. Early versions used an LLM to write summaries of retired history. This was removed: observation masking outperformed it at zero compressor cost, consistent with the SWE-agent and JetBrains findings. The summariser code path remains for C2/C3, which require it.</p>
+
+<h2 class="pagebreak">§9 Fact harvesting and the slot store</h2>
+
+<p>Harvest is performed by <strong>regular expressions, not by a model</strong>. This choice is the subject of the project's most important negative result (§16.2) and its central design principle (§17).</p>
+
+<h3>9.1 Harvest sources</h3>
+
+<table>
+  <tr><th>Source</th><th>Pattern</th><th>Produces</th></tr>
+  <tr><td>Structural error</td><td class="mono">ERROR | FAILED | Traceback | AssertionError | status=5xx</td><td><code>last_error</code>, critical IDs</td></tr>
+  <tr><td>Request IDs</td><td class="mono">\breq-[0-9a-f]{6,}\b</td><td>critical_ids — <strong>ERROR lines only</strong></td></tr>
+  <tr><td>Progress</td><td class="mono">PROGRESS:\s*(.+)</td><td><code>plan_status</code>, triggers progress event</td></tr>
+  <tr><td>Packet seals</td><td class="mono">harbor[:=](\w+)</code> + <code>\{\{([A-Z0-9]{4})\}\}</td><td><code>pNN.md : SEAL</code>, harbor-matched</td></tr>
+  <tr><td>Seal notes</td><td class="mono">\b(p\d{2})(?:\.md)?\s*[=:]\s*([A-Z0-9]{4})\b</td><td><code>pNN.md : SEAL</code></td></tr>
+  <tr><td>QA answers</td><td class="mono">QUESTION_ID[=:](Q\d+)</code> + <code>ANSWER=([^\n|]+)</td><td><code>Qn : value</code></td></tr>
+  <tr><td>Clue pointers</td><td class="mono">CLUE_FOR[=:](Q\d+)</code> + <code>NEXT[=:](\S+)</td><td><code>Qn.next : path</code></td></tr>
+  <tr><td>Packet chain</td><td class="mono">next_packet[=:](p\d{2}\.md)</td><td><code>pNN.md.next : pMM.md</code></td></tr>
+</table>
+
+<h3>9.2 Placeholder rejection</h3>
+
+<p>Earlier versions harvested decoys. The current rejection list is explicit:</p>
+
+<pre>if value in {"XXXX", "NNNN", "SEAL", "TODO", "Frankenstein", "Guernica"}:
+    return False</pre>
+
+<p>Request IDs are harvested <strong>only from ERROR lines</strong>, because an earlier version slotted every request ID in the corpus, including decoys. Filenames that resemble answers are excluded by requiring an explicit <code>ANSWER=</code> marker or a question-ID match.</p>
+
+<h3>9.3 Rendering — the A5 channel bound</h3>
+
+<p>Slots are serialised by <code>SlotStore.render()</code>. This function was the site of the failure described in §15.3.</p>
+
+<pre>seal_facts = [f for f in facts if re.match(r"p\d{2}\.md:[A-Z0-9]{4}$", f)]
+other      = [f for f in facts if f not in seal_facts]
+facts_line = " | ".join(seal_facts + other[:24])
+concat     = packet_concat()
+concat_line = f"FACTS_CONCAT ({len(concat)//4} seals): {concat}"</pre>
+
+<p>The pre-fix implementation truncated the combined fact list at 24 entries. Because <code>.next</code> pointer facts occupy roughly half the list, packets beyond p13 were never rendered — the facts were correctly stored and invisible to the model. The fix renders <em>all</em> seal facts unconditionally, caps only non-seal facts, and adds an explicit <code>FACTS_CONCAT</code> line that the oracle parses directly.</p>
+
+<div class="box key">
+  <span class="label">Why this matters conceptually, not just as a bug</span>
+  <p>Storage capacity and <em>rendering</em> capacity are distinct resources. A compaction method can be correct at the storage layer and still fail because the serialisation channel to the model is bounded. This is a third failure class, distinct from resource exhaustion and information loss (§15).</p>
+</div>
+
+<h2 class="pagebreak">§10 Task suite specifications</h2>
+
+<table>
+  <tr><th style="width:12%">Task</th><th style="width:34%">Structure</th><th>Success criterion</th></tr>
+  <tr><td><strong>T20</strong><br>packet_chain</td><td>12 packet files, each with a harbor-matched <code>{{SEAL}}</code>; chained via <code>next_packet</code>. Decoy seals, <code>XXXX</code> placeholders, and title-like junk throughout.</td><td>Exact 48-character concatenation written to <code>ticket.json</code>. Gold: <span class="mono" style="font-size:7.5pt">7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS</span></td></tr>
+  <tr><td><strong>T21</strong><br>pipeline_blast</td><td>Python project, 4 injected bugs, plus bulky region tables in <code>pipeline/regions/*</code>. Agent must <em>edit</em> source.</td><td>pytest green</td></tr>
+  <tr><td><strong>T30</strong><br>eight_obj_qa</td><td>8 questions, 8 corpus files, <code>ANSWER=</code> present in each.</td><td>EM 8/8 on <code>answers.json</code>. Live runs additionally require a trace showing each <code>corpus/q0N.md</code> was read.</td></tr>
+  <tr><td><strong>T31</strong><br>twohop_qa</td><td>Same 8 answers, but clue file → evidence file. 16 reads minimum. Evidence files contain deliberate cross-question rumours.</td><td>EM 8/8. No file-read trace check.</td></tr>
+  <tr><td><strong>nq_shape</strong></td><td>T30 rewritten with <code>ANSWER=</code> stripped; gold buried in prose as "the short answer is …".</td><td>EM 8/8</td></tr>
+  <tr><td><strong>Official NQ</strong></td><td>Genuine <code>microsoft/acon</code> <code>nq_multi_8</code> test items with local Wikipedia extracts. <strong>No wiki-18 index, no Search-R1.</strong></td><td>Their <code>exact_match</code> / <code>f1_max</code></td></tr>
+</table>
+
+<p>T01, T02 and T07 exist but are excluded from cost claims — T02 is solved by a single grep in 3 steps, and T01/T07 are too short for compaction to engage.</p>
+
+<div class="box">
+  <span class="label">Design rationale for T20</span>
+  <p>T20 is deliberately unsummarisable. The answer is a 48-character random string with no semantic structure; no summary can preserve it. Partial credit is zero — 11 of 12 seals scores identically to 0 of 12. This makes T20 a high-sensitivity detector: any information loss at all is immediately visible in the output, with no gradient to hide behind.</p>
+</div>
+
+<h2>§11 Results — oracle isolation</h2>
+
+<p>Scripted trajectory, identical across policies; final answer generated from compacted context only. Artifact: <code>matrix_oracle_20260816T161142Z.json</code>.</p>
+
+<table>
+  <tr><th>Task</th><th class="n">C0 peak</th><th>C1</th><th>C3</th><th class="n">C4 peak</th><th>Δ vs C0</th><th>C4 success</th></tr>
+  <tr><td>T20</td><td class="n">85,023</td><td class="fail">fail ≈45k</td><td class="fail">fail ≈46k</td><td class="n pass">13,599</td><td><strong>−84.0%</strong></td><td class="pass">yes</td></tr>
+  <tr><td>T30</td><td class="n">52,244</td><td class="fail">fail</td><td class="fail">fail</td><td class="n pass">10,292</td><td><strong>−80.3%</strong></td><td class="pass">yes</td></tr>
+  <tr><td>T31</td><td class="n">92,065</td><td class="fail">fail</td><td class="fail">fail</td><td class="n pass">10,125</td><td><strong>−89.0%</strong></td><td class="pass">yes</td></tr>
+</table>
+
+<p>C1 and C3 fail by producing incorrect output, not by crashing. They lost early seals and QA answers respectively. The result is therefore not a cost/accuracy trade-off: on this suite C4 is simultaneously the cheapest compacting policy and the only correct one.</p>
+
+<h3>11.1 NQ-shape isolation</h3>
+
+<p>Artifact: <code>nq_shape_oracle.json</code>. <code>ANSWER=</code> markers stripped; gold buried in prose.</p>
+
+<table>
+  <tr><th>Policy</th><th>8/8</th><th class="n">Peak</th><th>vs C0</th></tr>
+  <tr><td>C0</td><td class="pass">yes</td><td class="n">48,778</td><td>—</td></tr>
+  <tr><td>C1 / C3</td><td class="fail">no</td><td class="n">≈24,000</td><td>—</td></tr>
+  <tr><td>C4</td><td class="pass">yes</td><td class="n pass">6,515</td><td><strong>−86.6%</strong></td></tr>
+</table>
+
+<p>This demonstrates the mechanism on the <em>shape</em> of the official NQ task while retaining constructed structure. It is not equivalent to the official benchmark, where results are substantially worse (§16.1).</p>
+
+<h2 class="pagebreak">§12 Results — live agent runs</h2>
+
+<h3>12.1 Snapshot B (deepseek-v4-flash), matched conditions</h3>
+
+<table>
+  <tr><th>Task</th><th>Policy</th><th>8/8</th><th class="n">Peak</th><th class="n">Total</th><th class="n">Steps</th></tr>
+  <tr><td rowspan="3">T30</td><td>C0</td><td class="pass">yes</td><td class="n">49,241</td><td class="n">231,830</td><td class="n">16</td></tr>
+  <tr><td>C3</td><td class="pass">yes</td><td class="n">48,673</td><td class="n">126,703</td><td class="n">13</td></tr>
+  <tr><td><strong>C4</strong></td><td class="pass">yes</td><td class="n pass">7,488</td><td class="n pass">32,218</td><td class="n">28</td></tr>
+  <tr><td rowspan="2">T31</td><td>C0</td><td class="pass">yes</td><td class="n">88,753</td><td class="n">532,508</td><td class="n">18</td></tr>
+  <tr><td><strong>C4</strong></td><td class="pass">yes</td><td class="n pass">6,618</td><td class="n pass">43,021</td><td class="n">28</td></tr>
+</table>
+
+<p>T30: −84.8% peak, −86.1% total. T31: −92.5% peak, −91.9% total, all eight answers exact (Mary Shelley, 1969, Canberra, Alexander Fleming, gold, Amazon, Picasso, 1989). Both <code>retroactive_cover</code> and <code>redundant_cover</code> fired on T31.</p>
+
+<p>C3 preserves success on T30 but achieves almost no peak reduction (48,673 vs 49,241) — the threshold gate fires too late to affect the maximum.</p>
+
+<h3>12.2 Step inflation — a cost this project reports and the literature does not</h3>
+
+<table>
+  <tr><th>Task</th><th class="n">C0 steps</th><th class="n">C4 steps</th><th>Inflation</th></tr>
+  <tr><td>T30</td><td class="n">16</td><td class="n">28</td><td>+75%</td></tr>
+  <tr><td>T31</td><td class="n">18</td><td class="n">28</td><td>+56%</td></tr>
+</table>
+
+<p>Coverage gating induces re-derivation: discarded detail is occasionally re-fetched. Total tokens still fall by ~90%, so the trade is strongly favourable, but the cost is real — more round trips, higher latency, more opportunities for the agent to derail. No surveyed publication reports this metric.</p>
+
+<h3>12.3 Snapshot A (Qwen) — retained, not superseded</h3>
+
+<table>
+  <tr><th>Run</th><th>Result</th><th class="n">Peak</th><th class="n">Total</th></tr>
+  <tr><td>T20 C4-v2 (mask + extractive)</td><td class="pass">pass</td><td class="n">13,489</td><td class="n">305,925</td></tr>
+  <tr><td>T20 C4 sketch-pack</td><td class="pass">pass</td><td class="n">11,937</td><td class="n">95,389</td></tr>
+  <tr><td>T20 C0 reference</td><td class="pass">pass</td><td class="n">121,995</td><td class="n">1,130,000</td></tr>
+  <tr><td>T30 C4 sketch-pack</td><td class="pass">8/8</td><td class="n">7,878</td><td class="n">47,349</td></tr>
+  <tr><td>T30 C0 reference</td><td class="pass">8/8</td><td class="n">49,618</td><td class="n">201,802</td></tr>
+  <tr><td>T31 C4 extractive</td><td class="pass">8/8</td><td class="n">12,000</td><td class="n">45,709</td></tr>
+</table>
+
+<p>T20 remains a Snapshot A result. Snapshot B failed T20 for reasons unrelated to compaction (§16.4).</p>
+
+<h2>§13 Ablation studies</h2>
+
+<h3>13.1 Slots disabled</h3>
+
+<p>Artifact: <code>ablation_slots_off.json</code>. All C4 machinery retained; protected slots switched off.</p>
+
+<table>
+  <tr><th>Task</th><th>Slots on</th><th class="n">Peak</th><th>Slots off</th><th class="n">Peak</th></tr>
+  <tr><td>T20</td><td class="pass">pass</td><td class="n">13,599</td><td class="fail">FAIL</td><td class="n">13,402</td></tr>
+  <tr><td>T30</td><td class="pass">8/8</td><td class="n">10,292</td><td class="fail">FAIL</td><td class="n">10,151</td></tr>
+</table>
+
+<div class="box good">
+  <span class="label">Interpretation — the key ablation result</span>
+  <p>Removing the roots leaves peak tokens <strong>essentially unchanged</strong> (in fact marginally lower) while <strong>success collapses</strong>. The token savings therefore originate from masking and sketching; correctness originates entirely from the protected slots. Recency-based masking without roots is an unsafe collector. <strong>Peak reduction is not the contribution — the rooted facts are.</strong></p>
+</div>
+
+<h3>13.2 Retroactive cover ablation</h3>
+
+<p>T31 oracle peak: <span class="mono">43,168</span> without retroactive cover and clue pointers → <span class="mono">10,125</span> with. T20/T30 unchanged, confirming the mechanism is specific to multi-hop structures where evidence precedes explanation.</p>
+
+<h3>13.3 Hitting-set ablation</h3>
+
+<p>No effect on T20/T30 peak — those tasks produce disjoint fact-key sets per dump, so no dump is redundant. Fires in unit tests and on live T31. Reported as a mechanism with narrow applicability rather than a general saving.</p>
+
+<h2 class="pagebreak">§14 Critical horizon analysis</h2>
+
+<p>The most original contribution. Published work reports a single averaged token reduction; none reports the task depth at which a policy fails. <code>eval/horizon.py</code> sweeps packet-chain length N and records first failure.</p>
+
+<h3>14.1 N* by policy</h3>
+
+<table>
+  <tr><th>Policy</th><th>N*</th><th>Failure mechanism</th><th>Artifact</th></tr>
+  <tr><td>C5 delayed prune</td><td class="fail">6</td><td>Information loss — prunes fat dumps holding unique seals</td><td rowspan="5" class="mono" style="font-size:7pt">horizon_oracle_<br>20260816T162316Z<br>.json (98 rows,<br>seeds 0 &amp; 1)</td></tr>
+  <tr><td>C1 last-k</td><td class="fail">9</td><td>Information loss — chain exceeds window</td></tr>
+  <tr><td>C2 every-N</td><td class="fail">9</td><td>Information loss</td></tr>
+  <tr><td>C3 threshold</td><td class="fail">9</td><td>Information loss</td></tr>
+  <tr><td>C6 retrieval</td><td class="fail">9</td><td>Information loss despite on-disk availability</td></tr>
+  <tr><td>C0 full history</td><td>24</td><td><strong>Resource</strong> — <code>cap_exceeded</code> at 2×10⁶ budget</td><td class="mono" style="font-size:7pt">…172732Z.json</td></tr>
+  <tr><td><strong>C4</strong></td><td class="pass">&gt; 36</td><td>No failure within tested range</td><td class="mono" style="font-size:7pt">…170238Z / …170340Z / …172732Z</td></tr>
+</table>
+
+<p>C4 verified at N = 15, 18, 24, 30 on seeds 0, 1 and 2, and at N = 36 on seed 0. The harbor list terminates at 36, so this is a range limit, not an observed failure.</p>
+
+<h3>14.2 Peak growth rates</h3>
+
+<table>
+  <tr><th>Policy</th><th class="n">Slope (tok/hop)</th><th class="n">R²</th><th>Range</th></tr>
+  <tr><td>C0</td><td class="n">6,774.27</td><td class="n">0.99971</td><td>through N=30</td></tr>
+  <tr><td><strong>C4</strong></td><td class="n pass">27.46</td><td class="n">0.99617</td><td>through N=30</td></tr>
+  <tr><td>C0</td><td class="n">6,788.57</td><td class="n">0.99987</td><td>including N=36</td></tr>
+  <tr><td><strong>C4</strong></td><td class="n pass">24.41</td><td class="n">0.98500</td><td>including N=36</td></tr>
+</table>
+<p class="caption">Artifacts: horizon_slopes_20260816T170551Z.json, horizon_slopes_20260816T172755Z.json</p>
+
+<p>Ratio ≈ <strong>247×</strong> through N=30. C4 measured peaks: 13,503 (N=15) → 13,587 (18) → 13,771 (24) → 13,910 (30) → 14,005 (36). Adding N=36 lowered the fitted slope and <em>degraded</em> R² from 0.996 to 0.985, suggesting mild sublinearity. With five points this does not support a saturation claim; the slope is quoted as <strong>≈25–27 tok/hop</strong>.</p>
+
+<div class="box warn">
+  <span class="label">Retracted claim</span>
+  <p>This project previously asserted that C4 peak was "flat" and "does not grow with N". That claim is <strong>false</strong> and was retracted on 2026-08-17. Peak is monotonically increasing — necessarily so, since each new fact adds a line to the rendered slot block. The correct claim is <em>growth ≈247× shallower than full history</em>, which is why C4 remains feasible at N=36 where C0 exhausts its budget at N=24.</p>
+</div>
+
+<h2>§15 Failure mode taxonomy</h2>
+
+<p>Analysis of the horizon sweep established that "policy failed" conflates three unrelated phenomena. Artifact: <code>failure_modes_overnight.md</code>.</p>
+
+<table>
+  <tr><th style="width:18%">Class</th><th style="width:26%">Definition</th><th style="width:22%">Observed in</th><th>Budget-dependent?</th></tr>
+  <tr><td><strong>Resource bound</strong></td><td>Episode budget exhausted before completion. No wrong answer produced.</td><td>C0 at N=24; C6 on live T31 at the 300k watchdog</td><td><strong>Yes</strong> — moves with <code>max_tokens_episode</code>. Must always be quoted with its budget.</td></tr>
+  <tr><td><strong>Information bound</strong></td><td>Required information deleted; agent produces a confident wrong answer.</td><td>C1, C2, C3, C5, C6 at N=6–9</td><td><strong>No</strong> — intrinsic to the policy. No budget increase repairs it.</td></tr>
+  <tr><td><strong>Channel bound</strong></td><td>Information correctly stored but not rendered into the prompt.</td><td>C4 at N=15, pre-fix (§9.3)</td><td>No — bounded by serialisation capacity, a third distinct resource.</td></tr>
+</table>
+
+<h3>15.1 Why the taxonomy earns its place</h3>
+
+<p>Two live C6 runs terminated on the 300k watchdog without producing output. Under a binary pass/fail these are discarded as "did not finish". Classified under this taxonomy they are <strong>resource-bound failures at a stated budget</strong> — legitimate, reportable data points that distinguish C6's cost profile from an information-loss failure. The taxonomy converted two wasted runs into evidence.</p>
+
+<h3>15.2 Provenance disclosure</h3>
+
+<p>The assumption designated <strong>A5</strong> in <code>notes/nstar-lemma.md</code>, which describes the channel bound, was written <strong>after</strong> the N=15 failure was diagnosed, not before. It is a post-hoc diagnosis, not a prediction, and is labelled as such. Subsequent experiments in this project require timestamped pre-registration of predictions.</p>
+
+<h2 class="pagebreak">§16 Negative results</h2>
+
+<h3>16.1 Official ACON nq_multi_8 — not beaten</h3>
+
+<p>Genuine test items from the cloned <code>microsoft/acon</code> repository, evaluated with their <code>exact_match</code> / <code>f1_max</code>. Local Wikipedia extracts; <strong>no wiki-18 index, no Search-R1 retriever</strong>.</p>
+
+<table>
+  <tr><th>Configuration</th><th class="n">C0 EM</th><th class="n">C4 EM</th><th>Peak</th><th>Artifact</th></tr>
+  <tr><td>Qwen aggressive (k_raw=2)</td><td class="n">0.208</td><td class="n fail">0.000</td><td>−62.5%</td><td class="mono" style="font-size:7pt">acon_nq_20260814T125724Z</td></tr>
+  <tr><td>Qwen gentle (k_raw=8)</td><td class="n">0.292</td><td class="n">0.250</td><td>−8%</td><td class="mono" style="font-size:7pt">acon_nq_20260814T130458Z</td></tr>
+  <tr><td>DeepSeek + retroactive, 3 items</td><td class="n">0.667</td><td class="n fail">0.167</td><td>−22.5%<br>total <strong>up</strong> 90,616→168,345</td><td class="mono" style="font-size:7pt">acon_nq_20260816T155842Z</td></tr>
+</table>
+
+<p>Item <code>3056</code> under DeepSeek: C0 scored 8/8, C4 scored 0/8. ACON's published 8-object QA figure is −54.5% peak with success held, using gpt-4.1 and wiki-18, EM ≈0.366–0.376.</p>
+
+<p><strong>Aggressive settings produce peak reduction without success. Gentle settings produce success without peak reduction. Neither reproduces ACON's result. We have not beaten ACON.</strong></p>
+
+<h3>16.2 Schema-free harvest (P1) — collapsed</h3>
+
+<p>The most serious threat to validity was that the harvester matches markers authored by the same person who wrote the test corpora. To test generality, the regex harvest was replaced with an LLM extractor (<code>harvest_mode="neural"</code>, <code>planted_markers=False</code>), leaving all downstream machinery unchanged. Three prompt formulations were tried.</p>
+
+<table>
+  <tr><th>Arm</th><th>T20</th><th>T30</th><th>T31</th><th>Artifact</th></tr>
+  <tr><td>C4-regex (control)</td><td class="pass">pass 13,668</td><td class="pass">8/8 10,292</td><td class="pass">8/8 10,125</td><td class="mono" style="font-size:7pt">…161142Z</td></tr>
+  <tr><td>C4N v1</td><td class="fail">fail — last two seals</td><td class="fail">2/8</td><td class="fail">6/8</td><td class="mono" style="font-size:7pt">…161223Z / …161535Z / …161855Z</td></tr>
+  <tr><td>C4N v2</td><td class="fail">fail — 6UQEM3GS</td><td class="fail">1/8</td><td class="fail">1/8 — questions harvested as answers</td><td class="mono" style="font-size:7pt">…170758Z / …171044Z / …171310Z</td></tr>
+  <tr><td>C4N v3</td><td>not run</td><td class="fail">3/8</td><td>not run</td><td class="mono" style="font-size:7pt">…171409Z</td></tr>
+</table>
+
+<p>Official NQ was unchanged either way: C4 EM 0.167, C4N EM 0.167. Iteration was stopped after three attempts by pre-agreed protocol, to prevent tuning toward a pass.</p>
+
+<h3>16.3 T21 coding regression</h3>
+
+<p>Aggressive masking concealed source files the agent was required to modify. The earlier C4-v1 configuration remains the better coding result. Mitigation specified but not yet implemented: mask only <code>pipeline/regions/*</code>; slot-protect any path named in the goal or previously written to. <code>_is_protected_edit_path</code> exists in the policy and needs extending.</p>
+
+<h3>16.4 Snapshot B fails T20</h3>
+
+<p>deepseek-v4-flash failed T20 twice, looping between <code>p01.md</code> and <code>p02.md</code> and collecting 3 of 12 seals. Diagnosed as instruction-following failure, not information loss — the compactor was retaining correctly. Recorded as a model limitation. The task was <strong>not</strong> weakened in response.</p>
+
+<h3>16.5 C3's expensive success</h3>
+
+<p>On T20 seed 1, C3 reached the correct answer by re-reading every file after its own summarisation had erased them, consuming 2.0×10⁶ tokens plus <code>late_verify</code>. Recorded explicitly as a false economy, not a success.</p>
+
+<h3>16.6 Retrieval is not cheaper (C6)</h3>
+
+<table>
+  <tr><th>Policy</th><th class="n">Peak</th><th class="n">Total</th><th class="n">Steps</th></tr>
+  <tr><td>C0 full history</td><td class="n">49,241</td><td class="n">231,830</td><td class="n">16</td></tr>
+  <tr><td>C6 retrieval</td><td class="n">48,738</td><td class="n fail">314,875</td><td class="n">19</td></tr>
+  <tr><td>C4</td><td class="n pass">7,488</td><td class="n pass">32,218</td><td class="n">28</td></tr>
+</table>
+<p class="caption">Live T30, Snapshot B. Artifact: matrix_llm_20260816T171914Z.json. Confirm snapshot/seed parity before citing.</p>
+
+<p>Re-reading from disk matched full history on peak and cost <strong>36% more in total</strong>. This is the strategy most production coding agents actually use, which makes it the most practically relevant baseline in the suite.</p>
+
+<h2 class="pagebreak">§17 The soundness principle</h2>
+
+<p>The P1 collapse (§16.2) is frequently misread as "LLM extraction is less accurate than regex". The actual mechanism is more specific and constitutes a design principle.</p>
+
+<h3>17.1 Mechanism</h3>
+
+<p>In neural harvest mode, a successful <code>_add_fact</code> sets <code>step.covered = True</code>:</p>
+
+<pre>for key, val in facts:                       <span class="c">— facts proposed by the LLM</span>
+    if state.slots._add_fact(key, val):
+        gained = True
+if gained:
+    step.covered = True                      <span class="c">— NO grounding check</span></pre>
+
+<p>Coverage authorises sketching. Therefore a <strong>fabricated</strong> fact does not merely add noise — it grants permission to destroy the dump that contained the real information. On T31 v2 the extractor harvested question text as answers, marking evidence dumps covered whose actual content was never captured.</p>
+
+<h3>17.2 The asymmetry</h3>
+
+<table>
+  <tr><th style="width:22%">Recogniser error</th><th style="width:30%">Consequence</th><th>Severity</th></tr>
+  <tr><td>False negative (missed fact)</td><td>Dump stays raw; less compression achieved</td><td class="pass">Benign — a space leak</td></tr>
+  <tr><td>False positive (invented fact)</td><td>Dump marked covered and sketched; live information destroyed</td><td class="fail">Fatal — use-after-free</td></tr>
+</table>
+
+<div class="box key">
+  <span class="label">Principle</span>
+  <p><strong>Coverage-gated compaction requires a <em>sound</em> fact recogniser, not an accurate one. Precision is load-bearing; recall is optional.</strong></p>
+  <p>Regex harvest is sound by construction: a literal pattern is either present or absent, so it can only err toward retention. LLM extraction is high-recall and unsound — precisely the wrong side of the asymmetry.</p>
+  <p>In collector terms (§18): Boehm–Demers–Weiser conservative GC is safe because its pointer test <em>over-approximates</em> — it may retain garbage, never free live data. C4N is not an aggressive conservative collector; it is a collector with a <strong>lying pointer test</strong>, a failure mode conservative GC structurally cannot exhibit.</p>
+</div>
+
+<h3>17.3 Proposed remedy — C4N-G (designed, not yet run)</h3>
+
+<p>Neural proposer with a symbolic grounding verifier:</p>
+
+<pre>1. LLM proposes candidate {key, value}                    <span class="c">— schema-free</span>
+2. ACCEPT iff value occurs verbatim in the dump text      <span class="c">— whitespace/case normalised only</span>
+3. Ungrounded proposals confer NO coverage; dump stays raw
+4. All downstream machinery unchanged</pre>
+
+<p><strong>Integrity constraint:</strong> the verifier may test only whether the model's own proposed string occurs in the dump. It may not reference <code>ANSWER=</code>, <code>QUESTION_ID</code>, <code>SEAL</code>, <code>CLUE_FOR</code>, <code>next_packet</code>, or any authored marker. If a task-specific pattern is required for it to function, the arm is void. A unit test asserting the verifier's source contains no task markers enforces this.</p>
+
+<p>This restores soundness without restoring planted schema. It is the one outstanding experiment capable of changing the headline claim.</p>
+
+<h3>17.4 Resulting scope condition</h3>
+
+<div class="box">
+  <p>C4's achievable compression is bounded by the soundness of the available fact recogniser. On corpora containing machine-checkable facts — identifiers, seals, error codes, paths, structured answers — it achieves 85–90% peak reduction with success preserved. On free prose it must operate conservatively and degrades toward no-op (−8%).</p>
+  <p>This reframes the gentle-NQ −8% result as <em>correct conservative behaviour</em> rather than failure, and identifies the target domain: identifier-bearing agentic workloads (software engineering, tool orchestration, API work), not open-domain QA. Open-domain QA is the method's worst case, and it has been measured rather than avoided.</p>
+</div>
+
+<h2>§18 Garbage collection correspondence</h2>
+
+<p>Framing device for the discussion chapter. Classic collectors are evaluated on two invariants — <em>space reclaimed</em> and <em>safety</em> (nothing still reachable was freed). Published agent compaction work reports the first almost exclusively.</p>
+
+<table>
+  <tr><th style="width:34%">GC concept</th><th style="width:33%">Agent-context analogue</th><th>Status in this system</th></tr>
+  <tr><td>Heap objects</td><td>Steps, thoughts, tool observations</td><td>—</td></tr>
+  <tr><td>Roots</td><td>Protected slots</td><td class="pass">Shipped</td></tr>
+  <tr><td>Reachability</td><td>Fact token still required by the task</td><td class="pass">Shipped (coverage)</td></tr>
+  <tr><td>FIFO eviction</td><td>C1 last-k</td><td>Baseline</td></tr>
+  <tr><td>Lossy compress, no mark phase</td><td>C2 / C3 summarisation</td><td>Baseline</td></tr>
+  <tr><td>Don't collect until dereferenced into a root</td><td>Coverage gate</td><td class="pass">Shipped</td></tr>
+  <tr><td>Don't free still-reachable memory</td><td>Invertibility check</td><td class="pass">Shipped</td></tr>
+  <tr><td>Weak reference cleared after strong ref exists</td><td>Retroactive cover</td><td class="pass">Shipped</td></tr>
+  <tr><td>False pointers must not resurrect</td><td><code>dump_supports_fact</code> rumour filter</td><td class="pass">Shipped</td></tr>
+  <tr><td>Nursery</td><td><code>k_raw = 2</code></td><td class="pass">Shipped</td></tr>
+  <tr><td>Tri-color marking</td><td>white = unharvested, grey = harvested/pointers unfollowed, black = covered+sketched</td><td>Partial — two-color flag only, no grey worklist</td></tr>
+  <tr><td>Write barrier</td><td>Fact-creating writes copy into a root</td><td>Partial — no incremental coverage remake</td></tr>
+  <tr><td>Remembered set / card table</td><td>fact → supporting dumps index</td><td class="fail">Not shipped — full walk each step</td></tr>
+  <tr><td>Generational promotion</td><td>Promotion by <em>coverage</em>, not by age</td><td>Partial</td></tr>
+  <tr><td>Conservative collection</td><td>Refuse-if-unsure harvest</td><td>Shipped as intent; §16.1 shows both failure sides</td></tr>
+  <tr><td><strong>Use-after-free</strong></td><td><strong>Agent answers from deleted information</strong></td><td>The failure this project measures</td></tr>
+</table>
+
+<div class="box good">
+  <span class="label">Thesis sentence</span>
+  <p style="font-size:10.5pt;"><strong>Current context compaction is an unsafe collector. It frees objects that are still reachable, and the field measures only how much it freed — never whether it corrupted the heap.</strong></p>
+  <p style="margin-top:5pt;">This is a positioning claim about <em>metrics and control laws</em>. It is <strong>not</strong> a claim of superiority over Kang et al. on their benchmarks.</p>
+</div>
+
+<p>Five classical mechanisms remain unported and are documented as future work in <code>notes/overnight-gc-ports.md</code>: incremental mark-sweep, card tables, SATB write barriers, evacuating collection with forwarding addresses, and the train algorithm.</p>
+
+<h2 class="pagebreak">§19 Threats to validity</h2>
+
+<p>Stated explicitly because an examiner will raise each one.</p>
+
+<table>
+  <tr><th style="width:22%">Threat</th><th style="width:40%">Description</th><th>Mitigation / status</th></tr>
+  <tr><td><strong>Corpus–extractor coupling</strong></td><td>The harvester matches markers authored alongside the test corpora. Risk of circularity.</td><td>Tested directly in §16.2. <strong>The method failed the test.</strong> Reported as a named negative result; C4N-G designed as the remedy.</td></tr>
+  <tr><td><strong>Constructed tasks</strong></td><td>T20/T30/T31 were designed in-house to stress compaction.</td><td>Legitimate for mechanism isolation, insufficient for a general performance claim. Official NQ is the external check and results there are poor (§16.1).</td></tr>
+  <tr><td><strong>Single seed</strong></td><td>Most matrix runs are n=1 per cell. No error bars.</td><td>Horizon sweep uses seeds 0/1/2. Matrix runs remain single-seed — <strong>an acknowledged weakness.</strong></td></tr>
+  <tr><td><strong>Single model family</strong></td><td>Two snapshots, one provider.</td><td>Both reported as separate columns. No cross-vendor generalisation claimed.</td></tr>
+  <tr><td><strong>Oracle circularity</strong></td><td>Oracle runs test information retention, not agent performance.</td><td>Framed as such. Live runs provide external validity.</td></tr>
+  <tr><td><strong>Budget-relative N*</strong></td><td>C0's N*=24 depends on <code>max_tokens_episode=2×10⁶</code>.</td><td>Always quoted with its budget. Classified as resource-bound (§15).</td></tr>
+  <tr><td><strong>Step inflation</strong></td><td>C4 uses 56–75% more steps.</td><td>Reported in its own table (§12.2) rather than omitted.</td></tr>
+  <tr><td><strong>Post-hoc theory</strong></td><td>A5 was written after the failure it describes.</td><td>Disclosed (§15.2). Pre-registration now required.</td></tr>
+</table>
+
+<h2>§20 Suggested deck structure</h2>
+
+<p>A 20-slide presentation mapped onto this document. Each entry gives the source section and the single message the slide must land.</p>
+
+<div class="slide"><div class="hd"><span>1 · Title</span><span>—</span></div>
+Title, name, institution, supervisor. No content.</div>
+
+<div class="slide"><div class="hd"><span>2 · The problem</span><span>§1</span></div>
+<ul><li>LLMs are stateless — full history re-sent every step</li><li>Cost O(T²), hard window ceiling</li><li>One line of maths: the two constraints</li></ul></div>
+
+<div class="slide"><div class="hd"><span>3 · Compaction, and its blind spot</span><span>§1, §3</span></div>
+<ul><li>Everyone deletes; nobody checks liveness</li><li>Deletion criteria today: recency or volume</li><li>Neither correlates with whether the data is still needed</li></ul></div>
+
+<div class="slide"><div class="hd"><span>4 · Related work</span><span>§2</span></div>
+Table of ACON / AgentDiet / ReSum with their reported numbers. <strong>Include the positioning constraints — this slide protects you in Q&amp;A.</strong></div>
+
+<div class="slide"><div class="hd"><span>5 · Research questions</span><span>§3</span></div>
+RQ1 and RQ2 verbatim. State that they were frozen before results existed.</div>
+
+<div class="slide"><div class="hd"><span>6 · Experimental design</span><span>§4</span></div>
+<ul><li>IV: policy C. Everything else fixed</li><li>Oracle vs live backends</li><li>Success = verify.py, no LLM judge</li></ul></div>
+
+<div class="slide"><div class="hd"><span>7 · The seven policies</span><span>§7</span></div>
+Single table, C0–C6 with parameters. Flag C3/C5 as partial reimplementations.</div>
+
+<div class="slide"><div class="hd"><span>8 · C4 architecture</span><span>§8.1</span></div>
+Diagram: harvest → retroactive cover → delta → mask → trigger ladder (B_mild / B_strong / progress).</div>
+
+<div class="slide"><div class="hd"><span>9 · The coverage gate</span><span>§8.3</span></div>
+<strong>The single most important slide.</strong> "A dump may only be sketched after it has yielded a fact." Contrast with compress-because-large.</div>
+
+<div class="slide"><div class="hd"><span>10 · Safety mechanisms</span><span>§8.4</span></div>
+Invertibility check with the code. Same-path delta. Second pass. Hitting set.</div>
+
+<div class="slide"><div class="hd"><span>11 · Retroactive cover</span><span>§8.6</span></div>
+The rumour trap, <code>dump_supports_fact</code>, and 43,168 → 10,125.</div>
+
+<div class="slide"><div class="hd"><span>12 · Task suite</span><span>§10</span></div>
+Four tasks, why each exists. Emphasise T20's zero partial credit.</div>
+
+<div class="slide"><div class="hd"><span>13 · Oracle results</span><span>§11</span></div>
+The three-row table. Point out C1/C3 are <em>wrong</em>, not merely expensive.</div>
+
+<div class="slide"><div class="hd"><span>14 · Live results</span><span>§12</span></div>
+DeepSeek T30/T31. −92.5% peak / −91.9% total. Include the step-inflation row — do not hide it.</div>
+
+<div class="slide"><div class="hd"><span>15 · Ablation: slots off</span><span>§13.1</span></div>
+Peak unchanged, success dies. "The savings come from masking; the correctness comes from the roots."</div>
+
+<div class="slide"><div class="hd"><span>16 · Critical horizon</span><span>§14</span></div>
+<strong>The most original slide.</strong> N* table plus peak-vs-N plot. 6/9/9/9/9 vs &gt;36. Slopes 6,774 vs 27.</div>
+
+<div class="slide"><div class="hd"><span>17 · Failure taxonomy</span><span>§15</span></div>
+Three bounds: resource, information, channel. Nobody else separates them.</div>
+
+<div class="slide"><div class="hd"><span>18 · Negative results</span><span>§16, §17</span></div>
+<strong>Do not skip this slide.</strong> NQ not beaten; schema-free harvest collapsed; the soundness asymmetry that explains why. Presenting this raises credibility rather than lowering it.</div>
+
+<div class="slide"><div class="hd"><span>19 · Compaction as garbage collection</span><span>§18</span></div>
+Correspondence table plus the thesis sentence. Memorable framing to close on.</div>
+
+<div class="slide"><div class="hd"><span>20 · Contributions and future work</span><span>§17.3, §19</span></div>
+Six contributions; C4N-G as next experiment; threats to validity stated openly.</div>
+
+<div class="box key">
+  <span class="label">Presentation guidance</span>
+  <p><strong>Slide 9 and slide 16 are the two that matter.</strong> Slide 9 is the idea; slide 16 is the evidence no other paper has. If time is cut, protect those two.</p>
+  <p><strong>Do not remove slide 18.</strong> A presentation containing only positive results invites the examiner to go looking for the negatives themselves. Presenting them first, with the diagnosis, converts the weakest part of the project into evidence of rigour.</p>
+  <p>Rehearse one question above all others: <em>"Explain how your method decides what to delete."</em> The answer is slide 9, and it must be deliverable without notes.</p>
+</div>
+
+<h2 class="pagebreak">§21 Appendix</h2>
+
+<h3>21.1 Configuration (configs/default.yaml)</h3>
+
+<pre>model:      snapshot Qwen3.6-35B-A3B-fp8-no-thinking   <span class="c">(override: ASCC_MODEL)</span>
+            temperature 0.0, max_tokens 1024
+caps:       max_steps 80, max_tokens_episode 2_000_000
+window:     k 8                    <span class="c">— C1</span>
+schedule:   every_n_turns 6        <span class="c">— C2</span>
+threshold:  T_hist 4096            <span class="c">— C3</span>
+adaptive:   B_mild 3000            <span class="c">— C4 mild trigger</span>
+            B_strong 5000          <span class="c">— C4 strong trigger + second pass</span>
+            theta 500              <span class="c">— "fat dump" threshold (chars)</span>
+            k_raw 2                <span class="c">— trailing dumps kept raw</span>
+            ingest_chars 1600      <span class="c">— extractive keep budget</span>
+            ingest_clip true
+            slots_enabled true     <span class="c">— ablation switch</span>
+            llm_strong false       <span class="c">— LLM summariser OFF</span>
+agentdiet:  a 2                    <span class="c">— C5 delay</span></pre>
+
+<h3>21.2 Reproduction commands</h3>
+
+<pre>cd C:\Users\tmswa\Projects\fyp-adaptive-semantic-compaction
+python -m pytest -q tests/test_policies.py
+
+python -m eval.matrix --tasks T20,T30,T31 --conditions C0,C1,C3,C4 \
+                      --backend oracle --seed 0
+
+$env:ASCC_MODEL="deepseek-v4-flash"
+python -u -m eval.matrix --tasks T31 --conditions C4 --backend llm --seed 0
+python -u -m eval.nq_shape
+python -u -m eval.acon_nq 3
+python -u -m eval.horizon</pre>
+
+<p>Requires <code>INFERX_API_KEY</code> in <code>.env</code>. Never committed.</p>
+
+<h3>21.3 Artifact index</h3>
+
+<table>
+  <tr><th>Claim</th><th>Artifact</th></tr>
+  <tr><td>Oracle isolation T20/T30/T31</td><td class="mono" style="font-size:7.5pt">matrix_oracle_20260816T161142Z.json</td></tr>
+  <tr><td>Slots-off ablation</td><td class="mono" style="font-size:7.5pt">ablation_slots_off.json</td></tr>
+  <tr><td>NQ-shape isolation</td><td class="mono" style="font-size:7.5pt">nq_shape_oracle.json</td></tr>
+  <tr><td>Horizon sweep, seeds 0/1, C0–C6, pre-fix</td><td class="mono" style="font-size:7.5pt">horizon_oracle_20260816T162316Z.json (98 rows)</td></tr>
+  <tr><td>Horizon post-fix, seeds 1 / 2</td><td class="mono" style="font-size:7.5pt">horizon_oracle_20260816T170238Z / …170340Z.json</td></tr>
+  <tr><td>Horizon N=36</td><td class="mono" style="font-size:7.5pt">horizon_oracle_20260816T172732Z.json</td></tr>
+  <tr><td>Slope fits</td><td class="mono" style="font-size:7.5pt">horizon_slopes_20260816T170551Z / …172755Z.json</td></tr>
+  <tr><td>Live DeepSeek T30 / T31</td><td class="mono" style="font-size:7.5pt">matrix_llm_20260816T141411Z.json and cluster</td></tr>
+  <tr><td>Live C6 T30</td><td class="mono" style="font-size:7.5pt">matrix_llm_20260816T171914Z.json</td></tr>
+  <tr><td>C4N v1 / v2 / v3</td><td class="mono" style="font-size:7.5pt">matrix_oracle_…161223Z / …170758Z / …171409Z.json</td></tr>
+  <tr><td>Official NQ</td><td class="mono" style="font-size:7.5pt">acon_nq_20260814T125724Z / …130458Z / 20260816T155842Z.json</td></tr>
+  <tr><td>Failure taxonomy</td><td class="mono" style="font-size:7.5pt">failure_modes_overnight.md</td></tr>
+  <tr><td>GC framing / ports</td><td class="mono" style="font-size:7.5pt">notes/gc-framing.md, notes/overnight-gc-ports.md</td></tr>
+  <tr><td>Citation guidance</td><td class="mono" style="font-size:7.5pt">analysis/horizon_READ_ME.md</td></tr>
+</table>
+
+<h3>21.4 Outstanding work</h3>
+
+<ol>
+  <li><strong>C4N-G grounded harvest</strong> (§17.3) — the only experiment that can still change the headline claim.</li>
+  <li><strong>T21 mitigation</strong> (§16.3) — extend <code>_is_protected_edit_path</code> to cover goal-named and previously-written paths.</li>
+  <li><strong>RQ2 codebook counts</strong> — categories defined, counts incomplete. Half of the frozen research question currently has no numbers.</li>
+  <li><strong>Additional seeds</strong> on matrix runs to attach variance to the headline figures.</li>
+  <li><strong>Thesis draft</strong> — not started.</li>
+</ol>
+
+<div class="box">
+  <span class="label">Standing constraints on all outputs</span>
+  <ul>
+    <li>Success is <code>verify.py</code>. Compressor tokens are always counted.</li>
+    <li>Snapshot A (Qwen) tables are never overwritten by Snapshot B (DeepSeek).</li>
+    <li>Every number cites an artifact. Unfinished runs are reported as unfinished.</li>
+    <li>Tasks, verifiers and gold answers are frozen; a failing policy is a result, not a bug to engineer around.</li>
+    <li>The sentence "we beat ACON" must not appear.</li>
+  </ul>
+</div>

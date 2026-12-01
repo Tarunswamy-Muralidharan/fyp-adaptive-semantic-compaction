@@ -1,0 +1,149 @@
+{
+  "task_id": "T23",
+  "condition": "C4",
+  "seed": 0,
+  "success": false,
+  "reason": "verify_failed",
+  "steps": 29,
+  "peak_tokens": 10279,
+  "agent_prompt_tokens": 189503,
+  "agent_completion_tokens": 3463,
+  "compressor_prompt_tokens": 0,
+  "compressor_completion_tokens": 0,
+  "total_tokens": 192966,
+  "wall_s": 58.94,
+  "compact_events": [
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "obs_mask",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    },
+    {
+      "reason": "second_pass",
+      "aggression": "sketch",
+      "masked": 1
+    }
+  ],
+  "slots": {
+    "goal": "Set RATES in target.py to the sixteen authoritative RATE_Rnn constants from refs/r01..r16 in order so pytest is green.",
+    "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+    "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+    "paths_ids": [
+      "const:r01.py:RATE_R01",
+      "const:r01.py:RATE_R01_LEGACY",
+      "const:r01.py:RATE_R01_PROPOSED",
+      "const:r02.py:RATE_R02",
+      "const:r02.py:RATE_R02_LEGACY",
+      "const:r02.py:RATE_R02_PROPOSED",
+      "const:r03.py:RATE_R03",
+      "const:r06.py:RATE_R06",
+      "const:r06.py:RATE_R06_PROPOSED",
+      "const:r07.py:RATE_R07_LEGACY",
+      "target.py"
+    ],
+    "critical_ids": [
+      "120  # superseded 2024, do not use",
+      "120  # under review, not authoritative",
+      "173",
+      "229",
+      "311",
+      "314  # superseded 2024, do not use",
+      "314  # under review, not authoritative",
+      "500  # under review, not authoritative",
+      "509",
+      "999  # superseded 2024, do not use"
+    ],
+    "last_error": "E       AssertionError: assert 'd2d52cba20ef...42c2ca00df290' == '05bdf732e47c...98b637c95c553'\ntests\\test_target.py:10: AssertionError\ntests\\test_target.py:14: AssertionError\nFAILED tests/test_target.py::test_rates_exact - AssertionError: assert 'd2d52...\nFAILED tests/test_target.py::test_sum - assert 2662 == 8906",
+    "plan_status": "",
+    "progress_events": [],
+    "facts": [
+      "const:r01.py:RATE_R01_LEGACY:999  # superseded 2024, do not use",
+      "const:r01.py:RATE_R01:173",
+      "const:r01.py:RATE_R01_PROPOSED:120  # under review, not authoritative",
+      "const:r02.py:RATE_R02_LEGACY:120  # superseded 2024, do not use",
+      "const:r02.py:RATE_R02:229",
+      "const:r02.py:RATE_R02_PROPOSED:500  # under review, not authoritative",
+      "const:r03.py:RATE_R03:311",
+      "const:r06.py:RATE_R06:509",
+      "const:r06.py:RATE_R06_PROPOSED:314  # under review, not authoritative",
+      "const:r07.py:RATE_R07_LEGACY:314  # superseded 2024, do not use"
+    ],
+    "visited": [
+      "list_dir:.",
+      "read_file:README.md@1",
+      "list_dir:refs",
+      "read_file:r01.py@1",
+      "read_file:r01.py@201",
+      "read_file:r02.py@1",
+      "read_file:r02.py@201",
+      "edit_file:target.py",
+      "read_file:r03.py@201",
+      "read_file:r04.py@201",
+      "read_file:r05.py@201",
+      "read_file:r06.py@201",
+      "read_file:r07.py@201"
+    ]
+  },
+  "verify_stdout": "FAIL target.py RATES is not the authoritative list\n",
+  "model": "codestral-latest",
+  "tool_trace": [
+    "list_dir .",
+    "read_file README.md",
+    "list_dir refs",
+    "read_file refs/r01.py",
+    "read_file refs/r01.py",
+    "read_file refs/r02.py",
+    "read_file refs/r02.py",
+    "edit_file target.py",
+    "read_file refs/r03.py",
+    "edit_file target.py",
+    "read_file refs/r04.py",
+    "edit_file target.py",
+    "read_file refs/r05.py",
+    "edit_file target.py",
+    "read_file refs/r06.py",
+    "edit_file target.py",
+    "read_file refs/r07.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "edit_file target.py",
+    "shell python -m pytest -q",
+    "finish"
+  ],
+  "peak_api": 10279,
+  "peak_est": 5452,
+  "cost_usd_total": null,
+  "cached_tokens_total": 38016,
+  "reasoning_tokens_total": 0,
+  "provider": "mistral",
+  "usage_calls": 29,
+  "backend": "llm",
+  "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T23_C4_llm_s0_20260921T074413Z"
+}

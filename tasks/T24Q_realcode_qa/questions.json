@@ -1,0 +1,58 @@
+[
+ {
+  "id": "Q1",
+  "question": "The sandbox cuts off output that is too long. How many characters does it keep?",
+  "constant": "MAX_LENGTH_TRUNCATE_CONTENT",
+  "file": "src/local_python_executor.py",
+  "answer": "20000"
+ },
+ {
+  "id": "Q2",
+  "question": "How many operations is a script allowed to run before the sandbox stops it?",
+  "constant": "MAX_OPERATIONS",
+  "file": "src/local_python_executor.py",
+  "answer": "10000000"
+ },
+ {
+  "id": "Q3",
+  "question": "What is the default limit on how much output one run may produce?",
+  "constant": "DEFAULT_MAX_LEN_OUTPUT",
+  "file": "src/local_python_executor.py",
+  "answer": "50000"
+ },
+ {
+  "id": "Q4",
+  "question": "Which version of the cache format does the analysis code write?",
+  "constant": "CACHE_SCHEMA_VERSION",
+  "file": "src/analysis_utils.py",
+  "answer": "\"v2.2\""
+ },
+ {
+  "id": "Q5",
+  "question": "How many seconds does a command get before the environment times it out?",
+  "constant": "TIMEOUT_DURATION",
+  "file": "src/env.py",
+  "answer": "30"
+ },
+ {
+  "id": "Q6",
+  "question": "What value does the environment use for its ACTION_EXEC setting?",
+  "constant": "ACTION_EXEC",
+  "file": "src/env.py",
+  "answer": "\"action_is_effective\""
+ },
+ {
+  "id": "Q7",
+  "question": "Which model does the evaluation script use when none is chosen?",
+  "constant": "DEFAULT_MODEL",
+  "file": "src/eval_main.py",
+  "answer": "'gpt-4o-2024-05-13'"
+ },
+ {
+  "id": "Q8",
+  "question": "Where does the evaluation script write its results when no directory is given?",
+  "constant": "DEFAULT_RESULT_DIR",
+  "file": "src/eval_main.py",
+  "answer": "'./results'"
+ }
+]

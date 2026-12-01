@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the agent</title>
+<style>
+  :root{--ink:#14202b;--soft:#6b7885;--line:#e3e8ed;--bg:#fff;--panel:#f7f8fa;
+        --accent:#0f6f8f;--good:#177a4f;--warn:#b64e25;--amber:#9a6218}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font:15px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);
+       background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+
+  /* ---- top bar: kept deliberately bare ---------------------------------------------- */
+  .top{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line)}
+  .top .name{font-weight:650;font-size:15px}
+  .top .sp{flex:1}
+  select,button{font:inherit;border:1px solid var(--line);border-radius:9px;background:#fff;
+                color:var(--ink);padding:6px 11px}
+  button{cursor:pointer}
+  .lnk{font-size:12.5px;color:var(--accent);text-decoration:none;padding:5px 10px;
+       border:1px solid var(--line);border-radius:9px}
+  .lnk:hover{background:var(--panel)}
+  .tag{font-size:12px;color:var(--soft)}
+
+  /* ---- the size of the conversation, always visible --------------------------------- */
+  .meter{padding:7px 18px 9px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .meter .row{display:flex;align-items:baseline;gap:9px;font-size:12.5px;color:var(--soft)}
+  .meter b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+  .track{height:7px;border-radius:5px;background:#e7ecf0;margin-top:5px;overflow:hidden}
+  .fill{height:100%;background:var(--accent);width:0;transition:width .35s ease}
+  .fill.shrank{background:var(--good)}
+  .ctrl{display:none;align-items:center;gap:5px}
+  .ctrl.on{display:flex}
+  .cbtn{font:inherit;font-size:12.5px;padding:3px 9px;border:1px solid var(--line);
+        border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;line-height:1.5}
+  .cbtn:hover{background:#fff}
+  .cbtn:disabled{opacity:.4;cursor:default}
+  .paused .cbtn#play{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .cnt{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:86px;
+       text-align:right}
+
+  /* ---- the thread ------------------------------------------------------------------- */
+  .scroll{flex:1;overflow:auto;padding:22px 0 10px}
+  .thread{max-width:760px;margin:0 auto;padding:0 20px}
+  .turn{display:flex;gap:12px;margin-bottom:18px}
+  .av{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;
+      font-weight:700;color:#fff;background:#8e9aa5;margin-top:2px}
+  .av.you{background:#3d4b57}
+  .av.bot{background:var(--accent)}
+  .body{flex:1;min-width:0}
+  .who{font-size:12px;font-weight:700;color:var(--soft);margin-bottom:3px}
+  .bubble{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+          white-space:pre-wrap;font-size:14px}
+  .acts{border-left:2px solid var(--line);padding-left:14px;margin-left:2px}
+  .act{display:flex;gap:9px;align-items:baseline;padding:3px 0;font-size:13.5px;color:var(--soft)}
+  .act .dot{flex:0 0 7px;height:7px;border-radius:50%;background:#b9c4cd;margin-top:7px}
+  .act.save{color:var(--good)}
+  .act.save .dot{background:var(--good)}
+  .act.now{color:var(--ink)}
+  .act .val{font:13px/1.5 Consolas,"Courier New",monospace;background:#eef6f1;color:#0f5c3c;
+            border-radius:5px;padding:0 5px}
+
+  /* a compaction is an event in the conversation, not a footnote */
+  .cut{display:flex;align-items:center;gap:10px;margin:12px 0 12px -16px;padding-left:16px}
+  .cut .chip{font-size:12.5px;border-radius:20px;padding:4px 12px;border:1px solid;white-space:normal}
+  .cut.kept .chip{background:#eef8f2;border-color:#a8d5bd;color:var(--good)}
+  .cut.lost .chip{background:#fdf1ec;border-color:#e6b69c;color:var(--warn)}
+  .cut.sum .chip{background:#fdf4e7;border-color:#e3c48e;color:var(--amber)}
+  .cut .ln{flex:1;border-top:1px dashed #cfd8e0}
+
+  .final{border:1px solid #a8d5bd;background:#f2faf5;border-radius:12px;padding:13px 15px}
+  .final.no{border-color:#e6b69c;background:#fdf4f0}
+  .final h3{margin:0 0 7px;font-size:15px}
+  .qa{display:flex;gap:9px;font-size:13.5px;padding:2px 0;align-items:baseline}
+  .qa .qq{color:var(--soft);flex:1}
+  .qa .aa{font:13px/1.5 Consolas,"Courier New",monospace;font-weight:700}
+  .qa.right .aa{color:var(--good)}
+  .qa.wrong .aa{color:var(--warn)}
+  .foot{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;
+        color:var(--soft)}
+
+  /* ---- composer --------------------------------------------------------------------- */
+  .composer{border-top:1px solid var(--line);padding:12px 20px 16px;background:#fff}
+  .box{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:14px;
+       padding:10px 12px;display:flex;gap:10px;align-items:flex-end;
+       box-shadow:0 1px 3px rgba(20,32,43,.05)}
+  .box.hot{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,111,143,.1)}
+  .ta{flex:1;min-height:22px;max-height:150px;overflow:auto;font-size:14px;white-space:pre-wrap;
+      color:var(--ink);outline:none}
+  .ta.empty:before{content:"Press Ask to send the question to the agent";color:#9aa6b1}
+  .caret{display:inline-block;width:1.5px;height:15px;background:var(--accent);vertical-align:-2px;
+         animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .send{border-radius:10px;background:var(--accent);color:#fff;border-color:var(--accent);
+        font-weight:600;padding:7px 15px}
+  .send:disabled{opacity:.4;cursor:default}
+  .hint{max-width:760px;margin:7px auto 0;font-size:11.5px;color:var(--soft);text-align:center}
+  #jump{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:112px;
+        background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;
+        font-size:12.5px;color:var(--accent);box-shadow:0 2px 8px rgba(20,32,43,.12);z-index:5}
+  #jump:hover{background:var(--panel)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="name">Ask the agent</div>
+  <span class="tag" id="taskname"></span>
+  <div class="sp"></div>
+  <span class="tag">Rule for shrinking the conversation</span>
+  <select id="policy"></select>
+  <a class="lnk" href="/acon" target="_blank">Compare with ACON</a>
+  <a class="lnk" href="/patterns?task=T24Q" target="_blank">The patterns</a>
+  <a class="lnk" href="/detail" target="_blank">Technical view</a>
+</div>
+
+<div class="meter">
+  <div class="row"><span>Conversation the model is holding:</span>
+    <b id="sz">0</b><span>characters</span>
+    <span id="szhint"></span>
+    <span class="ctrl" id="ctrl" style="margin-left:auto">
+      <button class="cbtn" id="back" title="one step back (left arrow)">&#8249;</button>
+      <button class="cbtn" id="play" title="pause or resume (spacebar)">&#10073;&#10073;</button>
+      <button class="cbtn" id="fwd" title="one step forward (right arrow)">&#8250;</button>
+      <button class="cbtn" id="replay" title="play it again from the start">&#8635;</button>
+      <select class="cbtn" id="speed">
+        <option value="2400">slow</option>
+        <option value="1100" selected>normal</option>
+        <option value="450">fast</option>
+      </select>
+      <span class="cnt" id="cnt"></span>
+    </span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<div class="scroll" id="scroll"><div class="thread" id="thread"></div></div>
+<button id="jump" title="jump to the newest step">&#8595; newest</button>
+
+<div class="composer">
+  <div class="box" id="box">
+    <div class="ta empty" id="ta"></div>
+    <button class="send" id="send">Ask</button>
+  </div>
+  <div class="hint" id="hint">The question below is the real prompt this agent is given. Nothing on
+    this screen is pre-recorded. Spacebar pauses, arrow keys step.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TASK = 'T24Q';
+let META=null, QS=[], PROMPT='', frames=[], cursor=0, playing=false, runId=null,
+    phase='idle', maxChars=1, shrank=false;
+
+function esc(t){ return String(t).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* Follow the newest line only while the reader is already at the bottom. Scrolling up to re-read
+   an earlier step used to be yanked straight back down on the next poll. */
+let stick = true;
+function nearBottom(){
+  const el = $('scroll');
+  return el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+}
+window.addEventListener('DOMContentLoaded', ()=>{
+  $('scroll').addEventListener('scroll', ()=>{
+    stick = nearBottom();
+    $('jump').style.display = stick ? 'none' : 'block';
+  }, {passive:true});
+  $('jump').onclick = ()=>{ stick = true; $('jump').style.display='none';
+                            $('scroll').scrollTop = $('scroll').scrollHeight; };
+});
+
+async function boot(){
+  META = await (await fetch('/api/meta')).json();
+  const t = META.tasks.find(x=>x.id===TASK);
+  $('taskname').textContent = t ? t.name : TASK;
+  $('policy').innerHTML = META.policies.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  $('policy').onchange = ()=>{
+    const p = META.policies.find(x=>x.id===$('policy').value) || {};
+    $('send').disabled = !!p.needs_model;
+    $('hint').innerHTML = p.needs_model
+      ? `<b>${esc(p.name)}</b> compacts by calling a model, so it cannot be run on the free
+         runner &mdash; without a model it would delete the conversation and write nothing.
+         Its recorded numbers are on the <a href="/acon" target="_blank">Compare with ACON</a> page.`
+      : 'The question below is the real prompt this agent is given. Nothing on this screen is pre-recorded.';
+  };
+  QS = (await (await fetch('/api/questions?task='+TASK)).json()).questions || [];
+  PROMPT = ((await (await fetch('/api/prompt?task='+TASK)).json()).text || '').trim();
+  poll(); tick();
+}
+
+/* ---- typing the real prompt in, then sending it ------------------------------------- */
+function type(text, done){
+  phase='typing'; $('box').classList.add('hot'); $('ta').classList.remove('empty');
+  let i=0;
+  (function step(){
+    i = Math.min(text.length, i + 4);
+    $('ta').innerHTML = esc(text.slice(0,i)) + '<span class="caret"></span>';
+    $('ta').scrollTop = $('ta').scrollHeight;
+    if(i < text.length) setTimeout(step, 12); else { $('ta').textContent = text; done(); }
+  })();
+}
+
+async function ask(){
+  if(phase==='typing' || phase==='running') return;
+  frames=[]; cursor=0; runId=null; shrank=false; maxChars=1;
+  $('thread').innerHTML=''; $('send').disabled=true; lastSig='';
+  stick = true;
+  type(PROMPT, async ()=>{
+    render(true);                                   // the question lands in the thread
+    const r = await (await fetch('/api/start',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({task:TASK, policy:$('policy').value, mode:'scripted'})})).json();
+    if(r.error){ alert(r.error); phase='idle'; $('send').disabled=false; $('box').classList.remove('hot'); return; }
+    phase='running'; setPlaying(true); $('ta').textContent=PROMPT;
+  });
+}
+$('send').onclick = ask;
+
+/* The run finishes in about four seconds, far too fast to follow, so the thread is played back
+   one step at a time instead of jumping to the end. */
+let timer = null;
+function tick(){
+  const ms = parseInt(($('speed')||{}).value || '1100', 10);
+  timer = setTimeout(()=>{
+    if(playing && cursor < frames.length-1){ cursor++; render(); }
+    tick();
+  }, ms);
+}
+
+/* Pause anywhere. The run itself is already over by this point - what is playing back is the
+   recorded sequence of steps - so pausing, stepping and replaying cost nothing and change
+   nothing. Handy when somebody asks a question halfway through. */
+function setPlaying(v){
+  playing = v;
+  $('play').innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
+  document.body.classList.toggle('paused', !playing);
+}
+function step(d){
+  setPlaying(false);
+  cursor = Math.max(0, Math.min(frames.length-1, cursor + d));
+  render(true);
+}
+window.addEventListener('DOMContentLoaded', ()=>{
+  $('play').onclick = ()=> setPlaying(!playing);
+  $('back').onclick = ()=> step(-1);
+  $('fwd').onclick  = ()=> step(1);
+  $('replay').onclick = ()=>{ cursor = 0; setPlaying(true); stick = true; render(true); };
+  $('speed').onchange = ()=>{ clearTimeout(timer); tick(); };
+  document.addEventListener('keydown', e=>{
+    if(!frames.length) return;
+    if(e.key === ' '){ e.preventDefault(); setPlaying(!playing); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); }
+    else if(e.key === 'ArrowRight'){ e.preventDefault(); step(1); }
+  });
+});
+
+function answersNow(){
+  const f = frames[cursor]; const held={};
+  (f ? f.facts : []).forEach(x=>{ const b=String(x).split(':');
+    if(b[0]==='const' && b.length>3) held[b[2]] = b.slice(3).join(':'); });
+  return held;
+}
+
+/* Display items, not raw steps. Three things make the raw list unreadable on a clean screen:
+   the reading lines repeat a sentence every time, the policy saves constants nobody asked about
+   (so "BASE_BUILTIN_MODULES = [" turns up as if it were an answer), and deletions arrive in long
+   identical runs. So: shorten, filter to the eight asked-about values, and merge runs of
+   deletions into one line with a count. Nothing is hidden - the technical view has every step. */
+const ASKED = () => new Set(QS.map(q=>q.constant));
+
+function items(shown){
+  const out = [];
+  for(let i=0;i<shown.length;i++){
+    const f = shown[i];
+    const isDel = /^Deleted/.test(f.say);
+    if(isDel){
+      let j = i, n = 0, kept = true;
+      while(j<shown.length && /^Deleted/.test(shown[j].say)){
+        n++; if(shown[j].kind==='drop') kept = false; j++;
+      }
+      out.push({t:'cut', kept, text: kept
+        ? `Removed ${n} page${n>1?'s':''} of file text from the conversation. ${n>1?'Their':'Its'}
+           values were copied into the notes first, so nothing was lost.`
+        : `Removed ${n} page${n>1?'s':''} of file text from the conversation. Nothing was kept from
+           ${n>1?'them':'it'}.`});
+      i = j-1; continue;
+    }
+    if(f.kind==='sum'){ out.push({t:'cut', sum:true, text:f.say}); continue; }
+    // A page with nothing the rule recognised is never freed by the certificate; it ages out of
+    // the last 8 pages the model is shown, unchecked. Say so, in the loss colour.
+    if(f.kind==='age'){ out.push({t:'cut', kept:false, text:f.say}); continue; }
+    if(f.kind==='keep' && /^Copied out/.test(f.say)){
+      const asked = (f.new_facts||[]).filter(x=>ASKED().has(String(x).split(' = ')[0].trim()));
+      if(asked.length) out.push({t:'save', text:'Found an answer', val:asked[0]});
+      else out.push({t:'act', text:'Copied the values on that page into the notes'});
+      continue;
+    }
+    const m = /reading (\S+), lines (\d+)-(\d+)/.exec(f.say);
+    if(m){ out.push({t:'act', text:`Read ${m[1]}, lines ${m[2]}-${m[3]}`}); continue; }
+    if(/^Wrote the answers out/.test(f.say)){ continue; }   // the card below says this
+    out.push({t:'act', text:f.say.replace(' Those lines now sit in the prompt.','')});
+  }
+  return out;
+}
+
+function rowFor(it, isLast){
+  if(it.t==='cut'){
+    return `<div class="cut ${it.sum?'sum':(it.kept?'kept':'lost')}"><span class="ln"></span>
+      <span class="chip">${esc(it.text)}</span><span class="ln"></span></div>`;
+  }
+  if(it.t==='save'){
+    return `<div class="act save${isLast?' now':''}"><span class="dot"></span>
+      <span>${esc(it.text)} &mdash; <span class="val">${esc(it.val)}</span> saved to notes</span></div>`;
+  }
+  return `<div class="act${isLast?' now':''}"><span class="dot"></span><span>${esc(it.text)}</span></div>`;
+}
+
+function finalCard(res){
+  const held = answersNow();
+  const rows = QS.map(q=>{
+    const a = held[q.constant];
+    const right = a !== undefined && String(a).replace(/^['"]|['"]$/g,'') === String(q.answer).replace(/^['"]|['"]$/g,'');
+    return `<div class="qa ${a===undefined?'wrong':(right?'right':'wrong')}">
+      <span class="qq">${esc(q.id)}. ${esc(q.question)}</span>
+      <span class="aa">${a===undefined?'no answer':esc(a)}</span></div>`;
+  }).join('');
+  return `<div class="turn"><div class="av bot">AI</div><div class="body">
+    <div class="who">Agent</div>
+    <div class="final ${res.success?'':'no'}">
+      <h3>${res.success?'All eight answered correctly.':'It could not answer all eight.'}</h3>
+      ${rows}
+      <div class="foot">Biggest the conversation ever got: <b>${(res.peak||0).toLocaleString()}
+        tokens</b> &middot; ${res.steps} steps</div>
+    </div></div></div>`;
+}
+
+let lastRes = null;
+let lastSig = '';
+function render(force){
+  const sig = [phase, cursor, frames.length, runId, playing,
+               lastRes ? lastRes.success : 'x'].join('|');
+  if(!force && sig === lastSig) return;
+  lastSig = sig;
+  let h = '';
+  if(phase === 'idle'){        // a fresh screen until somebody asks, like any chat app
+    stick = true; $('jump').style.display = 'none';
+    $('thread').innerHTML = `<div class="turn"><div class="av bot">AI</div><div class="body">
+      <div class="who">Agent</div><div class="bubble">Ready. Press <b>Ask</b> and I will be given
+      the eight questions, read the four source files, and answer. Watch the bar above: that is how
+      much of the conversation I am still carrying.</div></div></div>`;
+    return;
+  }
+  {
+    h += `<div class="turn"><div class="av you">YOU</div><div class="body">
+          <div class="who">The question given to the agent</div>
+          <div class="bubble">${esc(PROMPT)}</div></div></div>`;
+  }
+  const shown = frames.slice(0, cursor+1);
+  if(shown.length){
+    h += `<div class="turn"><div class="av bot">AI</div><div class="body">
+          <div class="who">Agent &mdash; working</div><div class="acts">`
+      + (()=>{ const L = items(shown); return L.map((it,i)=>rowFor(it, i===L.length-1)).join(''); })()
+      + `</div></div></div>`;
+  }
+  const atEnd = frames.length && cursor >= frames.length-1;
+  if(lastRes && atEnd) h += finalCard(lastRes);
+  const keep = $('scroll').scrollTop;
+  $('thread').innerHTML = h;
+  $('scroll').scrollTop = stick ? $('scroll').scrollHeight : keep;
+
+  $('ctrl').classList.toggle('on', frames.length > 0);
+  $('cnt').textContent = frames.length ? `step ${cursor+1} of ${frames.length}` : '';
+  $('back').disabled = cursor <= 0;
+  $('fwd').disabled = cursor >= frames.length - 1;
+
+  const f = frames[cursor];
+  if(f){
+    maxChars = Math.max(maxChars, f.chars);
+    const prev = cursor ? frames[cursor-1].chars : 0;
+    if(f.chars < prev) shrank = true;
+    $('sz').textContent = f.chars.toLocaleString();
+    $('fill').style.width = Math.max(2, 100*f.chars/maxChars) + '%';
+    $('fill').className = 'fill' + (f.chars < prev ? ' shrank' : '');
+    $('szhint').textContent = f.chars < prev
+      ? 'just shrank: ' + (prev-f.chars).toLocaleString() + ' characters removed' : '';
+  }
+}
+
+async function poll(){
+  try{
+    const s = await (await fetch('/api/status')).json();
+    if(s.run !== runId && s.run){ runId = s.run; cursor = 0; }
+    frames = s.frames || [];
+    lastRes = s.result || null;
+    // the RUN being over is what re-enables Ask; the replay may still be paused halfway
+    if(!s.running && s.done && phase==='running'){
+      phase='done'; $('send').disabled=false; $('box').classList.remove('hot');
+      $('send').textContent='Ask again';
+      if(cursor >= frames.length-1) setPlaying(false);
+    }
+    render();
+  }catch(e){}
+  setTimeout(poll, 900);
+}
+boot();
+</script>
+</body>
+</html>

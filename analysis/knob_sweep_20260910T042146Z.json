@@ -1,0 +1,123 @@
+{
+  "arms": {
+    "A0_baseline": {
+      "k_raw": 2,
+      "ingest_chars": 1600
+    },
+    "K4_window4": {
+      "k_raw": 2,
+      "win_k": 4
+    },
+    "K2_window2": {
+      "k_raw": 2,
+      "win_k": 2
+    },
+    "K1_window1": {
+      "k_raw": 2,
+      "win_k": 1
+    },
+    "A1_kraw1": {
+      "k_raw": 1,
+      "ingest_chars": 1600
+    },
+    "A2_kraw0": {
+      "k_raw": 0,
+      "ingest_chars": 1600
+    },
+    "A3_ingest800": {
+      "k_raw": 2,
+      "ingest_chars": 800
+    },
+    "A4_ingest400": {
+      "k_raw": 2,
+      "ingest_chars": 400
+    },
+    "A5_ingest200": {
+      "k_raw": 2,
+      "ingest_chars": 200
+    },
+    "A6_kraw0_ingest400": {
+      "k_raw": 0,
+      "ingest_chars": 400
+    },
+    "A7_kraw0_ingest200": {
+      "k_raw": 0,
+      "ingest_chars": 200
+    },
+    "A8_kraw0_visited": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true
+    },
+    "A9_visited_extract": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true,
+      "last_extract_chars": 400
+    },
+    "B1_graded_2k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        2000,
+        800,
+        300
+      ]
+    },
+    "B2_graded_1k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        1000,
+        400
+      ]
+    },
+    "B4_graded_plain": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        1000,
+        400
+      ],
+      "plain_extract": true
+    },
+    "B3_graded_4k": {
+      "k_raw": 0,
+      "visited_set": true,
+      "recency_extract": [
+        4000,
+        1500,
+        600
+      ]
+    },
+    "A10_hint": {
+      "k_raw": 0,
+      "ingest_chars": 1600,
+      "visited_set": true,
+      "last_extract_chars": 400,
+      "pointer_hint": true
+    }
+  },
+  "rows": [
+    {
+      "task": "T30",
+      "arm": "B2_graded_1k",
+      "backend": "llm",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "overrides": {
+        "k_raw": 0,
+        "visited_set": true,
+        "recency_extract": [
+          1000,
+          400
+        ]
+      },
+      "success": false,
+      "peak_tokens": 2012,
+      "total_tokens": 15507,
+      "steps": 8,
+      "reason": "llm_error:RuntimeError:provider returned no choices: {\"id\":\"gen-1789014090-VIIhTIHl15hg9AKibwUB\",\"choices\":null,\"created\":null,\"model\":null,\"object\":null,\"moderation\":null,\"service_tier\":null,\"system_fingerprint\":null,\"usage\":null,\"error\":{\"message\":\"Upstream error from Nvidia: Service temporarily overloaded\",\"code\":502,\"metadata\":{\"error_type\":\"provider_unavailable\"}}}",
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T30_C4_llm_s0_20260910T041904Z"
+    }
+  ]
+}

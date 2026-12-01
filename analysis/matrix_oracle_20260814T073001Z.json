@@ -1,0 +1,281 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 84114,
+    "agent_prompt_tokens": 710945,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 710945,
+    "wall_s": 0.22,
+    "compact_events": [],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p02.md:9R4M",
+        "p03.md:3H8P",
+        "p04.md:L6VN",
+        "p05.md:2WQX",
+        "p06.md:8TDM",
+        "p07.md:4YCB",
+        "p08.md:P9KF",
+        "p09.md:5JHR",
+        "p10.md:1ZNA",
+        "p11.md:6UQE",
+        "p12.md:M3GS"
+      ]
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C0_oracle_s0_20260814T073000Z"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C1",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 22,
+    "peak_tokens": 44017,
+    "agent_prompt_tokens": 516752,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 516752,
+    "wall_s": 0.22,
+    "compact_events": [],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p02.md:9R4M",
+        "p03.md:3H8P",
+        "p04.md:L6VN",
+        "p05.md:2WQX",
+        "p06.md:8TDM",
+        "p07.md:4YCB",
+        "p08.md:P9KF",
+        "p09.md:5JHR",
+        "p10.md:1ZNA",
+        "p11.md:6UQE",
+        "p12.md:M3GS"
+      ]
+    },
+    "verify_stdout": "FAIL ticket '4YCBP9KF5JHR1ZNA6UQEM3GS' != '7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS'\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C1_oracle_s0_20260814T073000Z"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 12899,
+    "agent_prompt_tokens": 175705,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 175705,
+    "wall_s": 0.29,
+    "compact_events": [
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      },
+      {
+        "reason": "obs_mask",
+        "aggression": "extractive",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p02.md:9R4M",
+        "p03.md:3H8P",
+        "p04.md:L6VN",
+        "p05.md:2WQX",
+        "p06.md:8TDM",
+        "p07.md:4YCB",
+        "p08.md:P9KF",
+        "p09.md:5JHR",
+        "p10.md:1ZNA",
+        "p11.md:6UQE",
+        "p12.md:M3GS"
+      ]
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_oracle_s0_20260814T073000Z"
+  }
+]

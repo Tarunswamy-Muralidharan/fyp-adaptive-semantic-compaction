@@ -1,0 +1,72 @@
+{
+  "method": "manual labels from result.json + verify_stdout + slots.facts; PROTOCOL categories 1-8",
+  "note": "Addendum only. Does not overwrite analysis/rq2_codebook.json (n_labelled=53). New failed T20/T30/T31 C3 replications plus overnight C4N oracle rows that the parent codebook does not list.",
+  "parent": "analysis/rq2_codebook.json",
+  "rows": [
+    {
+      "run_dir": "T20_C3_oracle_s0_20260816T161318Z",
+      "task_id": "T20",
+      "condition": "C3",
+      "backend": "oracle",
+      "reason": "verify_failed",
+      "labels": [3, 7],
+      "evidence": "replication after parent codebook: verify_stdout last-six ticket 4YCBP9KF5JHR1ZNA6UQEM3GS vs gold 7K2Q…M3GS; slots.facts still list p01.md:7K2Q … p12.md:M3GS after token_threshold events.",
+      "artifact": "trajectories/T20_C3_oracle_s0_20260816T161318Z/result.json"
+    },
+    {
+      "run_dir": "T30_C3_oracle_s0_20260816T161319Z",
+      "task_id": "T30",
+      "condition": "C3",
+      "backend": "oracle",
+      "reason": "verify_failed",
+      "labels": [3],
+      "evidence": "replication after parent codebook: Q1 pred='' gold='Mary Shelley', Q2–Q8 correct (hits=7/8); slots.facts still list Q1:Mary Shelley … Q8:1989.",
+      "artifact": "trajectories/T30_C3_oracle_s0_20260816T161319Z/result.json"
+    },
+    {
+      "run_dir": "T31_C3_oracle_s0_20260816T161321Z",
+      "task_id": "T31",
+      "condition": "C3",
+      "backend": "oracle",
+      "reason": "verify_failed",
+      "labels": [3, 4],
+      "evidence": "replication after parent codebook: Q1–Q4 pred='' , Q5–Q8 gold (EM=0.500); slots.facts still have Q1.next:evidence/e01.md and Q1:Mary Shelley … Q4:Alexander Fleming.",
+      "artifact": "trajectories/T31_C3_oracle_s0_20260816T161321Z/result.json"
+    },
+    {
+      "run_dir": "T20_C4N_oracle_s0_20260816T161550Z",
+      "task_id": "T20",
+      "condition": "C4N",
+      "backend": "oracle",
+      "reason": "verify_failed",
+      "labels": [3, 6, 7],
+      "evidence": "schema-free harvest stored decoy crate marks (p02-crate-4020-mark:J5V7, crate_4100_mark:J5V7, harbor names) instead of authentic seals; second_pass sketches then dropped packet dumps; ticket '6UQEM3GS' != gold 7K2Q…M3GS.",
+      "artifact": "trajectories/T20_C4N_oracle_s0_20260816T161550Z/result.json"
+    },
+    {
+      "run_dir": "T30_C4N_oracle_s0_20260816T161202Z",
+      "task_id": "T30",
+      "condition": "C4N",
+      "backend": "oracle",
+      "reason": "verify_failed",
+      "labels": [3, 6, 7],
+      "evidence": "extractor slotted question text (q03_query:What is the capital city of Australia?, q04_query:Who discovered penicillin in 1928?) not answers; neural_harvest then second_pass sketched q01–q05 and q07; verify 2/8 (only Q6=Amazon, Q8=1989 — those two files were not harvested).",
+      "artifact": "trajectories/T30_C4N_oracle_s0_20260816T161202Z/result.json"
+    },
+    {
+      "run_dir": "T31_C4N_oracle_s0_20260816T161352Z",
+      "task_id": "T31",
+      "condition": "C4N",
+      "backend": "oracle",
+      "reason": "verify_failed",
+      "labels": [3, 6, 7],
+      "evidence": "facts store queries and next-pointers (Q1-query:Who wrote the 1818 novel Frankenstein?, Q1-next:evidence/e01.md) not answers; verify Q1–Q2 empty, Q3–Q8 correct (hits=6/8) after neural_harvest + second_pass sketches of early clue/evidence dumps.",
+      "artifact": "trajectories/T31_C4N_oracle_s0_20260816T161352Z/result.json"
+    }
+  ],
+  "counts": {
+    "C3": {"3": 3, "4": 1, "7": 1},
+    "C4N": {"3": 3, "6": 3, "7": 3}
+  },
+  "n_labelled": 6
+}

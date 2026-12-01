@@ -1,0 +1,54 @@
+[
+  {
+    "task_id": "T22",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 16,
+    "peak_tokens": 26943,
+    "agent_prompt_tokens": 210898,
+    "agent_completion_tokens": 860,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 211758,
+    "wall_s": 26.27,
+    "compact_events": [],
+    "slots": {
+      "goal": "Set RATES in target.py to the eight authoritative RATE_Rnn constants from refs/r01..r08 in order so pytest is green.",
+      "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "target.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "..                                                                       [100%]\n2 passed in 0.56s\n\n",
+    "model": "codestral-latest",
+    "tool_trace": [
+      "list_dir .",
+      "read_file README.md",
+      "read_file tests/test_target.py",
+      "list_dir refs",
+      "read_file refs/r01.py",
+      "read_file refs/r02.py",
+      "read_file refs/r03.py",
+      "read_file refs/r04.py",
+      "read_file refs/r05.py",
+      "read_file refs/r06.py",
+      "read_file refs/r07.py",
+      "read_file refs/r08.py",
+      "read_file target.py",
+      "edit_file target.py",
+      "shell python -m pytest -q",
+      "finish"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T22_C0_llm_s0_20260915T042257Z"
+  }
+]

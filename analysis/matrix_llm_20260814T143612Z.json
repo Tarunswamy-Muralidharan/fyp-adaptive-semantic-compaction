@@ -1,0 +1,43 @@
+[
+  {
+    "task_id": "T20",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "llm_error:InternalServerError:service failure CommonError(\"QHttpCallClient::Error take 23009 ms reuse 3 in sending: false/false/connection closed before message completed\")",
+    "steps": 2,
+    "peak_tokens": 6720,
+    "agent_prompt_tokens": 2990,
+    "agent_completion_tokens": 157,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3147,
+    "wall_s": 305.52,
+    "compact_events": [],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "p01.md"
+      ],
+      "critical_ids": [
+        "7K2Q"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q"
+      ]
+    },
+    "verify_stdout": "",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "tool_trace": [
+      "read_file brief/start.md",
+      "read_file packets/p01.md"
+    ],
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T20_C4_llm_s0_20260814T143104Z"
+  }
+]

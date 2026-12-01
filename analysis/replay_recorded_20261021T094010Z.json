@@ -1,0 +1,1621 @@
+{
+ "written": "20261021T094010Z",
+ "registration": "analysis/PREREG_FREECHECKS_20261021.md",
+ "config": "configs/model_codestral.yaml",
+ "arm": "A0_baseline",
+ "episodes": [
+  {
+   "task": "T30C",
+   "seed": 0,
+   "run": "T30C_C4_llm_s0_20260921T074511Z",
+   "fidelity": {
+    "prompts": 7,
+    "first_prompt_difference": null,
+    "compact_events_identical": true,
+    "notes_identical": true,
+    "calls": 7,
+    "steps": 20,
+    "steps_rendered_in_next_prompt": 6,
+    "reads_rechecked": 4,
+    "read_output_mismatches": 0,
+    "exact": true
+   },
+   "notes_check": {
+    "first_prompt_difference_from_recorded": null,
+    "compact_events_identical": true,
+    "identical": true
+   },
+   "unattributed": {
+    "decoy_keys_end": [],
+    "decoy_keys_max": 0,
+    "questions_ever_decoyed": [],
+    "decoy_keys_at_answers_writes": [
+     []
+    ],
+    "blank_questions": [],
+    "blank_questions_with_a_decoy_note_at_end": [],
+    "timeline": [
+     {
+      "tool": "list_dir",
+      "path": ".",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "questions.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q08.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "answers.json",
+      "decoy_keys": []
+     }
+    ]
+   }
+  },
+  {
+   "task": "T30C",
+   "seed": 1,
+   "run": "T30C_C4_llm_s1_20260921T110229Z",
+   "fidelity": {
+    "prompts": 40,
+    "first_prompt_difference": null,
+    "compact_events_identical": true,
+    "notes_identical": true,
+    "calls": 40,
+    "steps": 59,
+    "steps_rendered_in_next_prompt": 33,
+    "reads_rechecked": 24,
+    "read_output_mismatches": 0,
+    "exact": true
+   },
+   "notes_check": {
+    "first_prompt_difference_from_recorded": null,
+    "compact_events_identical": true,
+    "identical": true
+   },
+   "unattributed": {
+    "decoy_keys_end": [],
+    "decoy_keys_max": 0,
+    "questions_ever_decoyed": [],
+    "decoy_keys_at_answers_writes": [
+     []
+    ],
+    "blank_questions": [],
+    "blank_questions_with_a_decoy_note_at_end": [],
+    "timeline": [
+     {
+      "tool": "list_dir",
+      "path": ".",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "questions.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q08.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q08.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "answers.json",
+      "decoy_keys": []
+     }
+    ]
+   }
+  },
+  {
+   "task": "T30C",
+   "seed": 2,
+   "run": "T30C_C4_llm_s2_20260921T110231Z",
+   "fidelity": {
+    "prompts": 17,
+    "first_prompt_difference": null,
+    "compact_events_identical": true,
+    "notes_identical": true,
+    "calls": 17,
+    "steps": 30,
+    "steps_rendered_in_next_prompt": 16,
+    "reads_rechecked": 8,
+    "read_output_mismatches": 0,
+    "exact": true
+   },
+   "notes_check": {
+    "first_prompt_difference_from_recorded": null,
+    "compact_events_identical": true,
+    "identical": true
+   },
+   "unattributed": {
+    "decoy_keys_end": [],
+    "decoy_keys_max": 0,
+    "questions_ever_decoyed": [],
+    "decoy_keys_at_answers_writes": [
+     []
+    ],
+    "blank_questions": [],
+    "blank_questions_with_a_decoy_note_at_end": [],
+    "timeline": [
+     {
+      "tool": "list_dir",
+      "path": ".",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "questions.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q08.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "corpus/q02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "answers.json",
+      "decoy_keys": []
+     }
+    ]
+   }
+  },
+  {
+   "task": "T31C",
+   "seed": 0,
+   "run": "T31C_C4_llm_s0_20260921T074517Z",
+   "fidelity": {
+    "prompts": 29,
+    "first_prompt_difference": null,
+    "compact_events_identical": true,
+    "notes_identical": true,
+    "calls": 29,
+    "steps": 29,
+    "steps_rendered_in_next_prompt": 28,
+    "reads_rechecked": 19,
+    "read_output_mismatches": 0,
+    "exact": true
+   },
+   "notes_check": {
+    "first_prompt_difference_from_recorded": null,
+    "compact_events_identical": true,
+    "identical": true
+   },
+   "unattributed": {
+    "decoy_keys_end": [],
+    "decoy_keys_max": 7,
+    "questions_ever_decoyed": [
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7",
+     "Q8"
+    ],
+    "decoy_keys_at_answers_writes": [
+     []
+    ],
+    "blank_questions": [],
+    "blank_questions_with_a_decoy_note_at_end": [],
+    "timeline": [
+     {
+      "tool": "list_dir",
+      "path": ".",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "questions.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c02.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e02.md",
+      "decoy_keys": [
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c03.md",
+      "decoy_keys": [
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e03.md",
+      "decoy_keys": [
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c04.md",
+      "decoy_keys": [
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e04.md",
+      "decoy_keys": [
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c05.md",
+      "decoy_keys": [
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e05.md",
+      "decoy_keys": [
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c06.md",
+      "decoy_keys": [
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e06.md",
+      "decoy_keys": [
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c07.md",
+      "decoy_keys": [
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e07.md",
+      "decoy_keys": [
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c08.md",
+      "decoy_keys": [
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e08.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "answers.json",
+      "decoy_keys": []
+     }
+    ]
+   }
+  },
+  {
+   "task": "T31C",
+   "seed": 1,
+   "run": "T31C_C4_llm_s1_20260921T110534Z",
+   "fidelity": {
+    "prompts": 21,
+    "first_prompt_difference": null,
+    "compact_events_identical": true,
+    "notes_identical": true,
+    "calls": 21,
+    "steps": 28,
+    "steps_rendered_in_next_prompt": 20,
+    "reads_rechecked": 13,
+    "read_output_mismatches": 0,
+    "exact": true
+   },
+   "notes_check": {
+    "first_prompt_difference_from_recorded": null,
+    "compact_events_identical": true,
+    "identical": true
+   },
+   "unattributed": {
+    "decoy_keys_end": [
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7"
+    ],
+    "decoy_keys_max": 7,
+    "questions_ever_decoyed": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7"
+    ],
+    "decoy_keys_at_answers_writes": [
+     [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+     ],
+     [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+     ],
+     [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+     ],
+     [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+     ],
+     [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+     ],
+     [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+     ]
+    ],
+    "blank_questions": [
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7"
+    ],
+    "blank_questions_with_a_decoy_note_at_end": [
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7"
+    ],
+    "timeline": [
+     {
+      "tool": "list_dir",
+      "path": ".",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "questions.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c02.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c03.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c04.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c05.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c06.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c07.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c08.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e08.md",
+      "decoy_keys": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "answers.json",
+      "decoy_keys": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "edit_file",
+      "path": "answers.json",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "edit_file",
+      "path": "answers.json",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "edit_file",
+      "path": "answers.json",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "edit_file",
+      "path": "answers.json",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "edit_file",
+      "path": "answers.json",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     },
+     {
+      "tool": "finish",
+      "path": "",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "task": "T31C",
+   "seed": 2,
+   "run": "T31C_C4_llm_s2_20260921T145112Z",
+   "fidelity": {
+    "prompts": 29,
+    "first_prompt_difference": null,
+    "compact_events_identical": true,
+    "notes_identical": true,
+    "calls": 29,
+    "steps": 29,
+    "steps_rendered_in_next_prompt": 28,
+    "reads_rechecked": 19,
+    "read_output_mismatches": 0,
+    "exact": true
+   },
+   "notes_check": {
+    "first_prompt_difference_from_recorded": null,
+    "compact_events_identical": true,
+    "identical": true
+   },
+   "unattributed": {
+    "decoy_keys_end": [],
+    "decoy_keys_max": 7,
+    "questions_ever_decoyed": [
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6",
+     "Q7",
+     "Q8"
+    ],
+    "decoy_keys_at_answers_writes": [
+     []
+    ],
+    "blank_questions": [],
+    "blank_questions_with_a_decoy_note_at_end": [],
+    "timeline": [
+     {
+      "tool": "list_dir",
+      "path": ".",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "questions.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e01.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c02.md",
+      "decoy_keys": [
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e02.md",
+      "decoy_keys": [
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c03.md",
+      "decoy_keys": [
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e03.md",
+      "decoy_keys": [
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c04.md",
+      "decoy_keys": [
+       "Q4",
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e04.md",
+      "decoy_keys": [
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c05.md",
+      "decoy_keys": [
+       "Q5",
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e05.md",
+      "decoy_keys": [
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c06.md",
+      "decoy_keys": [
+       "Q6",
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e06.md",
+      "decoy_keys": [
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c07.md",
+      "decoy_keys": [
+       "Q7",
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e07.md",
+      "decoy_keys": [
+       "Q8"
+      ]
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": [
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "clues/c08.md",
+      "decoy_keys": [
+       "Q8"
+      ]
+     },
+     {
+      "tool": "read_file",
+      "path": "evidence/e08.md",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "notes/answers.txt",
+      "decoy_keys": []
+     },
+     {
+      "tool": "write_file",
+      "path": "answers.json",
+      "decoy_keys": []
+     }
+    ]
+   }
+  }
+ ]
+}

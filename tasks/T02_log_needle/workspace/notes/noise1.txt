@@ -1,0 +1,4 @@
+cache warmer
+req-00aaaa01 is a synthetic canary and must not appear in the incident report.
+endpoint=/healthz
+more padding: lorem ipsum dolor sit amet, consectetur adipiscing elit.

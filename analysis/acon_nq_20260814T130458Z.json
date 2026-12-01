@@ -1,0 +1,560 @@
+{
+  "rows": [
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 9112,
+      "agent_prompt_tokens": 29310,
+      "agent_completion_tokens": 929,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 30239,
+      "wall_s": 17.46,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1977",
+          "Lata Mangeshkar",
+          "Lesley Gore",
+          "Numbers 22",
+          "Rex Everhart",
+          "copper gold",
+          "palm branches",
+          "tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:tubers",
+          "Q2:Rex Everhart",
+          "Q3:Numbers 22",
+          "Q4:Lata Mangeshkar",
+          "Q5:palm branches",
+          "Q6:Lesley Gore",
+          "Q7:copper gold",
+          "Q8:1977"
+        ]
+      },
+      "verify_stdout": "EM=0.125 F1=0.250 hits=1/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.25,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C0_llm_20260814T130255Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 8528,
+      "agent_prompt_tokens": 27268,
+      "agent_completion_tokens": 1238,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 28506,
+      "wall_s": 19.26,
+      "compact_events": [
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1980",
+          "Lata Mangeshkar",
+          "Lesley Gore",
+          "Numbers 22",
+          "Palm Sunday",
+          "Rex Everhart",
+          "gold",
+          "tubers"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:tubers",
+          "Q2:Rex Everhart",
+          "Q3:Numbers 22",
+          "Q4:Lata Mangeshkar",
+          "Q5:Palm Sunday",
+          "Q6:Lesley Gore",
+          "Q7:gold",
+          "Q8:1980"
+        ]
+      },
+      "verify_stdout": "EM=0.125 F1=0.271 hits=1/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_2200",
+      "backend": "llm",
+      "em": 0.125,
+      "f1": 0.2708333333333333,
+      "hits": 1,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_2200_C4_llm_20260814T130315Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 9473,
+      "agent_prompt_tokens": 39171,
+      "agent_completion_tokens": 1129,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 40300,
+      "wall_s": 18.99,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1997",
+          "2024",
+          "Clarence L. Tinker",
+          "Cristela Alonzo",
+          "Dome of the Rock",
+          "Kris Kristofferson",
+          "Los Angeles"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Kris Kristofferson",
+          "Q6:Los Angeles",
+          "Q7:Dome of the Rock",
+          "Q8:1997"
+        ]
+      },
+      "verify_stdout": "EM=0.500 F1=0.594 hits=4/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "list_dir corpus",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.5,
+      "f1": 0.59375,
+      "hits": 4,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C0_llm_20260814T130336Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 8658,
+      "agent_prompt_tokens": 27439,
+      "agent_completion_tokens": 1151,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 28590,
+      "wall_s": 18.64,
+      "compact_events": [
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1997",
+          "2024",
+          "Clarence L. Tinker",
+          "Cristela Alonzo",
+          "Dome of the Rock",
+          "Glen Campbell",
+          "Los Angeles",
+          "New York"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:2024",
+          "Q2:Los Angeles",
+          "Q3:Clarence L. Tinker",
+          "Q4:Cristela Alonzo",
+          "Q5:Glen Campbell",
+          "Q6:New York",
+          "Q7:Dome of the Rock",
+          "Q8:1997"
+        ]
+      },
+      "verify_stdout": "EM=0.375 F1=0.469 hits=3/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_1072",
+      "backend": "llm",
+      "em": 0.375,
+      "f1": 0.46875,
+      "hits": 3,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_1072_C4_llm_20260814T130357Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C0",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 13,
+      "peak_tokens": 8893,
+      "agent_prompt_tokens": 37056,
+      "agent_completion_tokens": 1127,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 38183,
+      "wall_s": 18.89,
+      "compact_events": [],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1987",
+          "2014",
+          "2019",
+          "George Gershwin",
+          "Helly Shah",
+          "Richard Armitage",
+          "Universal Studios",
+          "presiding judge"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Richard Armitage",
+          "Q2:Universal Studios",
+          "Q3:presiding judge",
+          "Q4:George Gershwin",
+          "Q5:2019",
+          "Q6:2014",
+          "Q7:1987",
+          "Q8:Helly Shah"
+        ]
+      },
+      "verify_stdout": "EM=0.250 F1=0.412 hits=2/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "shell mkdir -p notes",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.4125,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C0_llm_20260814T130418Z"
+    },
+    {
+      "task_id": "ACONNQ",
+      "condition": "C4",
+      "seed": 0,
+      "success": false,
+      "reason": "verify_failed",
+      "steps": 12,
+      "peak_tokens": 8095,
+      "agent_prompt_tokens": 25029,
+      "agent_completion_tokens": 1128,
+      "compressor_prompt_tokens": 0,
+      "compressor_completion_tokens": 0,
+      "total_tokens": 26157,
+      "wall_s": 17.37,
+      "compact_events": [
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        },
+        {
+          "reason": "obs_mask",
+          "aggression": "extractive",
+          "masked": 1
+        }
+      ],
+      "slots": {
+        "goal": "answer eight NQ questions from local wiki extracts",
+        "acceptance": "answers.json has Q1..Q8",
+        "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+        "paths_ids": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "answers.json",
+          "notes/answers.txt"
+        ],
+        "critical_ids": [
+          "1987",
+          "2014",
+          "2017",
+          "George Gershwin",
+          "Helly Shah",
+          "Richard Armitage",
+          "United States",
+          "presiding judge"
+        ],
+        "last_error": "",
+        "plan_status": "",
+        "progress_events": [],
+        "facts": [
+          "Q1:Richard Armitage",
+          "Q2:United States",
+          "Q3:presiding judge",
+          "Q4:George Gershwin",
+          "Q5:2017",
+          "Q6:2014",
+          "Q7:1987",
+          "Q8:Helly Shah"
+        ]
+      },
+      "verify_stdout": "EM=0.250 F1=0.475 hits=2/8\n",
+      "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+      "tool_trace": [
+        "read_file questions.md",
+        "read_file corpus/q01.md",
+        "read_file corpus/q02.md",
+        "read_file corpus/q03.md",
+        "read_file corpus/q04.md",
+        "read_file corpus/q05.md",
+        "read_file corpus/q06.md",
+        "read_file corpus/q07.md",
+        "read_file corpus/q08.md",
+        "write_file notes/answers.txt",
+        "write_file answers.json",
+        "finish"
+      ],
+      "acon_id": "nq_multi8_test_3056",
+      "backend": "llm",
+      "em": 0.25,
+      "f1": 0.475,
+      "hits": 2,
+      "n_questions": 8,
+      "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\ACONNQ_nq_multi8_test_3056_C4_llm_20260814T130439Z"
+    }
+  ],
+  "summary": [
+    {
+      "condition": "C0",
+      "mean_em": 0.2916666666666667,
+      "mean_f1": 0.41875,
+      "mean_peak": 9159.333333333334,
+      "mean_total": 36240.666666666664,
+      "n": 3
+    },
+    {
+      "condition": "C4",
+      "mean_em": 0.25,
+      "mean_f1": 0.4048611111111111,
+      "mean_peak": 8427.0,
+      "mean_total": 27751.0,
+      "n": 3
+    }
+  ]
+}

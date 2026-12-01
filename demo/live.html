@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compaction, running live</title>
+<style>
+  :root{--ink:#14202b;--muted:#5d6b78;--line:#dde5ec;--card:#f6f8fa;--accent:#0f6f8f;
+        --warn:#b64e25;--good:#177a4f;--page:#c4dcea;--shade:#eef3f7;--keep:#dcf0e6}
+  *{box-sizing:border-box}
+  /* One long page that scrolls normally. The old layout locked everything into 100vh with three
+     nested scrollbars, which is what made it feel cramped and hard to examine. */
+  body{margin:0;font:16px/1.65 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+  header{padding:26px 0 14px}
+  h1{margin:0 0 5px;font-size:27px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:15px;max-width:740px}
+
+  .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+       border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:6px}
+  .bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  label{font-size:14px;color:var(--muted)}
+  select,button{font:inherit;font-size:14px;padding:8px 13px;border:1px solid var(--line);
+                border-radius:9px;background:#fff;color:var(--ink)}
+  button{cursor:pointer}
+  button.go{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  button.go:disabled{opacity:.45;cursor:default}
+  button.live{background:var(--warn);border-color:var(--warn)}
+  button.sm{padding:6px 11px;font-size:13.5px}
+  .pill{font-size:13px;color:var(--muted);padding:5px 12px;border:1px solid var(--line);
+        border-radius:20px;background:#fff}
+  .pill.on{background:var(--good);color:#fff;border-color:var(--good)}
+  #about{flex-basis:100%;font-size:14px;color:var(--muted);line-height:1.6}
+  #about b{color:var(--ink);font-weight:600}
+  .lnk{font-size:13.5px;color:var(--accent);text-decoration:none;padding:7px 12px;
+       border:1px solid var(--line);border-radius:9px;background:#fff}
+  .warnline{background:#fff6d9;border:1px solid #e6cf8a;border-radius:9px;padding:10px 14px;
+            margin-top:8px;color:#6b5312;font-size:13.5px;line-height:1.6;max-width:900px}
+  .warnline a{color:#8a5a12}
+
+  .stage{display:flex;gap:26px;align-items:center;padding:26px 0 22px;flex-wrap:wrap}
+  .stage .say{flex:1;min-width:340px;font-size:27px;line-height:1.35;font-weight:650;
+              letter-spacing:-.01em}
+  .stage.read .say{color:var(--accent)}
+  .stage.keep .say{color:var(--good)}
+  .stage.drop .say{color:var(--warn)}
+  .stage.sum  .say{color:#9a5a20}
+  .stage.age  .say{color:#8a5a12}
+  .stage .ctrl{display:flex;gap:8px;align-items:center}
+  .stage .cnt{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .flow{display:flex;align-items:stretch;padding:8px 0 30px;flex-wrap:wrap}
+  .flow .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+             font-weight:700;align-self:center;margin-right:16px;max-width:110px;line-height:1.35}
+  .bx{flex:1;min-width:170px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;
+      font-size:15px;background:#fff;color:var(--muted);line-height:1.4;transition:all .2s}
+  .bx b{display:block;font-size:11px;color:#9bb0c0;margin-bottom:4px;letter-spacing:.05em}
+  .arw{align-self:center;color:#c3d2dd;padding:0 10px;font-size:20px}
+  .bx.on{border-color:var(--accent);background:#eaf4f8;color:var(--ink);font-weight:600;
+         box-shadow:0 0 0 4px rgba(15,111,143,.12)}
+  body.drop .bx.on{border-color:var(--warn);background:#fdf3ee;box-shadow:0 0 0 4px rgba(182,78,37,.12)}
+  body.keep .bx.on{border-color:var(--good);background:#f0f9f4;box-shadow:0 0 0 4px rgba(23,122,79,.12)}
+
+  section{padding:6px 0 34px;border-top:1px solid var(--line);margin-top:6px}
+  h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     margin:22px 0 14px;font-weight:700}
+  .cols{display:grid;gap:30px}
+  .cols.two{grid-template-columns:1fr 1fr}
+  .cols.side{grid-template-columns:320px 1fr}
+  @media(max-width:980px){.cols.two,.cols.side{grid-template-columns:1fr}}
+
+  .qgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  .q{border:1px solid var(--line);border-radius:11px;padding:12px 15px;background:#fff}
+  .q .qt{font-size:14.5px;line-height:1.45}
+  .q .qi{font-weight:800;color:var(--muted);margin-right:7px}
+  .q .qa{margin-top:7px;font:15px/1.4 Consolas,"Courier New",monospace;color:#9bb0c0}
+  .q.got{background:#f2faf6;border-color:#9fd0b6}
+  .q.got .qa{color:#126647;font-weight:700}
+  .q.got .qi{color:var(--good)}
+
+  .f{padding:10px 13px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;
+     cursor:pointer;font-size:14px;background:#fff}
+  .f:hover{border-color:var(--accent);background:#f8fcfd}
+  .f.open{background:#e7f1f6;border-color:var(--accent)}
+  .f .n{font-weight:650;word-break:break-all}
+  .f .m{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .f .go{color:var(--accent);font-size:12px}
+  /* the one inner scrollbar that earns its keep: the replay scrolls the current step into view,
+     and without a local box that would drag the whole page around under the reader */
+  #steps{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .step{display:flex;gap:10px;align-items:baseline;padding:5px 9px;border-radius:7px;font-size:14px;
+        border-left:3px solid transparent}
+  .step.read{border-left-color:var(--accent)}
+  .step.write{border-left-color:var(--good)}
+  .step.other{color:var(--muted)}
+  .step.now{background:#fff6d9;border-left-color:#c79a2b;font-weight:650}
+  .step .t{font-weight:650;min-width:88px}
+  .step .p{flex:1;word-break:break-all}
+  .step .k{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+
+  .meters{display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+  .m2{flex:1;min-width:150px;border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+      background:var(--card)}
+  .m2 .k{font-size:11.5px;text-transform:uppercase;color:var(--muted);line-height:1.35}
+  .m2 .v{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+  .legend{font-size:13.5px;color:var(--muted);margin:4px 0 16px;line-height:2}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;
+      margin-right:8px;border:1px solid rgba(0,0,0,.15)}
+  .blk{border-radius:8px;margin-bottom:7px;padding:9px 12px;font-size:13.5px;position:relative;
+       border:1px solid transparent}
+  .blk .ch{position:absolute;right:10px;top:8px;font-size:12px;color:var(--muted)}
+  .blk.system{background:var(--shade);color:var(--muted)}
+  .blk.task{background:#e7eef3}
+  .blk.page{background:var(--page);border-color:#9dc3d8}
+  .blk.notes{background:var(--keep);border-color:#8fc9ac}
+  .blk.summary{background:#fbe6da;border-color:#e2a381}
+  .blk.call{background:#fff;border-color:var(--line);color:var(--muted)}
+  .blk.small{background:#f7fafc;color:var(--muted)}
+  .facts{font-size:13px;color:#14683f;word-break:break-all;line-height:1.7;margin-top:7px}
+
+  pre{background:#0f1c26;color:#d7e6ef;padding:14px;border-radius:10px;overflow:auto;font-size:13px;
+      line-height:1.55;margin:0}
+  .verdict{border-radius:12px;padding:16px 18px;margin-bottom:16px;font-size:15px}
+  .verdict.ok{background:#f0f9f4;border:1px solid #8fc9ac}
+  .verdict.no{background:#fdf3ee;border:1px solid #e2a381}
+  .verdict b.big{font-size:21px;display:block;margin-bottom:5px}
+  .hint{color:var(--muted);font-size:13.5px;margin-top:10px}
+
+  .msg{border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:12px;
+       background:#fff}
+  .msg .who{font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;
+            color:var(--muted);margin-bottom:6px}
+  .msg .txt{background:transparent;color:var(--ink);padding:0;margin:0;border-radius:0;
+            font:13.5px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;
+            word-break:break-word;max-height:340px;overflow:auto}
+  .msg .cut{font-size:13px;color:var(--muted);margin-top:7px;font-style:italic}
+  .msg.system{background:var(--shade)}
+  .msg.system .txt{max-height:110px}
+  .msg.task{background:#e7eef3;border-color:#a9c4d6}
+  .msg.task .who{color:#0d4a63;font-size:13px}
+  .msg.task .txt{max-height:none;font-size:14.5px;font-family:inherit}
+  .msg.call{background:#fbfdfe;border-color:#c7dae6;margin-left:64px}
+  .msg.call .who{color:var(--accent)}
+  .msg.page{background:var(--page);border-color:#9dc3d8}
+  .msg.notes{background:var(--keep);border-color:#8fc9ac}
+  .msg.notes .who{color:#14683f}
+  .msg.summary{background:#fbe6da;border-color:#e2a381}
+  .msg.summary .who{color:#9a5a20}
+  .msg.small{background:#f7fafc}
+  .msg.ghost{opacity:.6;background:#f6f7f8;border-style:dashed;border-color:#c9ced3}
+  .msg.ghost .who{color:#97a3ad;text-decoration:line-through}
+  .msg.ghost .txt{color:#8b969f;text-decoration:line-through;max-height:60px}
+  .gonehdr{margin:26px 0 12px;padding-top:16px;border-top:2px dashed #c9ced3;font-size:15px;
+           font-weight:700;color:var(--warn)}
+  .note{background:#fff6d9;border:1px solid #e6cf8a;border-radius:10px;padding:12px 15px;
+        font-size:14px;margin-bottom:16px;color:#6b5312;line-height:1.6}
+
+  .board table{border-collapse:collapse;width:100%;font-size:15px}
+  .board th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;
+            color:var(--muted);font-weight:700;padding:6px 16px 9px 0;
+            border-bottom:1px solid var(--line)}
+  .board td{padding:10px 16px 10px 0;border-bottom:1px solid #eef3f7;
+            font-variant-numeric:tabular-nums}
+  .board td.name{font-weight:650;font-variant-numeric:normal}
+  .yes{color:var(--good);font-weight:800}
+  .no{color:var(--warn);font-weight:800}
+  .board .empty{color:var(--muted);font-size:14px}
+
+  /* ---- how a page becomes notes ------------------------------------------------------- */
+  .how{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:1000px){.how{grid-template-columns:1fr}}
+  .stg{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .stg .hd{background:var(--card);border-bottom:1px solid var(--line);padding:10px 15px;
+           font-size:13px;font-weight:700}
+  .stg .hd i{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:12.5px;
+             margin-top:2px}
+  .stg .bd{padding:12px 15px;max-height:430px;overflow:auto}
+  .code{font:12.5px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word}
+  .cl{display:flex;gap:10px}
+  .cl i{flex:0 0 46px;text-align:right;color:#a8b6c2;font-style:normal;user-select:none}
+  .cl.hit{background:#fff6d9;border-radius:4px;font-weight:700}
+  .cl .tag{color:#8a6a1a;font-style:italic;font-weight:400}
+  .fct{font:12.5px/1.6 Consolas,"Courier New",monospace;padding:5px 9px;border-radius:6px;
+       background:#eef8f2;border:1px solid #bfe0cd;margin-bottom:6px;word-break:break-all}
+  .fct b{color:#126647}
+  .fct .src{color:var(--muted);font-family:inherit;font-size:11.5px;display:block}
+  .looks{font-size:13.5px;line-height:1.8;margin-bottom:12px;color:var(--muted)}
+  .looks code{background:#f2f5f8;border:1px solid var(--line);border-radius:5px;padding:1px 6px;
+              font-size:12.5px;color:var(--ink)}
+  .sizes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .sz{flex:1;min-width:130px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+      background:var(--card)}
+  .sz .k{font-size:11px;text-transform:uppercase;color:var(--muted)}
+  .sz .v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .ok{color:var(--good)} .bad{color:var(--warn)}
+  .verdictline{margin-top:12px;padding:11px 14px;border-radius:10px;font-size:14px;line-height:1.6}
+  .verdictline.y{background:#f0f9f4;border:1px solid #8fc9ac}
+  .verdictline.n{background:#fdf3ee;border:1px solid #e2a381}
+  body.simple .detail{display:none}
+  footer{height:80px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Compaction, running live</h1>
+  <div class="sub">Pick a task and a policy, press Run. Every number on this page is read from the
+    files the run itself writes. Nothing is pre-recorded.</div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <label>Task <select id="task"></select></label>
+  <label>Policy <select id="policy"></select></label>
+  <button class="go" id="run">Run (free)</button>
+  <button class="go live" id="runlive" title="Uses the real model over the API">Run live (~3c)</button>
+  <span class="pill" id="state">idle</span>
+  <span class="pill" id="clock"></span>
+  <button class="sm" id="detail" style="margin-left:auto">Show the details</button>
+  <a class="lnk" href="/acon" target="_blank">Compare with ACON &#8599;</a>
+  <a class="lnk" href="/patterns?task=T24Q" target="_blank">The patterns it matches &#8599;</a>
+  <a class="lnk" href="/">Chat view</a>
+  <div id="about"></div>
+</div></div>
+
+<div class="wrap">
+
+  <div class="stage" id="stage">
+    <div class="say" id="say">Choose a task and a policy, then press Run. The run is replayed here
+      one step at a time, in words.</div>
+    <div class="ctrl">
+      <button class="sm" id="back" title="one step back">&#8249;</button>
+      <button class="sm" id="play" title="pause or play">&#10073;&#10073;</button>
+      <button class="sm" id="fwd" title="one step forward">&#8250;</button>
+      <button class="sm" id="replay">Replay</button>
+      <select id="speed" class="sm">
+        <option value="2500">slow</option>
+        <option value="1300" selected>normal</option>
+        <option value="450">fast</option>
+      </select>
+    </div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+
+  <div class="flow" id="flow"></div>
+
+  <section class="detail">
+    <h2>How a page becomes notes &mdash; the actual page at this step</h2>
+    <div class="looks" id="looksfor"></div>
+    <div class="how">
+      <div class="stg">
+        <div class="hd">1 &mdash; the page the agent read
+          <i id="howpath">nothing read yet</i></div>
+        <div class="bd"><div class="code" id="howpage"></div></div>
+      </div>
+      <div class="stg">
+        <div class="hd">2 &mdash; what was taken out of it, into the notes
+          <i id="howcount"></i></div>
+        <div class="bd"><div id="howfacts"></div></div>
+      </div>
+    </div>
+    <div class="stg" style="margin-top:20px">
+      <div class="hd">3 &mdash; what is left after the page is deleted
+        <i>this sketch is what the harness keeps in place of the page. The model itself is not
+        shown it: what reaches the model is the notes list, plus the last few raw pages.</i></div>
+      <div class="bd"><div class="code" id="howsketch"></div>
+        <div class="sizes" id="howsizes"></div>
+        <div id="howcheck"></div></div>
+    </div>
+  </section>
+  <section style="border-top:0">
+    <div class="cols two">
+      <div>
+        <h2 id="qhdr" style="display:none">The questions being asked</h2>
+        <div id="questions" class="qgrid"></div>
+      </div>
+      <div>
+        <h2>What the model is holding at this step</h2>
+        <div class="meters">
+          <div class="m2"><div class="k">prompt now (characters)</div><div class="v" id="mch">0</div></div>
+          <div class="m2"><div class="k">file pages held in full</div><div class="v" id="mpg">0</div></div>
+          <div class="m2"><div class="k">values saved</div><div class="v" id="mft">0</div></div>
+        </div>
+        <div id="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="board">
+    <h2>Runs so far &mdash; this is the comparison
+      <button class="sm" id="clear" style="margin-left:12px">clear</button></h2>
+    <div id="board"><span class="empty">Run the same task under two or three different policies and
+      the rows stack up here, side by side.</span></div>
+  </section>
+
+  <section>
+    <div class="cols side">
+      <div>
+        <h2>Files the agent can see</h2>
+        <div id="files"></div>
+        <div class="hint">Click any file to open it in a new tab, with line numbers and the
+          200-line page boundaries marked.</div>
+      </div>
+      <div>
+        <h2>Every step it took</h2>
+        <div id="steps"><span class="hint">no run yet</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="detail">
+    <h2>What the prompt is made of, at this step</h2>
+    <div class="legend">
+      <div><span class="sw" style="background:#c4dcea"></span>a page of a file, still held word for word</div>
+      <div><span class="sw" style="background:#dcf0e6"></span>notes kept after pages were deleted</div>
+      <div><span class="sw" style="background:#fbe6da"></span>a summary a model wrote from memory</div>
+      <div><span class="sw" style="background:#eef3f7"></span>instructions and small results</div>
+    </div>
+    <div id="ctx"><span class="hint">start a run to watch the prompt change</span></div>
+  </section>
+
+  <section class="detail">
+    <h2>The conversation being sent to the model, at this step</h2>
+    <div id="chat"><span class="hint">start a run to read the conversation</span></div>
+  </section>
+
+  <section class="detail">
+    <h2 class="logh">Console</h2>
+    <pre id="log">&mdash;</pre>
+  </section>
+
+  <footer></footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let META = null, frames = [], cursor = 0, playing = true, runId = null, timer = null;
+
+async function boot(){
+  META = await (await fetch('/api/meta')).json();
+  $('task').innerHTML = META.tasks.map(t=>`<option value="${t.id}">${t.name}  [${t.id}]</option>`).join('');
+  $('policy').innerHTML = META.policies.map(p=>`<option value="${p.id}">${p.name}  [${p.id}]</option>`).join('');
+  $('task').onchange = loadFiles; $('policy').onchange = showAbout;
+  showAbout(); await loadFiles(); poll(); tick();
+}
+function showAbout(){
+  const t = META.tasks.find(x=>x.id===$('task').value)||{};
+  const p = META.policies.find(x=>x.id===$('policy').value)||{};
+  /* A policy whose compaction IS a model call cannot be run free: with no model it deletes the
+     history and writes no summary, which produces a number that flatters us. Say so up front and
+     disable the free button rather than letting it be pressed and refused. */
+  const nm = !!p.needs_model;
+  $('run').disabled = nm;
+  $('run').title = nm ? 'This policy needs the real model' : '';
+  $('about').innerHTML = `<div><b>The task:</b> ${t.about||''}</div>`
+    + `<div><b>This policy:</b> ${p.about||''}</div>`
+    + (nm ? `<div class="warnline"><b>Free runs are disabled for this one.</b> Its compaction is
+        done by a model, so without one it would delete the history and write nothing, and the
+        number would be made up. Use <b>Run live</b>, or read the recorded numbers on the
+        <a href="/acon" target="_blank">Compare with ACON</a> page.</div>` : '');
+}
+let QS = [];
+async function loadQuestions(){
+  try{ QS = (await (await fetch('/api/questions?task='+$('task').value)).json()).questions || []; }
+  catch(e){ QS = []; }
+  $('qhdr').style.display = QS.length ? '' : 'none';
+  paintQuestions([]);
+}
+/* An answer is shown as soon as the value is actually in the notes at this step - it is read out
+   of the run, not from the task's answer key, so an unanswered question stays blank. */
+function paintQuestions(facts){
+  if(!QS.length){ $('questions').innerHTML = ''; return; }
+  const held = {};
+  (facts||[]).forEach(f=>{ const b = String(f).split(' = '); if(b.length>1) held[b[0].trim()] = b[1].trim(); });
+  $('questions').innerHTML = QS.map(q=>{
+    const a = held[q.constant];
+    return `<div class="q${a?' got':''}"><div class="qt"><span class="qi">${q.id}</span>${esc(q.question)}</div>
+      <div class="qa">${a ? esc(a) : 'not answered yet'}</div></div>`;
+  }).join('');
+}
+
+async function loadFiles(){
+  showAbout();
+  await loadQuestions();
+  const r = await (await fetch('/api/files?task='+$('task').value)).json();
+  $('files').innerHTML = r.files.map(f=>
+    `<div class="f" data-p="${f.path}"><div class="n">${f.path}</div>
+     <div class="m">${f.lines.toLocaleString()} lines &middot; ${f.pages} page${f.pages>1?'s':''}
+     to read <span class="go">&#8599; open</span></div></div>`).join('');
+  document.querySelectorAll('.f').forEach(el=>el.onclick=()=>openIt(el.dataset.p));
+}
+function openIt(path){
+  document.querySelectorAll('.f').forEach(e=>e.classList.toggle('open', e.dataset.p===path));
+  window.open(`/view?task=${$('task').value}&path=${encodeURIComponent(path)}`, '_blank');
+}
+async function start(mode){
+  $('run').disabled = $('runlive').disabled = true;
+  frames = []; cursor = 0; playing = true; runId = null; chatStep = -1; paintPlay();
+  $('say').textContent = 'Starting the run...'; $('stage').className = 'stage read';
+  const r = await (await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({task:$('task').value, policy:$('policy').value, mode})})).json();
+  if(r.error){ alert(r.error); $('run').disabled=$('runlive').disabled=false; }
+}
+$('run').onclick = ()=>start('scripted');
+$('runlive').onclick = ()=>{ if(confirm('This calls the real model and spends about 3 cents. Continue?')) start('live'); };
+$('clear').onclick = async ()=>{ await fetch('/api/clear'); };
+$('play').onclick = ()=>{ playing = !playing; paintPlay(); };
+$('back').onclick = ()=>{ playing=false; cursor=Math.max(0,cursor-1); paintPlay(); paintFrame(); };
+$('fwd').onclick  = ()=>{ playing=false; cursor=Math.min(frames.length-1,cursor+1); paintPlay(); paintFrame(); };
+$('replay').onclick = ()=>{ cursor=0; playing=true; paintPlay(); paintFrame(); };
+$('speed').onchange = ()=>{ clearTimeout(timer); tick(); };
+document.body.className = 'simple';
+$('detail').onclick = ()=>{
+  const simple = document.body.classList.toggle('simple');
+  $('detail').textContent = simple ? 'Show the details' : 'Hide the details';
+};
+function paintFlow(f){
+  const boxes = f.rule || [];
+  $('flow').innerHTML = '<div class="lbl">How this policy decides</div>' + boxes.map((b,i)=>
+    `${i?'<span class="arw">&#10132;</span>':''}<div class="bx${i===f.rule_i?' on':''}">
+       <b>step ${i+1}</b>${esc(b)}</div>`).join('');
+}
+function paintPlay(){ $('play').innerHTML = playing ? '&#10073;&#10073;' : '&#9654;'; }
+
+/* The scripted run is over in about four seconds, far too fast to follow. So the page never jumps
+   to the newest frame: it walks a cursor forward at a readable pace and shows that one. During a
+   live run the frames arrive more slowly than the cursor and it simply follows along. */
+function tick(){
+  const ms = parseInt($('speed').value, 10);
+  timer = setTimeout(()=>{
+    if(playing && cursor < frames.length - 1){ cursor++; paintFrame(); }
+    tick();
+  }, ms);
+}
+
+function blockHtml(b, facts){
+  const h = Math.min(74, 15 + 60*Math.sqrt(b.chars/60000));
+  const f = (b.kind==='notes' && facts.length) ? `<div class="facts">${facts.join(' &nbsp; ')}</div>` : '';
+  return `<div class="blk ${b.kind}" style="min-height:${b.kind==='notes'?'auto':h+'px'}">
+    <div>${b.label}</div><div class="ch">${b.chars.toLocaleString()}</div>${f}</div>`;
+}
+
+function esc(t){ return String(t).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function bubble(m, ghost){
+  const body = m.text && m.text.trim() ? `<pre class="txt">${esc(m.text)}</pre>` : '';
+  const cut  = m.cut ? `<div class="cut">... ${m.cut.toLocaleString()} more characters, not shown here</div>` : '';
+  return `<div class="msg ${m.kind}${ghost?' ghost':''}"><div class="who">${esc(m.label)}</div>
+          ${body}${cut}</div>`;
+}
+
+/* The conversation is fetched per step rather than pushed with every poll: the whole point of the
+   project is that this text gets very large, so it is not sent 26 times over. */
+let chatStep = -1, chatRun = null;
+async function loadChat(){
+  if(cursor === chatStep && chatRun === runId) return;
+  chatStep = cursor; chatRun = runId;
+  let r;
+  try{ r = await (await fetch('/api/frame?i='+cursor)).json(); }catch(e){ return; }
+  if(!r.messages || !r.messages.length){ return; }
+  const scripted = r.mode !== 'live';
+  const note = scripted
+    ? `<div class="note"><b>This run used the scripted agent.</b> The question, the file text and
+       the deleting are all real, but the agent's turns are the script's own moves, so the system
+       prompt is just the word "oracle" and there are no sentences from a model. Press
+       <b>Run live</b> to send the same conversation to the real model.</div>`
+    : `<div class="note">This is the literal message list sent to the model at this step, word for
+       word.</div>`;
+  const gone = r.gone.length
+    ? `<div class="gonehdr">Deleted from the conversation so far: ${r.gone.length} message(s).
+       The model can no longer see any of this.</div>`
+      + r.gone.map(m=>bubble(m, true)).join('')
+    : '';
+  $('chat').innerHTML = note + r.messages.map(m=>bubble(m, false)).join('') + gone;
+}
+
+/* facts arrive as `const:<file>:<NAME>:<value>`; the question panel matches on the name */
+function prettyFacts(facts){
+  return (facts||[]).map(f=>{
+    const b = String(f).split(':');
+    return (b[0]==='const' && b.length>3) ? `${b[2]} = ${b.slice(3).join(':')}` : String(f);
+  });
+}
+
+
+/* "How are the notes even made?" - the question the block diagram never answers. This runs the
+   real recogniser (harness/slots.py) on the real page the agent read at this step, and shows the
+   three stages: the text, what came out of it, and what is left once the text is deleted. */
+let howKey = '';
+async function loadHow(f){
+  const c = (f && f.call) || null;
+  if(!c || c.tool !== 'read_file' || !c.path) return;
+  const key = [$('task').value, c.path, c.offset||1, c.limit||200].join('|');
+  if(key === howKey) return;
+  howKey = key;
+  let r;
+  try{
+    r = await (await fetch(`/api/extract?task=${$('task').value}&path=${encodeURIComponent(c.path)}`
+              + `&offset=${c.offset||1}&limit=${c.limit||200}`)).json();
+  }catch(e){ return; }
+  if(r.error) return;
+
+  $('looksfor').innerHTML = 'On every page it scans for this, with no model involved: '
+    + r.looks_for.map(x=>`<code>${esc(x[1])}</code> (${esc(x[2])})`).join(' and ')
+    + '. (A rule for function and class names exists, but it is switched off in the arm this '
+    + 'demo runs.)';
+  $('howpath').textContent = `${r.path}, lines ${r.offset}-${r.offset + r.lines.length - 1}`;
+  $('howpage').innerHTML = r.lines.map(l=>
+    `<div class="cl${l.got?' hit':''}"><i>${l.n}</i><span>${esc(l.text) || ' '}`
+    + (l.got ? `  <span class="tag">&#8592; taken</span>` : '') + `</span></div>`).join('');
+  $('howcount').textContent = r.facts.length
+    ? `${r.facts.length} item${r.facts.length>1?'s':''} from this page`
+    : 'nothing on this page matched';
+  $('howfacts').innerHTML = r.facts.length
+    ? r.facts.map(x=>{
+        const b = String(x).split(':');
+        const kind = b[0]==='const' ? 'a setting' : (b[0]==='sym' ? 'a name in the code' : b[0]);
+        const val = b[0]==='const' ? `<b>${esc(b[2])}</b> = ${esc(b.slice(3).join(':'))}`
+                                   : `<b>${esc(b[b.length-1])}</b>`;
+        return `<div class="fct">${val}<span class="src">${esc(kind)}, from ${esc(b[1]||'')}</span></div>`;
+      }).join('')
+    : `<div class="hint">${esc(r.note||'')}</div>`;
+  $('howsketch').textContent = r.sketch;
+  $('howsizes').innerHTML =
+      `<div class="sz"><div class="k">the page was</div><div class="v">${r.before.toLocaleString()}</div>
+       <div class="k">characters</div></div>`
+    + `<div class="sz"><div class="k">what is left</div><div class="v">${r.after.toLocaleString()}</div>
+       <div class="k">characters</div></div>`
+    + `<div class="sz"><div class="k">removed</div><div class="v">${Math.max(0,100-Math.round(100*r.after/Math.max(1,r.before)))}%</div>
+       <div class="k">of the text</div></div>`;
+  const shallow = (r.shallow||[]).map(x=>String(x).split(':')[2]).filter(Boolean);
+  $('howcheck').innerHTML = (r.check === null
+    ? `<div class="verdictline n"><b>Nothing here was recognised</b>, so the certificate never
+       frees this page. But it is not kept either: the model is shown only the last 8 unfreed
+       pages, so once this one falls outside them it leaves the prompt with no check at all. For
+       content the rule does not recognise, the method behaves like "keep the last 8 pages".</div>`
+    : (r.check
+      ? `<div class="verdictline y"><b>Check passed:</b> every one of those ${r.facts.length}
+         items is still findable in what is left, character for character. Only now is the page
+         text allowed to be deleted. Had any one of them been missing, the delete would have been
+         refused and the page kept in full. The model sees these values through the notes.</div>`
+      : `<div class="verdictline n"><b>Check failed</b> &mdash; the delete is refused and the page
+         stays in full.</div>`))
+    + (shallow.length ? `<div class="verdictline n" style="margin-top:10px">
+       <b>Worth showing a reviewer:</b> ${shallow.map(esc).join(', ')}
+       ${shallow.length>1?'were':'was'} captured as only an opening bracket, because the pattern
+       reads one line and ${shallow.length>1?'those are':'that is'} a multi-line structure. The
+       check passes on the bracket, and the rest of it is deleted with the page. The guarantee
+       holds; what it was given to guard is not the whole value.</div>` : '');
+}
+
+function paintFrame(){
+  const f = frames[cursor];
+  if(!f){ $('cnt').textContent=''; return; }
+  loadChat();
+  $('say').textContent = f.say;
+  $('stage').className = 'stage ' + (f.kind||'read');
+  document.body.classList.remove('keep','drop','sum','read');
+  document.body.classList.add(f.kind||'read');
+  paintFlow(f);
+  loadHow(f);
+  $('cnt').textContent = `step ${f.step} of ${f.of}`;
+  $('mch').textContent = f.chars.toLocaleString();
+  $('mpg').textContent = f.pages;
+  $('mft').textContent = f.facts.length;
+  paintQuestions(f.new_facts_all || f.facts_pretty || prettyFacts(f.facts));
+  $('ctx').innerHTML = f.blocks.map(b=>blockHtml(b, f.facts)).join('');
+  const rows = document.querySelectorAll('.step');
+  rows.forEach((el,i)=>el.classList.toggle('now', i===cursor));
+  // Scroll the step list's own box, never the page. scrollIntoView walks every scrollable
+  // ancestor, so on a long page it dragged the whole document back down once a second.
+  const box = $('steps'), row = rows[cursor];
+  if(box && row) box.scrollTop = row.offsetTop - box.offsetTop - box.clientHeight/2 + row.offsetHeight;
+}
+
+function paintBoard(h){
+  if(!h || !h.length){
+    $('board').innerHTML = '<span class="empty">Run the same task under two or three different '
+      + 'policies and the rows stack up here, side by side.</span>';
+    return;
+  }
+  $('board').innerHTML = `<table><tr><th>time</th><th>task</th><th>policy</th><th>finished?</th>
+    <th>biggest prompt</th><th>tokens in total</th><th>how</th></tr>` + h.map(r=>
+    `<tr><td>${r.when}</td><td>${r.task_name}</td><td class="name">${r.policy_name}</td>
+     <td class="${r.ok?'yes':'no'}">${r.ok?'YES':'NO'}</td>
+     <td>${(r.peak||0).toLocaleString()}</td><td>${(r.total||0).toLocaleString()}</td>
+     <td>${r.mode==='live'?'real model':'scripted'}</td></tr>`).join('') + '</table>';
+}
+
+async function poll(){
+  try{
+    const s = await (await fetch('/api/status')).json();
+    $('state').textContent = s.running ? `running (${s.mode})` : (s.done ? 'run finished' : 'idle');
+    $('state').className = 'pill' + (s.running ? ' on' : '');
+    $('clock').textContent = s.elapsed ? s.elapsed + 's' : '';
+    const pol = META && META.policies.find(x=>x.id===$('policy').value);
+    $('runlive').disabled = !!s.running;
+    $('run').disabled = !!s.running || !!(pol && pol.needs_model);
+
+    if(s.run !== runId){ runId = s.run; cursor = 0; playing = true; paintPlay(); }
+    frames = s.frames || [];
+
+    $('steps').innerHTML = s.steps.length ? s.steps.map((st,i)=>{
+      const cls = st.tool==='read_file' ? 'read' : (st.tool && st.tool.includes('write')||st.tool==='edit_file' ? 'write' : 'other');
+      const off = st.offset && st.offset>1 ? ` (from line ${st.offset})` : '';
+      return `<div class="step ${cls}"><span class="k">${String(i+1).padStart(2,'0')}</span>
+        <span class="t">${st.tool||''}</span><span class="p">${st.path||''}${off}</span></div>`;
+    }).join('') : '<span class="hint">no steps yet</span>';
+
+    $('log').textContent = (s.log||[]).join('\n') || '—';
+    paintBoard(s.history);
+    paintFrame();
+
+    if(s.result){
+      const r = s.result;
+      const line = (r.verify||'').split('\n').filter(x=>/PASS|FAIL/.test(x))[0] || r.reason || '';
+      $('result').innerHTML = `<div class="verdict ${r.success?'ok':'no'}">
+        <b class="big">${r.success?'Finished the task':'Did NOT finish the task'}</b>
+        ${line}<br>biggest prompt <b>${(r.peak||0).toLocaleString()} tokens</b>
+        &middot; ${(r.total||0).toLocaleString()} in total &middot; ${r.steps} steps</div>`;
+    } else { $('result').innerHTML = ''; }
+  }catch(e){ /* server restarting; keep polling */ }
+  setTimeout(poll, 900);
+}
+paintPlay(); boot();
+</script>
+</body>
+</html>

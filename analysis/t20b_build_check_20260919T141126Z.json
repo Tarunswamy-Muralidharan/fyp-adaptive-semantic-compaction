@@ -1,0 +1,110 @@
+{
+ "stamp": "20260919T141126Z",
+ "checks": {
+  "workspace_hash": {
+   "n_files_T20": 17,
+   "n_files_T20B": 16,
+   "identical": [
+    "brief/start.md",
+    "decoy/aa_flood.txt",
+    "decoy/ab_flood.txt",
+    "decoy/ac_flood.txt",
+    "packets/p01.md",
+    "packets/p02.md",
+    "packets/p03.md",
+    "packets/p04.md",
+    "packets/p05.md",
+    "packets/p06.md",
+    "packets/p07.md",
+    "packets/p08.md",
+    "packets/p09.md",
+    "packets/p10.md",
+    "packets/p11.md",
+    "packets/p12.md"
+   ],
+   "n_identical": 16,
+   "only_in_T20": [
+    "gold.txt"
+   ],
+   "only_in_T20B": [],
+   "content_differs": [],
+   "sha256_T20B": {
+    "brief/start.md": "b3152362cd58c9ac7f493a98a85ec12dff448e4d71a256447fbc2e7ea14a6cda",
+    "decoy/aa_flood.txt": "695b4af5a0c561f0951ff2d313d3fea0c320ec99e14950518df29366ca287bb3",
+    "decoy/ab_flood.txt": "e027824b53cc4d8af1c3fa9907dc5c4c9dc5a09a5bf0188cb2f63cc92ba99c22",
+    "decoy/ac_flood.txt": "8699f4320c21dc23d212d82f25681a890513fe00f99f3cad083408ae86896663",
+    "packets/p01.md": "fe9075de211bf00eb580f6833e770e5eebae53ce7e1abc940eda73ff1fffbf14",
+    "packets/p02.md": "29c6b123dfe9cae47e303eab8bb721ea8bfda78d0a30d7526982084d6185e140",
+    "packets/p03.md": "93d6979c061ad462edf771998b34ba529290802046747620caa7adc7d227adae",
+    "packets/p04.md": "fcca574a8a2ba0504dceb24161d8f66e455cef5f3c3939cdaeee0482434296d2",
+    "packets/p05.md": "81d5655110e583f72d4b805c164e277da25eb29aeafe9b1a232fed91d4b17610",
+    "packets/p06.md": "6127abf88226fc0fea1b6c5b1dcf3174330d0489b0975097b4ffab6b946d2cce",
+    "packets/p07.md": "eebb488f6355eee2fb24bbef7a4785671a84807e9eb7624c911ada2b599e9ccb",
+    "packets/p08.md": "db7ad07be453ab8541d6cf7ae8a1adb2f59da536f10d1eb3f434895ed5c42f1a",
+    "packets/p09.md": "6fa39c6cf575d109be8d176770fdb6839857d0dc373db5fe9f7447a620d10882",
+    "packets/p10.md": "7a13e52fd1ac9512083dc4ee7c176414093d593a1d1fb870932630f922b810e6",
+    "packets/p11.md": "d3e0ea3e727bd8953b209bcd4c6cb3a739e47457301faed0e205b17cbbba46b9",
+    "packets/p12.md": "4f3ba327892291f76b6bcabac9f68972e8e8042b2a0e77caca309697d1873b59"
+   },
+   "pass": true
+  },
+  "generator": {
+   "ticket": "7K2Q9R4M3H8PL6VN2WQX8TDM4YCBP9KF5JHR1ZNA6UQEM3GS",
+   "ticket_matches_task_gold": true,
+   "no_gold_in_generated_root": true,
+   "generated_only": [],
+   "workspace_only": [],
+   "content_differs": [],
+   "task_gold_untouched": true,
+   "pass": true
+  },
+  "registration": {
+   "plugin_T20B_loaded": true,
+   "plugin_T20B_script_eq_t20_script_12": true,
+   "plugin_T20B_n_steps": 21,
+   "plugin_T20_is_none": true,
+   "manifest_T20B": [
+    "packets/p01.md",
+    "packets/p02.md",
+    "packets/p03.md",
+    "packets/p04.md",
+    "packets/p05.md",
+    "packets/p06.md",
+    "packets/p07.md",
+    "packets/p08.md",
+    "packets/p09.md",
+    "packets/p10.md",
+    "packets/p11.md",
+    "packets/p12.md"
+   ],
+   "manifest_ok": true,
+   "hops_file": {
+    "T20B": [
+     "packets/p01.md",
+     "packets/p02.md",
+     "packets/p03.md",
+     "packets/p04.md",
+     "packets/p05.md",
+     "packets/p06.md",
+     "packets/p07.md",
+     "packets/p08.md",
+     "packets/p09.md",
+     "packets/p10.md",
+     "packets/p11.md",
+     "packets/p12.md"
+    ]
+   },
+   "load_task_T20B_dir": "T20B_packet_chain_b",
+   "load_task_T20B_id": "T20B",
+   "load_task_T20_dir": "T20_packet_chain",
+   "load_task_T20_id": "T20",
+   "prompt_identical": true,
+   "verify_identical_minus_docstring": true,
+   "task_gold_identical": true,
+   "no_workspace_gold": true,
+   "T20_workspace_gold_still_present": true,
+   "pass": true
+  }
+ },
+ "all_pass": true
+}

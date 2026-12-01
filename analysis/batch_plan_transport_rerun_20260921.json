@@ -1,0 +1,25 @@
+{
+  "_note": "2026-09-21 single rerun of T31C A0_baseline seed 2, which ended in llm_error:APIConnectionError. PREREG_A section 2: transport failures are labelled TRANSPORT, separated from policy outcomes, and rerun once. This is that one rerun.",
+  "cells": [
+    {
+      "id": "T31C_ours_s2_rerun",
+      "task": "T31C",
+      "arm": "A0_baseline",
+      "backend": "llm",
+      "model_id": "codestral-latest",
+      "base_url": "https://api.mistral.ai/v1",
+      "config_path": "configs/model_codestral.yaml",
+      "seeds": [
+        2
+      ],
+      "env": {
+        "ASCC_PROMPT": "v2",
+        "ASCC_TOOL_SHIM": "1",
+        "ASCC_DUMP_PROMPTS": "1",
+        "ASCC_WATCHDOG_TOKENS": "300000"
+      },
+      "est_prompt_tokens": 300000,
+      "est_completion_tokens": 5000
+    }
+  ]
+}

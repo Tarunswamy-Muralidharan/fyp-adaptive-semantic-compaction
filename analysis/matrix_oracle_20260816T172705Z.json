@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "T21",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 15,
+    "peak_tokens": 19226,
+    "agent_prompt_tokens": 65402,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 65402,
+    "wall_s": 4.01,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "tests\\test_pipeline.py:12: AssertionError\ntests\\test_pipeline.py:17: AssertionError\nE       AssertionError: assert 'B1234567' == 'AB123456'\ntests\\test_pipeline.py:21: AssertionError\ntests\\test_pipeline.py:30: AssertionError\ntests\\test_pipeline.py:37: AssertionError\nE       AssertionError: assert 'out.json' == 'summary.json'\ntests\\test_pipeline.py:43: AssertionError\nFAILED tests/test_pipeline.py::test_batch_limit_is_production_size - assert 6...\nFAILED tests/test_pipeline.py::test_clip_batch_uses_limit - assert [0, 1, 2, ...\nFAILED tests/test_pipeline.py::test_normalize_sku_strips_and_keeps_eight - As...\nFAILED tests/test_pipeline.py::test_vat_is_twenty_percent - assert 1500 == 2000\nFAILED tests/test_pipeline.py::test_line_total_includes_vat - assert 300 == 400\nFAILED tests/test_pipeline.py::test_emit_writes_summary_json - AssertionError...",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": []
+    },
+    "verify_stdout": "........                                                                 [100%]\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T21_C0_oracle_s0_20260816T172657Z"
+  },
+  {
+    "task_id": "T21",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 15,
+    "peak_tokens": 7347,
+    "agent_prompt_tokens": 33758,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 33758,
+    "wall_s": 3.92,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "tests\\test_pipeline.py:12: AssertionError\ntests\\test_pipeline.py:17: AssertionError\nE       AssertionError: assert 'B1234567' == 'AB123456'\ntests\\test_pipeline.py:21: AssertionError\ntests\\test_pipeline.py:30: AssertionError\ntests\\test_pipeline.py:37: AssertionError\nE       AssertionError: assert 'out.json' == 'summary.json'\ntests\\test_pipeline.py:43: AssertionError\nFAILED tests/test_pipeline.py::test_batch_limit_is_production_size - assert 6...\nFAILED tests/test_pipeline.py::test_clip_batch_uses_limit - assert [0, 1, 2, ...\nFAILED tests/test_pipeline.py::test_normalize_sku_strips_and_keeps_eight - As...\nFAILED tests/test_pipeline.py::test_vat_is_twenty_percent - assert 1500 == 2000\nFAILED tests/test_pipeline.py::test_line_total_includes_vat - assert 300 == 400\nFAILED tests/test_pipeline.py::test_emit_writes_summary_json - AssertionError...",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": []
+    },
+    "verify_stdout": "........                                                                 [100%]\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "backend": "oracle",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T21_C4_oracle_s0_20260816T172701Z"
+  }
+]

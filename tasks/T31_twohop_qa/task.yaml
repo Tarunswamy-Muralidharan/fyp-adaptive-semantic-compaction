@@ -1,0 +1,5 @@
+id: T31
+name: twohop_qa
+goal: Answer eight questions by following clue files to evidence files and write answers.json.
+acceptance: answers.json matches gold on all eight after Hotpot-style normalize (EM)
+progress: answers.json or notes/answers.txt

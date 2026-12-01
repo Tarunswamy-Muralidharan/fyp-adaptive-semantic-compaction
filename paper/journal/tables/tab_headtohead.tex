@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Head-to-head on the two hop-enforced question tasks: one agent model (Codestral), three seeds per cell, every compressor's own tokens billed to its policy. Peak and total are medians over the three episodes of a cell, passed or not.}
+\label{tab:headtohead}
+\begin{tabularx}{\linewidth}{Lcrrrr}
+\toprule
+Policy & Passes & Peak & Total & Compressor & Evidence read \\
+\midrule
+\multicolumn{6}{l}{\textit{T30C, eight-question lookup}} \\
+Threshold summariser & 3/3 & 49,533 & 57,045 & 3,355 & 8/8 every run \\
+ACON compressor (ported) & 2/3 & 7,584 & 72,778 & 59,452 & 8/8 every run \\
+Certificate (ours) & 3/3 & 7,999 & 77,728 & 0 & 8/8 every run \\
+\addlinespace[3pt]
+\multicolumn{6}{l}{\textit{T31C, eight-question two-hop}} \\
+Threshold summariser & 3/3 & 46,272 & 100,555 & 11,634 & 8/8 every run \\
+ACON compressor (ported) & 0/3 & 6,698 & 73,684 & 53,882 & 1/8 every run \\
+Certificate (ours) \textsuperscript{$\dagger$} & 2/3 & 7,925 & 150,958 & 0 & 2/8, 8/8, 8/8 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize A pass is counted only when the verifier passes \emph{and} every required evidence file was read to its end. $^\dagger$ Seed 2 of this cell ended in an API connection error before producing an answer; it is replaced by its single ledgered re-run (\S\ref{sec:validity}).}
+\end{table}

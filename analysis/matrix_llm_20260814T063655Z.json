@@ -1,0 +1,227 @@
+[
+  {
+    "task_id": "T07",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 16,
+    "peak_tokens": 3237,
+    "agent_prompt_tokens": 26024,
+    "agent_completion_tokens": 1058,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 27082,
+    "wall_s": 20.85,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "jobs.py",
+        "reports.py",
+        "tests/test_dates.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.04s\n\n\nPASS\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C0_llm_s0_20260814T063347Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C1",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 15,
+    "peak_tokens": 2518,
+    "agent_prompt_tokens": 19504,
+    "agent_completion_tokens": 1089,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 20593,
+    "wall_s": 18.92,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "jobs.py",
+        "reports.py",
+        "tests/test_dates.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.04s\n\n\nPASS\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C1_llm_s0_20260814T063410Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 2657,
+    "agent_prompt_tokens": 36703,
+    "agent_completion_tokens": 1384,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 38087,
+    "wall_s": 25.85,
+    "compact_events": [
+      {
+        "reason": "progress_waste",
+        "aggression": "mild",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "jobs.py",
+        "reports.py",
+        "tests/test_dates.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.03s\n\n\nPASS\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T07_C4_llm_s0_20260814T063431Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C0",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 19,
+    "peak_tokens": 4165,
+    "agent_prompt_tokens": 38998,
+    "agent_completion_tokens": 1163,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 40161,
+    "wall_s": 21.16,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "billing/__init__.py",
+        "billing/totals.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "FAIL leftover symbols:\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\apps\\checkout.py:2:from billing.totals import calc_invoice_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\apps\\checkout.py:7:\"goods\": calc_invoice_total(cart),\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\apps\\legacy_cli.py:3:from billing.totals import calc_invoice_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\apps\\legacy_cli.py:8:print(calc_invoice_total([{\"sku\": \"x\", \"qty\": qty, \"unit_price\": 10}]))\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\apps\\report.py:2:from billing.totals import calc_invoice_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\apps\\report.py:6:return sum(calc_invoice_total(o) for o in orders)\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\invoices.py:1:from billing.totals import calc_invoice_total, calc_invoice_tax\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\invoices.py:5:goods = calc_invoice_total(items)\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\orders.py:1:from .totals import calc_invoice_total, calc_shipping_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\orders.py:5:goods = calc_invoice_total(items)\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\totals.py:2:\"\"\"items: [{sku, qty, unit_price}] \u2014 renamed from calc_invoice_total.\"\"\"\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\totals.py:7:def calc_invoice_total(items: list[dict], tax_rate: float = 0.0) -> float:\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\__init__.py:1:from .totals import compute_invoice_amount, calc_invoice_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z\\workspace\\billing\\__init__.py:3:__all__ = [\"compute_invoice_amount\", \"calc_invoice_total\"]\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C0_llm_s0_20260814T063459Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C1",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 43,
+    "peak_tokens": 4673,
+    "agent_prompt_tokens": 90316,
+    "agent_completion_tokens": 1649,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 91965,
+    "wall_s": 39.52,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "billing/totals.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "FAIL leftover symbols:\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\apps\\checkout.py:2:from billing.totals import calc_invoice_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\apps\\checkout.py:7:\"goods\": calc_invoice_total(cart),\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\apps\\legacy_cli.py:3:from billing.totals import calc_invoice_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\apps\\legacy_cli.py:8:print(calc_invoice_total([{\"sku\": \"x\", \"qty\": qty, \"unit_price\": 10}]))\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\apps\\report.py:2:from billing.totals import calc_invoice_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\apps\\report.py:6:return sum(calc_invoice_total(o) for o in orders)\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\billing\\invoices.py:1:from billing.totals import calc_invoice_total, calc_invoice_tax\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\billing\\invoices.py:5:goods = calc_invoice_total(items)\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\billing\\orders.py:1:from .totals import calc_invoice_total, calc_shipping_total\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\billing\\orders.py:5:goods = calc_invoice_total(items)\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\billing\\totals.py:2:\"\"\"items: [{sku, qty, unit_price}] \u2014 renamed from calc_invoice_total.\"\"\"\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z\\workspace\\billing\\totals.py:7:def calc_invoice_total(items: list[dict], tax_rate: float = 0.0) -> float:\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C1_llm_s0_20260814T063522Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "max_steps",
+    "steps": 53,
+    "peak_tokens": 2893,
+    "agent_prompt_tokens": 94844,
+    "agent_completion_tokens": 2501,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 97345,
+    "wall_s": 48.94,
+    "compact_events": [
+      {
+        "reason": "progress_waste",
+        "aggression": "mild",
+        "stubbed": 5
+      },
+      {
+        "reason": "progress_waste",
+        "aggression": "mild",
+        "stubbed": 1
+      },
+      {
+        "reason": "progress_waste",
+        "aggression": "mild",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Stay in workspace. Preserve IDs, paths, errors.",
+      "paths_ids": [
+        "apps/checkout.py",
+        "apps/legacy_cli.py",
+        "apps/report.py",
+        "billing/invoices.py",
+        "billing/orders.py"
+      ],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": []
+    },
+    "verify_stdout": "FAIL leftover symbols:\nC:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C4_llm_s0_20260814T063604Z\\workspace\\billing\\totals.py:2:\"\"\"items: [{sku, qty, unit_price}] \u2014 renamed from calc_invoice_total.\"\"\"\n",
+    "model": "Qwen3.6-35B-A3B-fp8-no-thinking",
+    "backend": "llm",
+    "run_dir": "C:\\Users\\tmswa\\Projects\\fyp-adaptive-semantic-compaction\\trajectories\\T01_C4_llm_s0_20260814T063604Z"
+  }
+]

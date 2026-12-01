@@ -1,0 +1,166 @@
+{
+ "stamp": "20260920T034935Z",
+ "what": "eval/hazard_probe.rebuild at k=4 recency vs eval/divergence_probe.rebuild at k=4, same base prompt and same read order",
+ "run_dir": "T31_C7_llm_s0_20260915T064209Z",
+ "state": 4,
+ "recorded_step": 5,
+ "divergence_probe_decision_step": 5,
+ "read_order_divergence_probe": [
+  [
+   "questions.md",
+   1,
+   200
+  ],
+  [
+   "clues/c01.md",
+   1,
+   200
+  ],
+  [
+   "clues/c02.md",
+   1,
+   200
+  ],
+  [
+   "clues/c03.md",
+   1,
+   200
+  ],
+  [
+   "clues/c04.md",
+   1,
+   200
+  ],
+  [
+   "clues/c05.md",
+   1,
+   200
+  ],
+  [
+   "clues/c06.md",
+   1,
+   200
+  ],
+  [
+   "clues/c07.md",
+   1,
+   200
+  ],
+  [
+   "clues/c08.md",
+   1,
+   200
+  ],
+  [
+   "evidence/e08.md",
+   1,
+   200
+  ]
+ ],
+ "window_indices_k4_recency": [
+  6,
+  7,
+  8,
+  9
+ ],
+ "primary": {
+  "hazard_probe_sha256": "44209d494bab1fe86a85c0858a97560f369c8f98a0746571693b01507c2cedad",
+  "divergence_probe_sha256": "44209d494bab1fe86a85c0858a97560f369c8f98a0746571693b01507c2cedad",
+  "identical": true,
+  "n_messages": 11,
+  "raw_pages": [
+   "clues/c06.md",
+   "clues/c07.md",
+   "clues/c08.md",
+   "evidence/e08.md"
+  ]
+ },
+ "variants": {
+  "keep_actions=trailing": {
+   "identical_to_divergence_probe": true,
+   "n_messages": 11,
+   "kept": [],
+   "notes": [],
+   "sha256": "44209d494bab1fe86a85c0858a97560f369c8f98a0746571693b01507c2cedad"
+  },
+  "keep_actions=none": {
+   "identical_to_divergence_probe": true,
+   "n_messages": 11,
+   "kept": [],
+   "notes": [],
+   "sha256": "44209d494bab1fe86a85c0858a97560f369c8f98a0746571693b01507c2cedad"
+  },
+  "keep_actions=all": {
+   "identical_to_divergence_probe": false,
+   "n_messages": 13,
+   "kept": [
+    "list_dir"
+   ],
+   "notes": [],
+   "sha256": "f216c5098943028811d743e8a16d1e72217587b8e9d84f1e742e1c730c540e41"
+  },
+  "diary=recorded": {
+   "identical_to_divergence_probe": true,
+   "n_messages": 11,
+   "sha256": "44209d494bab1fe86a85c0858a97560f369c8f98a0746571693b01507c2cedad"
+  },
+  "diary=strip": {
+   "identical_to_divergence_probe": false,
+   "n_messages": 11,
+   "sha256": "81041b503764b1867c30b124c3d91f7e68cdf5c95917b11127b16aadcededdbe"
+  }
+ },
+ "end_to_end_build_cell": {
+  "identical_to_divergence_probe": false,
+  "n_messages": 9,
+  "read_before": [
+   "questions.md",
+   "clues/c01.md",
+   "clues/c02.md"
+  ],
+  "raw_pages": [
+   "questions.md",
+   "clues/c01.md",
+   "clues/c02.md"
+  ],
+  "reason": "build_cell derives the history from read_order(trace, j) = trace rows [0, j). This run made 8 parallel read_file calls in one turn (trace rows 2-9 = clues/c01..c08 from step 3), so 12 trace rows map to 5 prompts and rows [0, 4) are list_dir + questions.md + c01 + c02, not the 10 pages divergence_probe walks. The difference is the state-indexing assumption, not the rebuild."
+ },
+ "alignment": {
+  "T31_C7_llm_s0_20260915T064209Z": {
+   "n_prompts": 5,
+   "n_trace_rows": 12,
+   "checked": 4,
+   "aligned": false,
+   "one_row_per_prompt": false,
+   "mismatches": [
+    {
+     "state": 3,
+     "trace_row": 2,
+     "trace_tool": "read_file",
+     "trace_path": "clues/c01.md",
+     "prompt_result_head": "clues/c08.md lines 1-124 of 124 1|CLUE_FOR=Q8 2|query=In whi"
+    },
+    {
+     "state": 4,
+     "trace_row": 3,
+     "trace_tool": "read_file",
+     "trace_path": "clues/c02.md",
+     "prompt_result_head": "evidence/e08.md lines 1-134 of 134 1|QUESTION_ID=Q8 2|query="
+    }
+   ]
+  },
+  "T31C_C4_llm_s0_20260915T145721Z": {
+   "n_prompts": 27,
+   "n_trace_rows": 27,
+   "checked": 26,
+   "aligned": true,
+   "one_row_per_prompt": true,
+   "mismatches": []
+  }
+ },
+ "sources": {
+  "divergence_probe": "eval/divergence_probe.py (untouched)",
+  "hazard_probe": "eval/hazard_probe.py",
+  "test": "tests/test_hazard_probe.py::test_rebuild_matches_divergence_probe_at_k4"
+ }
+}

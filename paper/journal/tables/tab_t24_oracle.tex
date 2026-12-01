@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Real third-party code (T24), scripted reader. These are task-validity results: the reader is a fixed script with no model, so they show what each rule keeps, not how an agent behaves.}
+\label{tab:t24}
+\begin{tabularx}{\linewidth}{Lcrr}
+\toprule
+Rule & Verifier & Peak & Total \\
+\midrule
+Keep everything & pass & 44,226 & 462,217 \\
+Last 8 steps (matrix C1) & fail & 19,560 & 297,123 \\
+Shipped default, no constant recogniser & fail & 20,110 & 306,241 \\
+Certificate + full-read gate & pass & 20,668 & 310,709 \\
+Certificate (ours, as run) & pass & 20,891 & 306,245 \\
+Shipped default, raw window 4 & fail & 20,090 & 305,803 \\
+Adaptive chooser (C7) & fail & 20,090 & 305,803 \\
+Last 8 observations, no compressor & fail & 19,560 & 297,123 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize Four files copied unmodified from Microsoft's released ACON repository, 3,663 lines. A first sweep the same morning failed every arm, including keep-everything, because of a defect in the scripted finaliser; it was fixed and the sweep re-run (\S\ref{sec:validity}).}
+\end{table}

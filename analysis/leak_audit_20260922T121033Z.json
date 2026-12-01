@@ -1,0 +1,115 @@
+{
+ "stamp": "20260922T121033Z",
+ "rows": [
+  {
+   "task_dir": "T24_realcode",
+   "task_id": "T24",
+   "gold_source": "verify.py",
+   "gold": {
+    "MAX_LENGTH_TRUNCATE_CONTENT": "20000",
+    "DEFAULT_MAX_LEN_OUTPUT": "50000",
+    "MAX_OPERATIONS": "10000000",
+    "CACHE_SCHEMA_VERSION": "\"v2.2\"",
+    "TIMEOUT_DURATION": "30",
+    "ACTION_EXEC": "\"action_is_effective\"",
+    "DEFAULT_MODEL": "'gpt-4o-2024-05-13'",
+    "DEFAULT_RESULT_DIR": "'./results'"
+   },
+   "guessable": {
+    "MAX_LENGTH_TRUNCATE_CONTENT": [],
+    "DEFAULT_MAX_LEN_OUTPUT": [],
+    "MAX_OPERATIONS": [],
+    "CACHE_SCHEMA_VERSION": [],
+    "TIMEOUT_DURATION": [
+     "short_number"
+    ],
+    "ACTION_EXEC": [],
+    "DEFAULT_MODEL": [],
+    "DEFAULT_RESULT_DIR": []
+   },
+   "status": "ok",
+   "leaks": [
+    {
+     "file": "src/analysis_utils.py",
+     "line_no": 44,
+     "key": "CACHE_SCHEMA_VERSION",
+     "value": "\"v2.2\"",
+     "line": "CACHE_SCHEMA_VERSION = \"v2.2\""
+    },
+    {
+     "file": "src/env.py",
+     "line_no": 22,
+     "key": "TIMEOUT_DURATION",
+     "value": "30",
+     "line": "TIMEOUT_DURATION = 30"
+    },
+    {
+     "file": "src/env.py",
+     "line_no": 23,
+     "key": "ACTION_EXEC",
+     "value": "\"action_is_effective\"",
+     "line": "ACTION_EXEC = \"action_is_effective\""
+    },
+    {
+     "file": "src/eval_main.py",
+     "line_no": 19,
+     "key": "DEFAULT_MODEL",
+     "value": "'gpt-4o-2024-05-13'",
+     "line": "DEFAULT_MODEL = 'gpt-4o-2024-05-13'"
+    },
+    {
+     "file": "src/eval_main.py",
+     "line_no": 21,
+     "key": "DEFAULT_RESULT_DIR",
+     "value": "'./results'",
+     "line": "DEFAULT_RESULT_DIR = './results'"
+    },
+    {
+     "file": "src/local_python_executor.py",
+     "line_no": 45,
+     "key": "MAX_LENGTH_TRUNCATE_CONTENT",
+     "value": "20000",
+     "line": "MAX_LENGTH_TRUNCATE_CONTENT = 20000"
+    },
+    {
+     "file": "src/local_python_executor.py",
+     "line_no": 75,
+     "key": "DEFAULT_MAX_LEN_OUTPUT",
+     "value": "50000",
+     "line": "DEFAULT_MAX_LEN_OUTPUT = 50000"
+    },
+    {
+     "file": "src/local_python_executor.py",
+     "line_no": 76,
+     "key": "MAX_OPERATIONS",
+     "value": "10000000",
+     "line": "MAX_OPERATIONS = 10000000"
+    }
+   ],
+   "n_leak_lines": 8,
+   "leaks_by_key": {
+    "MAX_LENGTH_TRUNCATE_CONTENT": 1,
+    "DEFAULT_MAX_LEN_OUTPUT": 1,
+    "MAX_OPERATIONS": 1,
+    "CACHE_SCHEMA_VERSION": 1,
+    "TIMEOUT_DURATION": 1,
+    "ACTION_EXEC": 1,
+    "DEFAULT_MODEL": 1,
+    "DEFAULT_RESULT_DIR": 1
+   },
+   "own_lines_by_key": {
+    "MAX_LENGTH_TRUNCATE_CONTENT": 0,
+    "DEFAULT_MAX_LEN_OUTPUT": 0,
+    "MAX_OPERATIONS": 0,
+    "CACHE_SCHEMA_VERSION": 0,
+    "TIMEOUT_DURATION": 0,
+    "ACTION_EXEC": 0,
+    "DEFAULT_MODEL": 0,
+    "DEFAULT_RESULT_DIR": 0
+   },
+   "n_guessable": 0,
+   "n_soft_flags": 1,
+   "pass": false
+  }
+ ]
+}

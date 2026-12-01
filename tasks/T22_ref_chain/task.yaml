@@ -1,0 +1,5 @@
+id: T22
+name: ref_chain
+goal: Set RATES in target.py to the eight authoritative RATE_Rnn constants from refs/r01..r08 in order so pytest is green.
+acceptance: python -m pytest -q exits 0 and target.py contains the correct RATES list
+progress: a refs file is read or target.py is edited

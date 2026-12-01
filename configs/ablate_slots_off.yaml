@@ -1,0 +1,78 @@
+# Experiment knobs. Phase 0: keys only.
+# Lock model.snapshot before any Phase 1 smoke run.
+# All conditions share the same model / caps.
+#
+# One-off copy of default.yaml for C4 slots-off ablation.
+# Do not use this file as the locked default snapshot.
+
+run:
+  seed: 0
+  condition: C0   # C0 | C1 | C2 | C3 | C4
+  notes: "phase0-skeleton"
+
+model:
+  provider: inferx
+  snapshot: Qwen3.6-35B-A3B-fp8-no-thinking
+  base_url: https://model.inferx.net/endpoints/v1
+  temperature: 0.0
+  max_tokens: 1024
+
+caps:
+  max_steps: 80
+  max_tokens_episode: 2000000   # agent + compressor; hard kill
+  tokenizer: vendor_usage      # vendor_usage | local_tiktoken
+
+logging:
+  trajectory_dir: trajectories/
+  log_tokens_in: true
+  log_tokens_out: true
+  log_compressor_tokens: true
+  log_peak_tokens: true
+
+# C1
+window:
+  k: 8
+
+# C2
+schedule:
+  every_n_turns: 6
+
+# C3 (ACON-like history threshold)
+threshold:
+  T_hist: 4096
+  T_obs: 1024          # unused until we add obs-only compression
+
+# C4
+adaptive:
+  B_mild: 3000
+  B_strong: 5000
+  theta: 500
+  progress_events: true
+  slots_enabled: false   # Phase 4 ablation: set false
+  ingest_clip: true     # observation masking after harvest
+  ingest_chars: 1600    # extractive keep budget per old dump
+  k_raw: 2              # last N tool dumps stay raw
+  llm_strong: false     # LLM summary off; JetBrains found masking cheaper
+
+protected_slots:
+  - goal
+  - acceptance
+  - rules
+  - paths_ids
+  - last_error
+  - plan_status
+
+# C5 / C6 off until Phase 3+
+optional:
+  agentdiet:
+    enabled: false
+    a: 2
+    b: 1
+    theta: 500
+  llmlingua2:
+    enabled: false
+
+compressor:
+  # Same snapshot as model unless an ablation is pre-registered.
+  snapshot: inherit
+  prompt_id: generic_v0

@@ -1,0 +1,232 @@
+{
+ "written": "20261021T093254Z",
+ "corpus": [
+  "tasks/T24_realcode/workspace/src/analysis_utils.py",
+  "tasks/T24_realcode/workspace/src/env.py",
+  "tasks/T24_realcode/workspace/src/eval_main.py",
+  "tasks/T24_realcode/workspace/src/local_python_executor.py"
+ ],
+ "caveat": "regex frozen 2026-09-15, before this corpus existed (held out for the regex). page_stmt written 2026-09-24 after seeing these files (NOT held out).",
+ "summary": {
+  "constants": 23,
+  "multiline": 6,
+  "regex_whole": 11,
+  "regex_partial": 5,
+  "regex_missed": 7,
+  "page_stmt_whole": 23,
+  "page_stmt_cut_by_page_edge": 0,
+  "page_stmt_missed": 0,
+  "page_stmt_wrong": 0,
+  "pages": 20,
+  "pages_that_parse_on_their_own": 5
+ },
+ "rows": [
+  {
+   "file": "analysis_utils.py",
+   "name": "MODEL_PRICING",
+   "multiline": true,
+   "value_chars": 333,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole"
+  },
+  {
+   "file": "analysis_utils.py",
+   "name": "CACHE_SCHEMA_VERSION",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "\"v2.2\"",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "analysis_utils.py",
+   "name": "APPWORLD_BASE_PATH",
+   "multiline": false,
+   "value_chars": 41,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole"
+  },
+  {
+   "file": "analysis_utils.py",
+   "name": "OFFICEBENCH_BASE_PATH",
+   "multiline": false,
+   "value_chars": 44,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole"
+  },
+  {
+   "file": "analysis_utils.py",
+   "name": "SMOLAGENTS_BASE_PATH",
+   "multiline": false,
+   "value_chars": 43,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole"
+  },
+  {
+   "file": "analysis_utils.py",
+   "name": "APPWORLD_BASE_PATHS",
+   "multiline": false,
+   "value_chars": 95,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole"
+  },
+  {
+   "file": "analysis_utils.py",
+   "name": "OFFICEBENCH_BASE_PATHS",
+   "multiline": false,
+   "value_chars": 101,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole"
+  },
+  {
+   "file": "analysis_utils.py",
+   "name": "SMOLAGENTS_BASE_PATHS",
+   "multiline": false,
+   "value_chars": 99,
+   "regex": "missed",
+   "regex_value": null,
+   "page_stmt": "whole"
+  },
+  {
+   "file": "env.py",
+   "name": "TIMEOUT_DURATION",
+   "multiline": false,
+   "value_chars": 2,
+   "regex": "whole",
+   "regex_value": "30",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "env.py",
+   "name": "ACTION_EXEC",
+   "multiline": false,
+   "value_chars": 21,
+   "regex": "whole",
+   "regex_value": "\"action_is_effective\"",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "eval_main.py",
+   "name": "DEFAULT_MODEL",
+   "multiline": false,
+   "value_chars": 19,
+   "regex": "whole",
+   "regex_value": "'gpt-4o-2024-05-13'",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "eval_main.py",
+   "name": "DEFAULT_TAG",
+   "multiline": false,
+   "value_chars": 6,
+   "regex": "whole",
+   "regex_value": "'test'",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "eval_main.py",
+   "name": "DEFAULT_RESULT_DIR",
+   "multiline": false,
+   "value_chars": 11,
+   "regex": "whole",
+   "regex_value": "'./results'",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "eval_main.py",
+   "name": "DEFAULT_OUTPUT_SUBDIR",
+   "multiline": false,
+   "value_chars": 9,
+   "regex": "whole",
+   "regex_value": "'outputs'",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "BASE_BUILTIN_MODULES",
+   "multiline": true,
+   "value_chars": 165,
+   "regex": "partial",
+   "regex_value": "[",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "MAX_LENGTH_TRUNCATE_CONTENT",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "20000",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "ERRORS",
+   "multiline": true,
+   "value_chars": 171,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "DEFAULT_MAX_LEN_OUTPUT",
+   "multiline": false,
+   "value_chars": 5,
+   "regex": "whole",
+   "regex_value": "50000",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "MAX_OPERATIONS",
+   "multiline": false,
+   "value_chars": 8,
+   "regex": "whole",
+   "regex_value": "10000000",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "MAX_WHILE_ITERATIONS",
+   "multiline": false,
+   "value_chars": 7,
+   "regex": "whole",
+   "regex_value": "1000000",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "BASE_PYTHON_TOOLS",
+   "multiline": true,
+   "value_chars": 1097,
+   "regex": "partial",
+   "regex_value": "{",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "DANGEROUS_MODULES",
+   "multiline": true,
+   "value_chars": 145,
+   "regex": "partial",
+   "regex_value": "[",
+   "page_stmt": "whole"
+  },
+  {
+   "file": "local_python_executor.py",
+   "name": "DANGEROUS_FUNCTIONS",
+   "multiline": true,
+   "value_chars": 196,
+   "regex": "partial",
+   "regex_value": "[",
+   "page_stmt": "whole"
+  }
+ ]
+}
