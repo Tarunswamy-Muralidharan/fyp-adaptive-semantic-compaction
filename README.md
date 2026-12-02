@@ -24,6 +24,24 @@ Open the [benchmark demo](http://localhost:8800/chat) for the packaged tasks. Sc
 
 Live runs require your own provider key and can incur charges. The [model configuration notes](configs/README_models.md) describe the Codestral setup used for the journal comparison. Provide credentials through your local environment or `.env`.
 
+## How Jev works in Codebase Chat
+
+Set an OpenRouter key as `OPENROUTER_API_KEY` and enable **Use Jev for quick facts and answer checks** after uploading a codebase. The checkbox applies to the first successful question after an upload. Follow-up questions use regular C4 chat.
+
+1. **Find a value.** Ask “What is the maximum number of open loans specified in the rules module?” with the library loans ZIP. The site finds candidate declarations, Jev picks the line that answers the question, and the site displays **3** with its source citation. This uses zero NVIDIA agent calls.
+2. **Check a harder answer.** If the question needs more code, the answering model drafts a response. Small uploads and explicitly requested line ranges can be read together. On larger exploratory questions, the C4 agent reads through file tools. The server checks the cited lines and recalculates supported equations, then Jev checks the draft against the source. The model can revise once. The site withholds the answer if verification still fails.
+
+OpenRouter receives the question, source used by the lookup or review, and any draft being checked. For small uploads, the review can use the full upload.
+
+| Matched live test | Regular C4 | Jev workflow |
+| --- | --- | --- |
+| Three direct lookups | 3 passed, 19,178 tokens | 3 passed, 1,611 tokens |
+| Four reasoning and source-reading cases | 1 passed, 63,136 tokens | 3 passed, 1 withheld, 28,470 tokens |
+
+The harder-question totals include unsuccessful attempts. In the broader live test, three questions were withheld. The [baseline runs](analysis/jev_head_to_head_live.jsonl), [verified workflow runs](analysis/jev_verified_final.jsonl), and [late-fee recheck](analysis/jev_fee_recheck.jsonl) include the per-question results.
+
+Run `python -m eval.jev_codebase` for the [routing comparison](eval/jev_codebase.py). The tightened lookup rules answered 27 of 50 questions correctly and deferred 23. Run `python -m eval.jev_quality --help` for the [live and offline answer checks](eval/jev_quality.py).
+
 ## Project map
 
 | Path | Contents |

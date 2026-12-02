@@ -801,7 +801,7 @@ class Handler(BaseHTTPRequestHandler):
                     body = json.loads(self._body(32 * 1024))
                     if not isinstance(body, dict):
                         raise ChatError("Enter a question.")
-                    return self._send(CODEBASES.ask(ident, body.get("question")), 202)
+                    return self._send(CODEBASES.ask(ident, body.get("question"), use_jev=body.get("use_jev") is True), 202)
                 if not ask and method == "GET":
                     return self._send(CODEBASES.status(ident))
                 if not ask and method == "DELETE":

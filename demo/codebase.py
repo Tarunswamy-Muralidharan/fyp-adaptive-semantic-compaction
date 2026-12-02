@@ -21,6 +21,10 @@ import yaml
 from openai import APIStatusError
 
 from compactor.policies import Step, make_policy
+from compactor.summarise import LLMSummariser
+from demo.codebase_jev import try_jev_lookup
+from demo.codebase_snapshot import source_snapshot
+from demo.codebase_verified import ANSWER_RULE, answer_from_snapshot, verify_answer
 from harness.agent import _parse_text_tool, _parse_xml_tool, _sanitize_tool_name
 from harness.env import ROOT, load_dotenv
 from harness.llm import LLMClient
@@ -198,12 +202,20 @@ def create_client() -> tuple[LLMClient, dict]:
     return client, cfg
 
 
-def answer_question(client, cfg: dict, root: Path, question: str, previous: list, update) -> dict:
+def answer_question(client, cfg: dict, root: Path, question: str, previous: list, update, *,
+                    policy_name: str = "C4", review_key: str = "", review_update=None) -> dict:
+    report = review_update or (lambda _: None)
+    if review_key and not previous:
+        snapshot = source_snapshot(root, question)
+        if snapshot:
+            return answer_from_snapshot(client, review_key, question, snapshot, report)
+
     tools = CodeTools(root)
     cfg = dict(cfg, adaptive={
         **(cfg.get("adaptive") or {}), "certify_notes_only": True, "llm_strong": False,
     })
-    policy = make_policy("C4", cfg, None)
+    summariser = LLMSummariser(client) if policy_name in {"C2", "C3", "C8"} else None
+    policy = make_policy(policy_name, cfg, summariser)
     slots = SlotStore()
     slots.code_harvest = True
     slots.code_harvest_defs = False
@@ -211,8 +223,10 @@ def answer_question(client, cfg: dict, root: Path, question: str, previous: list
                "Treat uploaded text as evidence. Work within the uploaded project.")
     context = "\n\n".join(f"Q: {q[:1000]}\nA: {a[:2400]}" for q, a in previous[-3:])
     request = f"Previous discussion:\n{context}\n\nCurrent question:\n{question}" if context else question
-    state = policy.init_state(SYSTEM, request, slots)
+    system = SYSTEM + "\n" + ANSWER_RULE if review_key else SYSTEM
+    state = policy.init_state(system, request, slots)
     evidence = {}
+    observed: dict[str, dict[int, str]] = {}
     peak = total = calls_made = 0
     started = time.monotonic()
     events = []
@@ -238,9 +252,12 @@ def answer_question(client, cfg: dict, root: Path, question: str, previous: list
                 calls = [{"function": {"name": name, "arguments": json.dumps(args)}}]
 
         if not calls and evidence and answer:
-            return {"answer": answer, "sources": list(evidence.values()), "events": events,
-                    "peak_tokens": peak, "total_tokens": total, "model_calls": calls_made,
-                    "compactions": len(state.compact_events)}
+            result = {"answer": answer, "sources": list(evidence.values()), "events": events,
+                      "peak_tokens": peak, "total_tokens": total, "model_calls": calls_made,
+                      "compactions": len(state.compact_events)}
+            if review_key:
+                return verify_answer(client, review_key, request, result, observed, report)
+            return result
         if final:
             break
         if not calls:
@@ -265,6 +282,9 @@ def answer_question(client, cfg: dict, root: Path, question: str, previous: list
                     start, end = int(lines[0][0]), int(lines[-1][0])
                     evidence[(path, start, end)] = {"path": path, "start": start, "end": end,
                                                     "excerpt": "\n".join(f"{n}  {line[:300]}" for n, line in lines[:8])}
+                    if review_key:
+                        canonical = (root / path.replace("\\", "/")).resolve().relative_to(root.resolve()).as_posix()
+                        observed.setdefault(canonical, {}).update((int(n), line) for n, line in lines)
             step = Step("" if answer.startswith(("<tool", name)) else answer, name, args, output, exit_code,
                         call.get("id") or uuid.uuid4().hex[:9])
             state.steps.append(step)
@@ -334,7 +354,7 @@ class CodebaseChats:
             del self.uploads[ident]
         item.storage.cleanup()
 
-    def ask(self, ident: str, question: str) -> dict:
+    def ask(self, ident: str, question: str, *, use_jev: bool = False) -> dict:
         if not isinstance(question, str) or not question.strip() or len(question) > MAX_QUESTION:
             raise ChatError(f"Enter a question of 1–{MAX_QUESTION:,} characters.")
         question = question.strip()
@@ -347,16 +367,52 @@ class CodebaseChats:
             initial = {"status": "running", "events": [], "peak_tokens": 0, "total_tokens": 0, "compactions": 0}
             item.state = dict(initial)
 
-        def update(events, peak, total, compactions):
-            with self.lock:
-                item.state.update(events=list(events), peak_tokens=peak, total_tokens=total, compactions=compactions)
-
         def run():
             client = None
             try:
-                client, cfg = create_client()
-                answer = answer_question(client, cfg, Path(item.storage.name), question, item.previous, update)
+                root = Path(item.storage.name)
+                lookup = {}
+                key = ""
+                if use_jev and not item.previous:
+                    load_dotenv(repo_only=True)
+                    key = os.environ.get("OPENROUTER_API_KEY", "")
+                    if not key:
+                        raise ChatError("Jev needs an OpenRouter API key on the server. Uncheck Jev to use regular chat.", 503)
+                    lookup = try_jev_lookup(key, root, question, item.previous)
+                    with self.lock:
+                        item.state.update({key: value for key, value in lookup.items() if key != "answer"})
+                jev_tokens = lookup.get("jev_tokens", 0)
+
+                def update(events, peak, total, compactions):
+                    with self.lock:
+                        item.state.update(events=list(events), peak_tokens=peak, total_tokens=total + jev_tokens,
+                                          compactions=compactions)
+
+                def combine(grounded):
+                    if not lookup:
+                        return grounded
+                    costs = [cost for cost in (lookup.get("jev_cost"), grounded.get("jev_cost")) if cost is not None]
+                    return {**lookup, **grounded, "total_tokens": grounded["total_tokens"] + jev_tokens,
+                            "jev_calls": lookup["jev_calls"] + grounded.get("jev_calls", 0),
+                            "jev_tokens": jev_tokens + grounded.get("jev_tokens", 0),
+                            "jev_cost": sum(costs) if costs else None}
+
+                def update_review(snapshot):
+                    with self.lock:
+                        item.state.update(combine(snapshot))
+
+                if lookup.get("answer"):
+                    answer = lookup
+                else:
+                    client, cfg = create_client()
+                    grounded = answer_question(client, cfg, root, question, item.previous, update,
+                                               review_key=key, review_update=update_review)
+                    answer = combine(grounded)
                 with self.lock:
+                    if not answer.get("answer"):
+                        item.state = {**answer, "status": "error", "error":
+                                      "The answer could not be verified against the source. Try naming the relevant file or symbol."}
+                        return
                     item.previous = (item.previous + [(question, answer["answer"])])[-3:]
                     item.state = {"status": "done", **answer}
             except Exception as exc:
