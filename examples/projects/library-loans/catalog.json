@@ -1,0 +1,6 @@
+{
+  "BK101": {"name": "Clean Code", "type": "book"},
+  "BK202": {"name": "Designing Data-Intensive Applications", "type": "book"},
+  "EQ301": {"name": "USB microphone", "type": "equipment"},
+  "EQ412": {"name": "Portable projector", "type": "equipment"}
+}

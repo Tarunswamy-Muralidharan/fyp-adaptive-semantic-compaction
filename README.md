@@ -18,6 +18,8 @@ Start the demo with `python demo/server.py` and open <http://localhost:8800>. Us
 
 Codebase chat needs a live model API key. With the default NVIDIA model, set `NVIDIA_API_KEY` in your shell or the repo's `.env`. Set `ASCC_CODEBASE_CONFIG` to the path of another model YAML to change providers. Questions and selected source excerpts are sent to that provider. Each upload supports up to 32 MiB and 2,500 entries, with a 1 MiB limit per UTF-8 or UTF-16 text file. The uploader skips common credential files, dependency directories, and binary files.
 
+The [sample codebases](examples/README.md) include upload-ready ZIPs, runnable source, and questions with expected answers.
+
 Open the [benchmark demo](http://localhost:8800/chat) for the packaged tasks. Scripted benchmark mode runs without API calls.
 
 Live runs require your own provider key and can incur charges. The [model configuration notes](configs/README_models.md) describe the Codestral setup used for the journal comparison. Provide credentials through your local environment or `.env`.

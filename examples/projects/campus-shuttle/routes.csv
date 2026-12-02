@@ -1,0 +1,6 @@
+id,name,distance_km,capacity,base_fare
+BLUE,Library Loop,8,10,60
+GREEN,Hostel Express,12,4,80
+ORANGE,Sports Centre,10,8,70
+RED,Main Gate,5,12,40
+PURPLE,Research Park,16,6,95
