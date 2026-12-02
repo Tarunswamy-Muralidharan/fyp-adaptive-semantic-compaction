@@ -44,11 +44,15 @@ if str(ROOT) not in sys.path:      # server.py runs with demo/ on the path, not 
     sys.path.insert(0, str(ROOT))  # so harness.* and compactor.* would not import
 
 from harness.slots import CONST_RE as SLOT_CONST_RE  # noqa: E402  (needs ROOT on the path)
+from codebase import ChatError, CodebaseChats, MAX_UPLOAD  # noqa: E402
 
 TRAJ = ROOT / "trajectories"
 PORT = int(os.environ.get("ASCC_DEMO_PORT", "8800"))
 PAGE = ROOT / "demo" / "live.html"
 CHAT = ROOT / "demo" / "chat.html"
+UPLOAD_CHAT = ROOT / "demo" / "codebase.html"
+CODEBASES = CodebaseChats()
+CODEBASE_ROUTE = re.compile(r"/api/codebase/([0-9a-f]{32})(/ask)?\Z")
 
 # task id -> (folder, the name a reviewer sees, one line of detail)
 TASKS = {
@@ -768,10 +772,55 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):                      # keep the console clean during a demo
         return
 
+    def _body(self, limit: int) -> bytes:
+        size = int(self.headers.get("Content-Length", "0"))
+        if size < 1:
+            raise ChatError("The request is empty.")
+        if size > limit:
+            raise ChatError(f"The request is too large (limit {limit // 1024} KiB).", 413)
+        raw = self.rfile.read(size)
+        if len(raw) != size:
+            raise ChatError("The request ended before the upload finished.")
+        return raw
+
+    def _codebase_api(self, path: str, method: str):
+        try:
+            host = self.headers.get("Host", "").casefold()
+            origin = self.headers.get("Origin")
+            if not re.fullmatch(r"(?:localhost|127\.0\.0\.1)(?::[0-9]{1,5})?", host) or (
+                origin is not None and origin.casefold() != f"http://{host}"
+            ):
+                raise ChatError("Open the upload page on this computer's localhost address.", 403)
+            if path == "/api/codebase" and method == "POST":
+                upload = CODEBASES.upload(self.headers.get("Content-Type", ""), self._body(MAX_UPLOAD))
+                return self._send(upload, 201)
+            route = CODEBASE_ROUTE.fullmatch(path)
+            if route:
+                ident, ask = route.groups()
+                if ask and method == "POST":
+                    body = json.loads(self._body(32 * 1024))
+                    if not isinstance(body, dict):
+                        raise ChatError("Enter a question.")
+                    return self._send(CODEBASES.ask(ident, body.get("question")), 202)
+                if not ask and method == "GET":
+                    return self._send(CODEBASES.status(ident))
+                if not ask and method == "DELETE":
+                    CODEBASES.remove(ident)
+                    return self._send({"ok": True})
+            raise ChatError("Unknown codebase endpoint.", 404)
+        except ChatError as exc:
+            return self._send({"error": str(exc)}, exc.status)
+        except (ValueError, UnicodeDecodeError):
+            return self._send({"error": "Invalid request."}, 400)
+
     def do_GET(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)
-        if u.path in ("/", "/index.html", "/chat"):     # the clean chat screen is the front door
+        if u.path in ("/", "/codebase"):
+            return self._send(UPLOAD_CHAT.read_bytes(), ctype="text/html; charset=utf-8")
+        if u.path.startswith("/api/codebase"):
+            return self._codebase_api(u.path, "GET")
+        if u.path in ("/index.html", "/chat"):
             return self._send(CHAT.read_bytes(), ctype="text/html; charset=utf-8")
         if u.path == "/detail":                          # the instrumented view, for questions
             return self._send(PAGE.read_bytes(), ctype="text/html; charset=utf-8")
@@ -835,6 +884,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path.startswith("/api/codebase"):
+            return self._codebase_api(u.path, "POST")
         if u.path != "/api/start":
             return self._send({"error": "not found"}, 404)
         n = int(self.headers.get("Content-Length") or 0)
@@ -861,6 +912,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send({"error": "a run is already in progress"}, 409)
         launch(task, policy, mode)
         return self._send({"ok": True, "task": task, "policy": policy, "mode": mode})
+
+    def do_DELETE(self):
+        return self._codebase_api(urlparse(self.path).path, "DELETE")
 
 
 if __name__ == "__main__":

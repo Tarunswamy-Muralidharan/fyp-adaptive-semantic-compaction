@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask your codebase · ASCC</title>
+<style>
+  :root{color-scheme:light;--ink:#142630;--muted:#526772;--line:#dce6ea;--panel:#f6f9fa;
+        --accent:#096a83;--accent-dark:#075367;--tint:#eff8fa;--error:#a33933}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;color:var(--ink);background:#fff;font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+  button,textarea{font:inherit}
+  a{color:var(--accent-dark)}
+  button{cursor:pointer}
+  button:disabled{cursor:default;opacity:.5}
+  :is(button,a,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  header{border-bottom:1px solid var(--line)}
+  nav{max-width:1160px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:720;letter-spacing:.03em;margin-right:auto}
+  nav a{font-size:14px;text-decoration:none;color:var(--muted)}
+  nav a[aria-current=page]{color:var(--accent-dark);font-weight:650}
+  main{max-width:1160px;margin:auto;padding:36px 24px 24px}
+  h1,h2,h3,p{margin:0}
+  h1{font-size:clamp(28px,5vw,43px);line-height:1.12;font-weight:680;letter-spacing:-.045em}
+  .intro{color:var(--muted);margin-top:9px}
+  .workspace{display:grid;grid-template-columns:minmax(220px,278px) minmax(0,1fr);gap:22px;margin-top:27px;align-items:start}
+  aside,.conversation{border:1px solid var(--line);border-radius:14px;min-width:0}
+  aside{padding:16px;background:var(--panel)}
+  h2{font-size:16px;font-weight:680}
+  .drop{margin-top:13px;border:1px dashed #90aeb8;border-radius:10px;text-align:center;padding:17px 9px 12px;background:#fff}
+  .drop.over{background:var(--tint);border-color:var(--accent)}
+  .drop p{font-weight:610}
+  .drop small{display:block;color:var(--muted);margin:4px 0 12px}
+  .buttons{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+  .secondary,.primary,.suggestion{border:1px solid #bcd0d8;background:#fff;color:var(--accent-dark);padding:6px 10px;border-radius:8px;font-weight:600}
+  .primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:8px 16px}
+  .primary:not(:disabled):hover{background:var(--accent-dark)}
+  .secondary:not(:disabled):hover,.suggestion:hover{background:var(--tint)}
+  .subtle{color:var(--muted);font-size:13px}
+  #upload-status{margin-top:10px}
+  #upload-status.error,.failure{color:var(--error)}
+  .files{margin-top:13px}
+  .file-list{list-style:none;margin:8px 0 12px;padding:0;max-height:270px;overflow:auto}
+  .file-list li{padding:4px 0;border-bottom:1px solid var(--line);font:12px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+  .conversation{display:flex;flex-direction:column;min-height:min(62vh,590px)}
+  .metrics{display:flex;gap:7px 20px;flex-wrap:wrap;padding:10px 17px;border-bottom:1px solid var(--line);background:var(--panel);
+           border-radius:14px 14px 0 0;color:var(--muted);font-size:12px}
+  .metrics b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .thread{flex:1;min-height:320px;max-height:57vh;overflow:auto;padding:20px}
+  .empty{max-width:440px;margin:48px auto 20px;text-align:center}
+  .empty h2{font-size:19px}
+  .empty p{color:var(--muted);margin:6px 0 14px}
+  .suggestion{font-size:13px;margin:3px}
+  .turn{padding:14px 0}
+  .turn + .turn{border-top:1px solid var(--line)}
+  .question{margin-left:auto;max-width:85%;width:fit-content;padding:9px 13px;border-radius:11px;
+            background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere}
+  .answer{margin-top:12px;color:var(--ink);overflow-wrap:anywhere}
+  .answer-text{white-space:pre-wrap}
+  .answer-text code{padding:1px 4px;border-radius:4px;background:var(--panel);font-size:.92em}
+  pre{margin:8px 0;padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+      white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,Consolas,monospace}
+  .activity{margin-top:10px;color:var(--muted);font-size:13px}
+  .activity ul{margin:4px 0;padding-left:20px;overflow-wrap:anywhere}
+  details{margin-top:12px}
+  summary{font-weight:620;cursor:pointer}
+  .source{margin-top:6px;padding-left:11px;border-left:2px solid var(--line)}
+  .source summary{font:13px/1.55 ui-monospace,Consolas,monospace;color:var(--accent-dark);overflow-wrap:anywhere}
+  form{border-top:1px solid var(--line);padding:13px 16px 11px}
+  .composer{display:flex;align-items:flex-end;gap:10px}
+  textarea{min-width:0;flex:1;resize:vertical;max-height:150px;padding:8px 11px;border:1px solid #bcd0d8;border-radius:8px;color:var(--ink)}
+  form p{margin-top:6px}
+  @media(max-width:740px){
+    nav{padding:10px 15px;gap:10px}
+    main{padding:24px 14px}
+    .workspace{grid-template-columns:1fr;gap:13px;margin-top:17px}
+    .thread{min-height:240px;max-height:60vh;padding:12px}
+    .metrics{padding:8px 11px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Demo">
+    <span class="brand">ASCC</span>
+    <a href="/codebase" aria-current="page">Codebase chat</a>
+    <a href="/chat">Benchmark demo</a>
+    <a href="/acon">ACON comparison</a>
+  </nav>
+</header>
+<main>
+  <h1>Ask your codebase</h1>
+  <p class="intro">Upload source files and ask how the project works. See the evidence the agent reads as it answers.</p>
+  <div class="workspace">
+    <aside aria-labelledby="upload-heading">
+      <h2 id="upload-heading">Project files</h2>
+      <div class="drop" id="drop">
+        <p>Drop a ZIP or source files</p>
+        <small>Up to 32 MiB per upload</small>
+        <div class="buttons">
+          <button type="button" class="secondary" id="files-button">Choose files</button>
+          <button type="button" class="secondary" id="folder-button">Choose folder</button>
+        </div>
+        <input id="files-input" type="file" multiple hidden>
+        <input id="folder-input" type="file" webkitdirectory multiple hidden>
+      </div>
+      <p id="upload-status" class="subtle" role="status"></p>
+      <div class="files" id="file-panel" hidden>
+        <ul id="file-list" class="file-list" aria-label="Uploaded files"></ul>
+        <button type="button" id="remove" class="secondary">Remove upload</button>
+      </div>
+    </aside>
+
+    <section class="conversation" aria-label="Codebase conversation">
+      <div class="metrics" id="metrics" hidden>
+        <span>Peak prompt <b id="peak">—</b> tokens</span>
+        <span>Total <b id="total">—</b> tokens</span>
+        <span>Compaction events <b id="events">—</b></span>
+      </div>
+      <div class="thread" id="thread">
+        <div class="empty" id="empty">
+          <h2 id="empty-title">Start by adding a codebase</h2>
+          <p id="empty-detail">Choose a ZIP, a folder, or individual text files.</p>
+          <div id="suggestions" hidden>
+            <button type="button" class="suggestion">Where does this app start?</button>
+            <button type="button" class="suggestion">How is this project organized?</button>
+          </div>
+        </div>
+      </div>
+      <form id="ask-form">
+        <div class="composer">
+          <textarea id="question" rows="2" maxlength="4000" aria-label="Question" placeholder="Ask about this codebase…" disabled></textarea>
+          <button type="submit" class="primary" id="ask-button" disabled>Ask</button>
+        </div>
+        <p class="subtle">Live answers send relevant source excerpts and questions to the configured model provider.</p>
+      </form>
+    </section>
+  </div>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const thread = byId('thread');
+  const questionInput = byId('question');
+  const form = byId('ask-form');
+  const drop = byId('drop');
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  let project = null;
+  let busy = false;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  async function request(path, options) {
+    const response = await fetch(path, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'The request failed.');
+    return data;
+  }
+
+  function setBusy(value) {
+    busy = value;
+    for (const id of ['files-button', 'folder-button', 'remove']) byId(id).disabled = value;
+    questionInput.disabled = value || !project;
+    byId('ask-button').disabled = value || !project || !questionInput.value.trim();
+  }
+
+  function status(text, error = false) {
+    const node = byId('upload-status');
+    node.textContent = text;
+    node.classList.toggle('error', error);
+  }
+
+  function showProject() {
+    thread.querySelectorAll('.turn').forEach(node => node.remove());
+    byId('empty').hidden = false;
+    byId('metrics').hidden = true;
+    byId('file-panel').hidden = !project;
+    byId('suggestions').hidden = !project;
+    byId('empty-title').textContent = project ? 'What would you like to know?' : 'Start by adding a codebase';
+    byId('empty-detail').textContent = project ? 'Ask about a feature, a file, or how the pieces fit together.' : 'Choose a ZIP, a folder, or individual text files.';
+    byId('file-list').replaceChildren(...(project?.files || []).map(name => element('li', '', name)));
+    questionInput.value = '';
+  }
+
+  async function upload(files) {
+    if (!files.length || busy) return;
+    const payload = new FormData();
+    for (const file of files) payload.append('files', file, file.webkitRelativePath || file.name);
+    setBusy(true);
+    status('Reading the upload…');
+    try {
+      const next = await request('/api/codebase', {method: 'POST', body: payload});
+      if (project) await request('/api/codebase/' + project.id, {method: 'DELETE'}).catch(() => {});
+      project = next;
+      showProject();
+      status(project.count + ' readable ' + (project.count === 1 ? 'file' : 'files') +
+        (project.skipped ? ' · ' + project.skipped + ' skipped' : ''));
+    } catch (error) {
+      status(error.message, true);
+    } finally {
+      setBusy(false);
+    }
+    if (project) questionInput.focus();
+  }
+
+  for (const kind of ['files', 'folder']) {
+    const picker = byId(kind + '-input');
+    byId(kind + '-button').onclick = () => picker.click();
+    picker.onchange = () => {
+      upload(Array.from(picker.files));
+      picker.value = '';
+    };
+  }
+
+  drop.ondragover = event => { event.preventDefault(); if (!busy) drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = event => {
+    event.preventDefault();
+    drop.classList.remove('over');
+    upload(Array.from(event.dataTransfer.files));
+  };
+
+  byId('remove').onclick = async () => {
+    if (!project || busy) return;
+    setBusy(true);
+    try {
+      await request('/api/codebase/' + project.id, {method: 'DELETE'});
+      project = null;
+      showProject();
+      status('');
+    } catch (error) {
+      status(error.message, true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  for (const button of document.querySelectorAll('.suggestion')) {
+    button.onclick = () => {
+      questionInput.value = button.textContent;
+      setBusy(busy);
+      questionInput.focus();
+    };
+  }
+
+  questionInput.oninput = () => setBusy(busy);
+  questionInput.onkeydown = event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (!byId('ask-button').disabled) form.requestSubmit();
+    }
+  };
+
+  function showMetrics(state) {
+    byId('metrics').hidden = false;
+    byId('peak').textContent = (state.peak_tokens || 0).toLocaleString();
+    byId('total').textContent = (state.total_tokens || 0).toLocaleString();
+    byId('events').textContent = (state.compactions || 0).toLocaleString();
+  }
+
+  function showActivity(node, state) {
+    const actions = state.events || [];
+    const labels = {list_dir:'Listed', read_file:'Read', grep:'Searched for'};
+    const lines = actions.slice(-8).map(event =>
+      element('li', '', (event.ok ? labels[event.tool] : 'Could not ' + labels[event.tool].toLowerCase()) + ' ' + event.label));
+    const label = element('div', '', state.status === 'running' ? 'Agent activity' : 'Files and searches used');
+    node.replaceChildren(label, element('ul'));
+    node.lastChild.append(...lines);
+    if (!actions.length) node.replaceChildren(element('div', '', 'Waiting for the model…'));
+  }
+
+  function renderAnswer(node, result) {
+    const blocks = result.answer.split(/^\x60{3}[^\n]*(?:\n|$)/m);
+    for (let i = 0; i < blocks.length; i++) {
+      const text = blocks[i].trim();
+      if (!text) continue;
+      if (i % 2) {
+        node.append(element('pre', '', text));
+        continue;
+      }
+      const prose = element('div', 'answer-text');
+      for (const [index, part] of text.split(/(\*\*[^*\n]+\*\*|\x60[^\x60\n]+\x60)/).entries()) {
+        if (!(index % 2)) prose.append(document.createTextNode(part));
+        else if (part.startsWith('**')) prose.append(element('strong', '', part.slice(2, -2)));
+        else prose.append(element('code', '', part.slice(1, -1)));
+      }
+      node.append(prose);
+    }
+    const sources = element('details', 'sources');
+    sources.append(element('summary', '', 'Source evidence (' + result.sources.length + ')'));
+    for (const source of result.sources) {
+      const item = element('details', 'source');
+      item.append(element('summary', '', source.path + ':' + source.start + '–' + source.end),
+        element('pre', '', source.excerpt));
+      sources.append(item);
+    }
+    node.append(sources);
+  }
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const question = questionInput.value.trim();
+    if (!project || busy || !question) return;
+    setBusy(true);
+    byId('empty').hidden = true;
+    const turn = element('article', 'turn');
+    const activity = element('div', 'activity', 'Starting question…');
+    activity.setAttribute('role', 'status');
+    const answer = element('div', 'answer');
+    turn.append(element('div', 'question', question), activity, answer);
+    thread.append(turn);
+    thread.scrollTop = thread.scrollHeight;
+
+    const endpoint = '/api/codebase/' + project.id;
+    try {
+      let state = await request(endpoint + '/ask', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question})
+      });
+      questionInput.value = '';
+      let retry = 0;
+      while (state.status === 'running') {
+        showMetrics(state);
+        showActivity(activity, state);
+        await sleep(750);
+        try {
+          state = await request(endpoint);
+          retry = 0;
+        } catch (error) {
+          if (++retry >= 4) throw error;
+        }
+      }
+      showMetrics(state);
+      if (state.events?.length) showActivity(activity, state);
+      else activity.hidden = true;
+      if (state.status !== 'done') throw new Error(state.error || 'The question ended unexpectedly.');
+      renderAnswer(answer, state);
+    } catch (error) {
+      activity.hidden = true;
+      answer.classList.add('failure');
+      answer.textContent = error.message;
+      if (!questionInput.value) questionInput.value = question;
+    } finally {
+      setBusy(false);
+      thread.scrollTop = thread.scrollHeight;
+      questionInput.focus();
+    }
+  };
+</script>
+</body>
+</html>

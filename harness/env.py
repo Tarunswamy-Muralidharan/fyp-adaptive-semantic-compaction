@@ -11,8 +11,11 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_dotenv() -> None:
-    for path in (ROOT / ".env", Path(r"C:\Users\tmswa\Projects\zenmux-test\.env")):
+def load_dotenv(*, repo_only: bool = False) -> None:
+    paths = [ROOT / ".env"]
+    if not repo_only:
+        paths.append(Path(r"C:\Users\tmswa\Projects\zenmux-test\.env"))
+    for path in paths:
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():

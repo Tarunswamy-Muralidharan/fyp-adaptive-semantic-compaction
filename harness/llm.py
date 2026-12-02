@@ -238,7 +238,7 @@ class LLMClient:
             provider=str(model.get("provider") or ""),
         )
 
-    def complete(self, messages: list[dict], tools: list[dict] | None = None) -> LLMResult:
+    def complete(self, messages: list[dict], tools: list[dict] | None = None, *, attempts: int = 6) -> LLMResult:
         kwargs: dict[str, Any] = {
             "model": self.model,
             "messages": _merge_user_runs(messages),
@@ -251,7 +251,7 @@ class LLMClient:
         if self.extra_body:
             kwargs["extra_body"] = self.extra_body
         last_err: Exception | None = None
-        for attempt in range(6):
+        for attempt in range(attempts):
             try:
                 resp = self.client.chat.completions.create(**kwargs)
                 if not getattr(resp, "choices", None):
@@ -269,14 +269,14 @@ class LLMClient:
                 transient = exc.status_code in {429, 500, 502, 503, 504}
                 msg = str(exc).lower()
                 if transient or "connection closed" in msg or "timeout" in msg:
-                    if attempt < 5:
+                    if attempt + 1 < attempts:
                         time.sleep(3 + attempt * 3)
                         continue
                 raise
             except Exception as exc:  # noqa: BLE001 — InferX drops sockets mid-call
                 last_err = exc
                 msg = str(exc).lower()
-                if attempt < 5 and (
+                if attempt + 1 < attempts and (
                     "connection closed" in msg
                     or "timeout" in msg
                     or "server failure" in msg
