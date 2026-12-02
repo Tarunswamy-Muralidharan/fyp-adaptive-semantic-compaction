@@ -14,7 +14,7 @@
   a{color:var(--accent-dark)}
   button{cursor:pointer}
   button:disabled{cursor:default;opacity:.5}
-  :is(button,a,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  :is(button,a,input,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   header{border-bottom:1px solid var(--line)}
   nav{max-width:1160px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .brand{font-weight:720;letter-spacing:.03em;margin-right:auto}
@@ -71,6 +71,8 @@
   .composer{display:flex;align-items:flex-end;gap:10px}
   textarea{min-width:0;flex:1;resize:vertical;max-height:150px;padding:8px 11px;border:1px solid #bcd0d8;border-radius:8px;color:var(--ink)}
   form p{margin-top:6px}
+  .jev-option{display:flex;gap:6px;align-items:baseline;margin-top:8px;font-size:13px}
+  .jev-option input{margin:0;accent-color:var(--accent-dark)}
   @media(max-width:740px){
     nav{padding:10px 15px;gap:10px}
     main{padding:24px 14px}
@@ -114,9 +116,10 @@
 
     <section class="conversation" aria-label="Codebase conversation">
       <div class="metrics" id="metrics" hidden>
-        <span>Peak prompt <b id="peak">—</b> tokens</span>
+        <span>Peak agent prompt <b id="peak">—</b> tokens</span>
         <span>Total <b id="total">—</b> tokens</span>
         <span>Compaction events <b id="events">—</b></span>
+        <span id="jev-metric" hidden><b id="jev-status"></b> · <b id="jev-tokens">0</b> Jev tokens</span>
       </div>
       <div class="thread" id="thread">
         <div class="empty" id="empty">
@@ -133,6 +136,10 @@
           <textarea id="question" rows="2" maxlength="4000" aria-label="Question" placeholder="Ask about this codebase…" disabled></textarea>
           <button type="submit" class="primary" id="ask-button" disabled>Ask</button>
         </div>
+        <label class="jev-option" id="jev-label" hidden>
+          <input type="checkbox" id="jev-option" aria-describedby="jev-disclosure" disabled> Use Jev for quick facts and answer checks on the first question
+        </label>
+        <p class="subtle" id="jev-disclosure" hidden>OpenRouter receives your question, source excerpts, and any answer it checks. For small uploads, the check may use the full upload.</p>
         <p class="subtle">Live answers send relevant source excerpts and questions to the configured model provider.</p>
       </form>
     </section>
@@ -142,11 +149,13 @@
   const byId = id => document.getElementById(id);
   const thread = byId('thread');
   const questionInput = byId('question');
+  const jevOption = byId('jev-option');
   const form = byId('ask-form');
   const drop = byId('drop');
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   let project = null;
   let busy = false;
+  let hasAnswer = false;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -166,6 +175,7 @@
     busy = value;
     for (const id of ['files-button', 'folder-button', 'remove']) byId(id).disabled = value;
     questionInput.disabled = value || !project;
+    jevOption.disabled = value || !project || hasAnswer;
     byId('ask-button').disabled = value || !project || !questionInput.value.trim();
   }
 
@@ -176,6 +186,10 @@
   }
 
   function showProject() {
+    hasAnswer = false;
+    jevOption.checked = false;
+    byId('jev-label').hidden = !project;
+    byId('jev-disclosure').hidden = !project;
     thread.querySelectorAll('.turn').forEach(node => node.remove());
     byId('empty').hidden = false;
     byId('metrics').hidden = true;
@@ -261,6 +275,14 @@
     byId('peak').textContent = (state.peak_tokens || 0).toLocaleString();
     byId('total').textContent = (state.total_tokens || 0).toLocaleString();
     byId('events').textContent = (state.compactions || 0).toLocaleString();
+    const labels = {answered: 'Jev answered · 0 agent model calls', read_more: 'Jev deferred to the agent',
+      unavailable: 'Jev unavailable · using the agent', skipped: 'Jev skipped · using the agent'};
+    const reviewLabels = {checking: 'Jev is checking the answer', repairing: 'Agent is revising the answer',
+      accepted: 'Jev checked the answer', repaired: 'Agent revised the answer and Jev checked it',
+      unavailable: 'Jev answer check unavailable', unverified: 'Jev could not verify the answer'};
+    byId('jev-metric').hidden = !state.lookup_status;
+    byId('jev-status').textContent = reviewLabels[state.review_status] || labels[state.lookup_status] || '';
+    byId('jev-tokens').textContent = (state.jev_tokens || 0).toLocaleString();
   }
 
   function showActivity(node, state) {
@@ -319,7 +341,8 @@
     const endpoint = '/api/codebase/' + project.id;
     try {
       let state = await request(endpoint + '/ask', {
-        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question})
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({question, use_jev: jevOption.checked && !hasAnswer})
       });
       questionInput.value = '';
       let retry = 0;
@@ -339,6 +362,9 @@
       else activity.hidden = true;
       if (state.status !== 'done') throw new Error(state.error || 'The question ended unexpectedly.');
       renderAnswer(answer, state);
+      hasAnswer = true;
+      byId('jev-label').hidden = true;
+      byId('jev-disclosure').hidden = true;
     } catch (error) {
       activity.hidden = true;
       answer.classList.add('failure');
