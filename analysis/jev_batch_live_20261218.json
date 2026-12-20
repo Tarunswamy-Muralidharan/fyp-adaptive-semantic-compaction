@@ -1,0 +1,1782 @@
+{
+  "model": "typesafe/jev-1.14",
+  "routing": [
+    {
+      "case": "cafe-rules",
+      "project": "campus-cafe",
+      "question": "What is the member discount percentage, and what is the free delivery threshold?",
+      "expected": [
+        "MEMBER_DISCOUNT_PERCENT",
+        "FREE_DELIVERY_AT"
+      ],
+      "route": "single",
+      "elapsed_s": 1.059,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 505,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 505,
+      "jev_cost": 1.974e-05,
+      "jev_score": 0.94,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "cafe-rules",
+      "project": "campus-cafe",
+      "question": "What is the member discount percentage, and what is the free delivery threshold?",
+      "expected": [
+        "MEMBER_DISCOUNT_PERCENT",
+        "FREE_DELIVERY_AT"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.555,
+      "outcome": "correct",
+      "answer": "The source defines MEMBER_DISCOUNT_PERCENT as 10 in rules.py:1.\n\nThe source defines FREE_DELIVERY_AT as 600 in rules.py:2.",
+      "sources": [
+        {
+          "path": "rules.py",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  MEMBER_DISCOUNT_PERCENT = 10"
+        },
+        {
+          "path": "rules.py",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  FREE_DELIVERY_AT = 600"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "rules.py:1",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "rules.py:2",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 948,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 948,
+      "jev_cost": 3.4986e-05,
+      "jev_score": 0.98,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "cafe-costs",
+      "project": "campus-cafe",
+      "question": "What is the delivery fee set to? What is the free delivery threshold?",
+      "expected": [
+        "DELIVERY_FEE",
+        "FREE_DELIVERY_AT"
+      ],
+      "route": "single",
+      "elapsed_s": 0.488,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 561,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 561,
+      "jev_cost": 2.1714e-05,
+      "jev_score": 0.85,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "cafe-costs",
+      "project": "campus-cafe",
+      "question": "What is the delivery fee set to? What is the free delivery threshold?",
+      "expected": [
+        "DELIVERY_FEE",
+        "FREE_DELIVERY_AT"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.545,
+      "outcome": "correct",
+      "answer": "The source defines DELIVERY_FEE as 45 in rules.py:3.\n\nThe source defines FREE_DELIVERY_AT as 600 in rules.py:2.",
+      "sources": [
+        {
+          "path": "rules.py",
+          "start": 3,
+          "end": 3,
+          "excerpt": "3  DELIVERY_FEE = 45"
+        },
+        {
+          "path": "rules.py",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  FREE_DELIVERY_AT = 600"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "rules.py:3",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "rules.py:2",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 960,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 960,
+      "jev_cost": 3.5112e-05,
+      "jev_score": 0.99,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "library-caps",
+      "project": "library-loans",
+      "question": "What is the maximum number of open loans, and what is the maximum late fee?",
+      "expected": [
+        "MAX_OPEN_LOANS",
+        "MAX_LATE_FEE"
+      ],
+      "route": "single",
+      "elapsed_s": 0.732,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 573,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 573,
+      "jev_cost": 2.2218e-05,
+      "jev_score": 0.83,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "library-caps",
+      "project": "library-loans",
+      "question": "What is the maximum number of open loans, and what is the maximum late fee?",
+      "expected": [
+        "MAX_OPEN_LOANS",
+        "MAX_LATE_FEE"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.57,
+      "outcome": "correct",
+      "answer": "The source defines MAX_OPEN_LOANS as 3 in rules.mjs:1.\n\nThe source defines MAX_LATE_FEE as 100 in rules.mjs:2.",
+      "sources": [
+        {
+          "path": "rules.mjs",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  export const MAX_OPEN_LOANS = 3;"
+        },
+        {
+          "path": "rules.mjs",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  export const MAX_LATE_FEE = 100;"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "rules.mjs:1",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "rules.mjs:2",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 902,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 902,
+      "jev_cost": 3.3432e-05,
+      "jev_score": 0.99,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "shuttle-charges",
+      "project": "campus-shuttle",
+      "question": "What is the long trip surcharge? What is the weekend surcharge?",
+      "expected": [
+        "LONG_TRIP_SURCHARGE",
+        "WEEKEND_SURCHARGE"
+      ],
+      "route": "single",
+      "elapsed_s": 0.595,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 634,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 634,
+      "jev_cost": 2.4402e-05,
+      "jev_score": 0.83,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "shuttle-charges",
+      "project": "campus-shuttle",
+      "question": "What is the long trip surcharge? What is the weekend surcharge?",
+      "expected": [
+        "LONG_TRIP_SURCHARGE",
+        "WEEKEND_SURCHARGE"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.646,
+      "outcome": "correct",
+      "answer": "The source defines LONG_TRIP_SURCHARGE as 15 in fares.py:2.\n\nThe source defines WEEKEND_SURCHARGE as 10 in fares.py:4.",
+      "sources": [
+        {
+          "path": "fares.py",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  LONG_TRIP_SURCHARGE = 15"
+        },
+        {
+          "path": "fares.py",
+          "start": 4,
+          "end": 4,
+          "excerpt": "4  WEEKEND_SURCHARGE = 10"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "fares.py:2",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "fares.py:4",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 1040,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1040,
+      "jev_cost": 3.8094e-05,
+      "jev_score": 0.99,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "shuttle-three",
+      "project": "campus-shuttle",
+      "question": "How many kilometers is the long trip threshold? What is the student discount percentage? What is the weekend surcharge?",
+      "expected": [
+        "LONG_TRIP_KM",
+        "STUDENT_DISCOUNT_PERCENT",
+        "WEEKEND_SURCHARGE"
+      ],
+      "route": "single",
+      "elapsed_s": 0.005,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "shuttle-three",
+      "project": "campus-shuttle",
+      "question": "How many kilometers is the long trip threshold? What is the student discount percentage? What is the weekend surcharge?",
+      "expected": [
+        "LONG_TRIP_KM",
+        "STUDENT_DISCOUNT_PERCENT",
+        "WEEKEND_SURCHARGE"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.612,
+      "outcome": "correct",
+      "answer": "The source defines LONG_TRIP_KM as 10 in fares.py:1.\n\nThe source defines STUDENT_DISCOUNT_PERCENT as 25 in fares.py:3.\n\nThe source defines WEEKEND_SURCHARGE as 10 in fares.py:4.",
+      "sources": [
+        {
+          "path": "fares.py",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  LONG_TRIP_KM = 10"
+        },
+        {
+          "path": "fares.py",
+          "start": 3,
+          "end": 3,
+          "excerpt": "3  STUDENT_DISCOUNT_PERCENT = 25"
+        },
+        {
+          "path": "fares.py",
+          "start": 4,
+          "end": 4,
+          "excerpt": "4  WEEKEND_SURCHARGE = 10"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "fares.py:1",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "fares.py:3",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "fares.py:4",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 1205,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1205,
+      "jev_cost": 4.431e-05,
+      "jev_score": 0.95,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "evaluation-settings",
+      "project": "acon-source",
+      "question": "Which model is declared as the default in eval_main.py? What is the DEFAULT_TAG in eval_main.py? What is the cache schema version in analysis_utils.py?",
+      "expected": [
+        "DEFAULT_MODEL",
+        "DEFAULT_TAG",
+        "CACHE_SCHEMA_VERSION"
+      ],
+      "route": "single",
+      "elapsed_s": 0.0,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "evaluation-settings",
+      "project": "acon-source",
+      "question": "Which model is declared as the default in eval_main.py? What is the DEFAULT_TAG in eval_main.py? What is the cache schema version in analysis_utils.py?",
+      "expected": [
+        "DEFAULT_MODEL",
+        "DEFAULT_TAG",
+        "CACHE_SCHEMA_VERSION"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.789,
+      "outcome": "correct",
+      "answer": "The source defines DEFAULT_MODEL as 'gpt-4o-2024-05-13' in eval_main.py:19.\n\nThe source defines DEFAULT_TAG as 'test' in eval_main.py:20.\n\nThe source defines CACHE_SCHEMA_VERSION as 'v2.2' in analysis_utils.py:44.",
+      "sources": [
+        {
+          "path": "eval_main.py",
+          "start": 19,
+          "end": 19,
+          "excerpt": "19  DEFAULT_MODEL = 'gpt-4o-2024-05-13'"
+        },
+        {
+          "path": "eval_main.py",
+          "start": 20,
+          "end": 20,
+          "excerpt": "20  DEFAULT_TAG = 'test'"
+        },
+        {
+          "path": "analysis_utils.py",
+          "start": 44,
+          "end": 44,
+          "excerpt": "44  CACHE_SCHEMA_VERSION = \"v2.2\""
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "eval_main.py:19",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "eval_main.py:20",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "analysis_utils.py:44",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 1335,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1335,
+      "jev_cost": 4.9014e-05,
+      "jev_score": 0.99,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "executor-settings",
+      "project": "acon-source",
+      "question": "What is the maximum number of while iterations? What is the value of TIMEOUT_DURATION in env.py?",
+      "expected": [
+        "MAX_WHILE_ITERATIONS",
+        "TIMEOUT_DURATION"
+      ],
+      "route": "single",
+      "elapsed_s": 0.774,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 508,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 508,
+      "jev_cost": 1.9866e-05,
+      "jev_score": 0.8,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "executor-settings",
+      "project": "acon-source",
+      "question": "What is the maximum number of while iterations? What is the value of TIMEOUT_DURATION in env.py?",
+      "expected": [
+        "MAX_WHILE_ITERATIONS",
+        "TIMEOUT_DURATION"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.596,
+      "outcome": "correct",
+      "answer": "The source defines MAX_WHILE_ITERATIONS as 1000000 in local_python_executor.py:77.\n\nThe source defines TIMEOUT_DURATION as 30 in env.py:22.",
+      "sources": [
+        {
+          "path": "local_python_executor.py",
+          "start": 77,
+          "end": 77,
+          "excerpt": "77  MAX_WHILE_ITERATIONS = 1000000"
+        },
+        {
+          "path": "env.py",
+          "start": 22,
+          "end": 22,
+          "excerpt": "22  TIMEOUT_DURATION = 30"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "local_python_executor.py:77",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "env.py:22",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 921,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 921,
+      "jev_cost": 3.423e-05,
+      "jev_score": 0.93,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "executor-limits",
+      "project": "acon-source",
+      "question": "What is MAX_OPERATIONS in local_python_executor.py? What is DEFAULT_MAX_LEN_OUTPUT in local_python_executor.py?",
+      "expected": [
+        "MAX_OPERATIONS",
+        "DEFAULT_MAX_LEN_OUTPUT"
+      ],
+      "route": "single",
+      "elapsed_s": 0.0,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "executor-limits",
+      "project": "acon-source",
+      "question": "What is MAX_OPERATIONS in local_python_executor.py? What is DEFAULT_MAX_LEN_OUTPUT in local_python_executor.py?",
+      "expected": [
+        "MAX_OPERATIONS",
+        "DEFAULT_MAX_LEN_OUTPUT"
+      ],
+      "route": "batch",
+      "elapsed_s": 0.66,
+      "outcome": "correct",
+      "answer": "The source defines MAX_OPERATIONS as 10000000 in local_python_executor.py:76.\n\nThe source defines DEFAULT_MAX_LEN_OUTPUT as 50000 in local_python_executor.py:75.",
+      "sources": [
+        {
+          "path": "local_python_executor.py",
+          "start": 76,
+          "end": 76,
+          "excerpt": "76  MAX_OPERATIONS = 10000000"
+        },
+        {
+          "path": "local_python_executor.py",
+          "start": 75,
+          "end": 75,
+          "excerpt": "75  DEFAULT_MAX_LEN_OUTPUT = 50000"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "local_python_executor.py:76",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "local_python_executor.py:75",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 939,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 939,
+      "jev_cost": 3.4986e-05,
+      "jev_score": 1.0,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "discount-math",
+      "project": "campus-cafe",
+      "question": "What is the member discount percentage, and what is the delivery fee for a member order of 645?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.545,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 513,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 513,
+      "jev_cost": 2.0076e-05,
+      "jev_score": 0.89,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "discount-math",
+      "project": "campus-cafe",
+      "question": "What is the member discount percentage, and what is the delivery fee for a member order of 645?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 0.549,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 998,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 998,
+      "jev_cost": 3.6792e-05,
+      "jev_score": 0.84,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "missing-value",
+      "project": "campus-cafe",
+      "question": "What is DELIVERY_FEE, and what is PICKUP_FEE?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.0,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "missing-value",
+      "project": "campus-cafe",
+      "question": "What is DELIVERY_FEE, and what is PICKUP_FEE?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 0.004,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "unit-conversion",
+      "project": "campus-shuttle",
+      "question": "What is the long trip threshold in miles? What is the weekend surcharge?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.005,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "unit-conversion",
+      "project": "campus-shuttle",
+      "question": "What is the long trip threshold in miles? What is the weekend surcharge?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 0.006,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "fee-assessment",
+      "project": "library-loans",
+      "question": "What is the maximum late fee, and what is the late fee for equipment after six days?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.002,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "fee-assessment",
+      "project": "library-loans",
+      "question": "What is the maximum late fee, and what is the late fee for equipment after six days?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 0.002,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "runtime-override",
+      "project": "acon-source",
+      "question": "What is the cache schema version? Which model runs if the default model is overridden on the command line?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.664,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 849,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 849,
+      "jev_cost": 3.2298e-05,
+      "jev_score": 0.7,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "runtime-override",
+      "project": "acon-source",
+      "question": "What is the cache schema version? Which model runs if the default model is overridden on the command line?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 0.639,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 1181,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1181,
+      "jev_cost": 4.3722e-05,
+      "jev_score": 0.95,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "repeated-obligation",
+      "project": "campus-cafe",
+      "question": "What is DELIVERY_FEE? What value is DELIVERY_FEE assigned?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.498,
+      "outcome": "overrouted",
+      "answer": "The source defines DELIVERY_FEE as 45 in rules.py:3.",
+      "sources": [
+        {
+          "path": "rules.py",
+          "start": 3,
+          "end": 3,
+          "excerpt": "3  DELIVERY_FEE = 45"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "rules.py:3",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 504,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 504,
+      "jev_cost": 1.9656e-05,
+      "jev_score": 0.99,
+      "lookup_status": "answered"
+    },
+    {
+      "case": "repeated-obligation",
+      "project": "campus-cafe",
+      "question": "What is DELIVERY_FEE? What value is DELIVERY_FEE assigned?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 1.009,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 867,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 867,
+      "jev_cost": 3.1962e-05,
+      "jev_score": 0.77,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "comparison",
+      "project": "campus-shuttle",
+      "question": "What is the weekend surcharge, and which is larger, the long trip surcharge or weekend surcharge?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.779,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 643,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 643,
+      "jev_cost": 2.4738e-05,
+      "jev_score": 0.61,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "comparison",
+      "project": "campus-shuttle",
+      "question": "What is the weekend surcharge, and which is larger, the long trip surcharge or weekend surcharge?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 0.629,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 1053,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1053,
+      "jev_cost": 3.8724e-05,
+      "jev_score": 0.53,
+      "lookup_status": "read_more"
+    },
+    {
+      "case": "four-parts",
+      "project": "campus-shuttle",
+      "question": "What is LONG_TRIP_KM? What is LONG_TRIP_SURCHARGE? What is STUDENT_DISCOUNT_PERCENT? What is WEEKEND_SURCHARGE?",
+      "expected": [],
+      "route": "single",
+      "elapsed_s": 0.0,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    },
+    {
+      "case": "four-parts",
+      "project": "campus-shuttle",
+      "question": "What is LONG_TRIP_KM? What is LONG_TRIP_SURCHARGE? What is STUDENT_DISCOUNT_PERCENT? What is WEEKEND_SURCHARGE?",
+      "expected": [],
+      "route": "batch",
+      "elapsed_s": 0.0,
+      "outcome": "deferred",
+      "answer": null,
+      "sources": [],
+      "events": [],
+      "peak_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped"
+    }
+  ],
+  "previous_live": [
+    {
+      "graded": false,
+      "answer": null,
+      "sources": [],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/main.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/menu.json",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/pricing.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/rules.py",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 1080,
+      "total_tokens": 4057,
+      "model_calls": 2,
+      "compactions": 0,
+      "jev_calls": 2,
+      "jev_tokens": 1850,
+      "jev_cost": 7.4844e-05,
+      "jev_score": 0.92,
+      "lookup_status": "read_more",
+      "source_mode": "bounded_snapshot",
+      "repair_calls": 1,
+      "review_status": "unverified",
+      "review_reason": "material_error",
+      "review_score": 0.49,
+      "status": "error",
+      "error": "The answer could not be verified against the source. Try naming the relevant file or symbol.",
+      "arm": "C4+Jev",
+      "case": "cafe-rules",
+      "elapsed_s": 7.602,
+      "question": "What is the member discount percentage, and what is the free delivery threshold?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "`campus-cafe/rules.py:2` → `FREE_DELIVERY_AT = 600`\n`campus-cafe/rules.py:3` → `DELIVERY_FEE = 45`\n\n- **Free delivery threshold**: 600 rupees (line 2 of `rules.py`)\n- **Delivery fee**: 45 rupees (line 3 of `rules.py`)",
+      "sources": [
+        {
+          "path": "campus-cafe/rules.py",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  FREE_DELIVERY_AT = 600"
+        },
+        {
+          "path": "campus-cafe/rules.py",
+          "start": 3,
+          "end": 3,
+          "excerpt": "3  DELIVERY_FEE = 45"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/main.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/menu.json",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/pricing.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/rules.py",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 1056,
+      "total_tokens": 4115,
+      "model_calls": 2,
+      "compactions": 0,
+      "jev_calls": 2,
+      "jev_tokens": 1939,
+      "jev_cost": 7.8246e-05,
+      "jev_score": 0.87,
+      "lookup_status": "read_more",
+      "source_mode": "bounded_snapshot",
+      "repair_calls": 1,
+      "review_status": "repaired",
+      "review_reason": "passed",
+      "review_score": 0.9,
+      "arm": "C4+Jev",
+      "case": "cafe-costs",
+      "elapsed_s": 5.593,
+      "question": "What is the delivery fee set to? What is the free delivery threshold?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "`library-loans/rules.mjs:1` → `MAX_OPEN_LOANS = 3`\n`library-loans/rules.mjs:2` → `MAX_LATE_FEE = 100`\n\nThe maximum number of open loans is **3**, and the maximum late fee is **100**.",
+      "sources": [
+        {
+          "path": "library-loans/rules.mjs",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  export const MAX_OPEN_LOANS = 3;"
+        },
+        {
+          "path": "library-loans/rules.mjs",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  export const MAX_LATE_FEE = 100;"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "library-loans/catalog.json",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "library-loans/loans.mjs",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "library-loans/main.mjs",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "library-loans/rules.mjs",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 1361,
+      "total_tokens": 5037,
+      "model_calls": 2,
+      "compactions": 0,
+      "jev_calls": 2,
+      "jev_tokens": 2274,
+      "jev_cost": 9.2316e-05,
+      "jev_score": 0.85,
+      "lookup_status": "read_more",
+      "source_mode": "bounded_snapshot",
+      "repair_calls": 1,
+      "review_status": "repaired",
+      "review_reason": "passed",
+      "review_score": 0.97,
+      "arm": "C4+Jev",
+      "case": "library-caps",
+      "elapsed_s": 3.388,
+      "question": "What is the maximum number of open loans, and what is the maximum late fee?"
+    },
+    {
+      "graded": false,
+      "answer": null,
+      "sources": [],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/booking.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/fares.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/main.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/routes.csv",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/routes.py",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 1407,
+      "total_tokens": 5265,
+      "model_calls": 2,
+      "compactions": 0,
+      "jev_calls": 2,
+      "jev_tokens": 2377,
+      "jev_cost": 9.6264e-05,
+      "jev_score": 0.77,
+      "lookup_status": "read_more",
+      "source_mode": "bounded_snapshot",
+      "repair_calls": 1,
+      "review_status": "unverified",
+      "review_reason": "weak_support",
+      "review_score": 0.67,
+      "status": "error",
+      "error": "The answer could not be verified against the source. Try naming the relevant file or symbol.",
+      "arm": "C4+Jev",
+      "case": "shuttle-charges",
+      "elapsed_s": 13.609,
+      "question": "What is the long trip surcharge? What is the weekend surcharge?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "`campus-shuttle/fares.py:1` LONG_TRIP_KM = 10\n`campus-shuttle/fares.py:3` STUDENT_DISCOUNT_PERCENT = 25\n`campus-shuttle/fares.py:4` WEEKEND_SURCHARGE = 10",
+      "sources": [
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  LONG_TRIP_KM = 10"
+        },
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 3,
+          "end": 3,
+          "excerpt": "3  STUDENT_DISCOUNT_PERCENT = 25"
+        },
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 4,
+          "end": 4,
+          "excerpt": "4  WEEKEND_SURCHARGE = 10"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/booking.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/fares.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/main.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/routes.csv",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/routes.py",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 1391,
+      "total_tokens": 3148,
+      "model_calls": 1,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1687,
+      "jev_cost": 6.951e-05,
+      "jev_score": null,
+      "lookup_status": "skipped",
+      "source_mode": "bounded_snapshot",
+      "repair_calls": 0,
+      "review_status": "accepted",
+      "review_reason": "passed",
+      "review_score": 0.82,
+      "arm": "C4+Jev",
+      "case": "shuttle-three",
+      "elapsed_s": 2.136,
+      "question": "How many kilometers is the long trip threshold? What is the student discount percentage? What is the weekend surcharge?"
+    },
+    {
+      "graded": false,
+      "status": "error",
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "eval_main.py",
+          "ok": true
+        },
+        {
+          "tool": "grep",
+          "label": "cache.*schema|schema.*version|CACHE_SCHEMA",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "analysis_utils.py",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 2560,
+      "total_tokens": 6168,
+      "compactions": 1,
+      "sources": [],
+      "model_calls": 0,
+      "jev_calls": 0,
+      "jev_tokens": 0,
+      "jev_cost": null,
+      "jev_score": null,
+      "lookup_status": "skipped",
+      "error": "The model request failed. Check the server's model configuration and connection.",
+      "arm": "C4+Jev",
+      "case": "evaluation-settings",
+      "elapsed_s": 5.816,
+      "question": "Which model is declared as the default in eval_main.py? What is the DEFAULT_TAG in eval_main.py? What is the cache schema version in analysis_utils.py?"
+    },
+    {
+      "graded": false,
+      "status": "done",
+      "answer": "# Maximum number of while iterations\n\nThe codebase does not contain any `while` loops. A search of `env.py` for the pattern `while` returned no matches, and a search for `iterat` also returned no matches. The file contains `for` loops (e.g., line 124: `for cmd in preprocess_cmds:`), but no `while` constructs. Therefore, the maximum number of `while` iterations is **0**.\n\n# TIMEOUT_DURATION in env.py\n\nFrom `env.py:22`:\n```python\nTIMEOUT_DURATION = 30\n```\nThis constant is used at line 253 (`with timeout(seconds=TIMEOUT_DURATION) as t:`) and line 263 (`self.observation = f\"Command timed out after {TIMEOUT_DURATION} seconds: {command}\"`). Its value is **30** seconds.\n\n---\n**Evidence summary:**\n- `env.py:22` defines `TIMEOUT_DURATION = 30`\n- No `while` statements found in `env.py` (grep for `while` and `iterat` returned no matches)",
+      "sources": [
+        {
+          "path": "env.py",
+          "start": 22,
+          "end": 22,
+          "excerpt": "22  TIMEOUT_DURATION = 30"
+        }
+      ],
+      "events": [
+        {
+          "tool": "list_dir",
+          "label": ".",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "env.py",
+          "ok": true
+        },
+        {
+          "tool": "grep",
+          "label": "while",
+          "ok": true
+        },
+        {
+          "tool": "grep",
+          "label": "iterat",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "env.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "env.py",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "env.py",
+          "ok": true
+        },
+        {
+          "tool": "grep",
+          "label": "TIMEOUT_DURATION",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 4882,
+      "total_tokens": 31337,
+      "model_calls": 9,
+      "compactions": 4,
+      "jev_calls": 2,
+      "jev_tokens": 5994,
+      "jev_cost": 0.00024893399999999997,
+      "jev_score": 0.78,
+      "lookup_status": "read_more",
+      "repair_calls": 0,
+      "review_status": "accepted",
+      "review_reason": "passed",
+      "review_score": 0.88,
+      "arm": "C4+Jev",
+      "case": "executor-settings",
+      "elapsed_s": 15.1,
+      "question": "What is the maximum number of while iterations? What is the value of TIMEOUT_DURATION in env.py?"
+    },
+    {
+      "graded": false,
+      "status": "done",
+      "answer": "`local_python_executor.py:76` defines `MAX_OPERATIONS` as 10000000.\n`local_python_executor.py:75` defines `DEFAULT_MAX_LEN_OUTPUT` as 50000.",
+      "sources": [
+        {
+          "path": "local_python_executor.py",
+          "start": 76,
+          "end": 76,
+          "excerpt": "76  MAX_OPERATIONS = 10000000"
+        },
+        {
+          "path": "local_python_executor.py",
+          "start": 75,
+          "end": 75,
+          "excerpt": "75  DEFAULT_MAX_LEN_OUTPUT = 50000"
+        }
+      ],
+      "events": [
+        {
+          "tool": "grep",
+          "label": "MAX_OPERATIONS",
+          "ok": true
+        },
+        {
+          "tool": "grep",
+          "label": "DEFAULT_MAX_LEN_OUTPUT",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "local_python_executor.py",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 1747,
+      "total_tokens": 7862,
+      "model_calls": 5,
+      "compactions": 0,
+      "jev_calls": 2,
+      "jev_tokens": 1693,
+      "jev_cost": 6.8418e-05,
+      "jev_score": null,
+      "lookup_status": "skipped",
+      "repair_calls": 1,
+      "review_status": "repaired",
+      "review_reason": "passed",
+      "review_score": 0.96,
+      "arm": "C4+Jev",
+      "case": "executor-limits",
+      "elapsed_s": 12.125,
+      "question": "What is MAX_OPERATIONS in local_python_executor.py? What is DEFAULT_MAX_LEN_OUTPUT in local_python_executor.py?"
+    }
+  ],
+  "batch_live": [
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines MEMBER_DISCOUNT_PERCENT as 10 in campus-cafe/rules.py:1.\n\nThe source defines FREE_DELIVERY_AT as 600 in campus-cafe/rules.py:2.",
+      "sources": [
+        {
+          "path": "campus-cafe/rules.py",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  MEMBER_DISCOUNT_PERCENT = 10"
+        },
+        {
+          "path": "campus-cafe/rules.py",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  FREE_DELIVERY_AT = 600"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/rules.py:1",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/rules.py:2",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 978,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 978,
+      "jev_cost": 3.6246e-05,
+      "jev_score": 0.98,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "cafe-rules",
+      "elapsed_s": 0.657,
+      "question": "What is the member discount percentage, and what is the free delivery threshold?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines DELIVERY_FEE as 45 in campus-cafe/rules.py:3.\n\nThe source defines FREE_DELIVERY_AT as 600 in campus-cafe/rules.py:2.",
+      "sources": [
+        {
+          "path": "campus-cafe/rules.py",
+          "start": 3,
+          "end": 3,
+          "excerpt": "3  DELIVERY_FEE = 45"
+        },
+        {
+          "path": "campus-cafe/rules.py",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  FREE_DELIVERY_AT = 600"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/rules.py:3",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-cafe/rules.py:2",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 990,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 990,
+      "jev_cost": 3.6372e-05,
+      "jev_score": 0.99,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "cafe-costs",
+      "elapsed_s": 0.556,
+      "question": "What is the delivery fee set to? What is the free delivery threshold?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines MAX_OPEN_LOANS as 3 in library-loans/rules.mjs:1.\n\nThe source defines MAX_LATE_FEE as 100 in library-loans/rules.mjs:2.",
+      "sources": [
+        {
+          "path": "library-loans/rules.mjs",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  export const MAX_OPEN_LOANS = 3;"
+        },
+        {
+          "path": "library-loans/rules.mjs",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  export const MAX_LATE_FEE = 100;"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "library-loans/rules.mjs:1",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "library-loans/rules.mjs:2",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 918,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 918,
+      "jev_cost": 3.4104e-05,
+      "jev_score": 0.98,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "library-caps",
+      "elapsed_s": 0.555,
+      "question": "What is the maximum number of open loans, and what is the maximum late fee?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines LONG_TRIP_SURCHARGE as 15 in campus-shuttle/fares.py:2.\n\nThe source defines WEEKEND_SURCHARGE as 10 in campus-shuttle/fares.py:4.",
+      "sources": [
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 2,
+          "end": 2,
+          "excerpt": "2  LONG_TRIP_SURCHARGE = 15"
+        },
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 4,
+          "end": 4,
+          "excerpt": "4  WEEKEND_SURCHARGE = 10"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/fares.py:2",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/fares.py:4",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 1080,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1080,
+      "jev_cost": 3.9774e-05,
+      "jev_score": 0.99,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "shuttle-charges",
+      "elapsed_s": 0.657,
+      "question": "What is the long trip surcharge? What is the weekend surcharge?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines LONG_TRIP_KM as 10 in campus-shuttle/fares.py:1.\n\nThe source defines STUDENT_DISCOUNT_PERCENT as 25 in campus-shuttle/fares.py:3.\n\nThe source defines WEEKEND_SURCHARGE as 10 in campus-shuttle/fares.py:4.",
+      "sources": [
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 1,
+          "end": 1,
+          "excerpt": "1  LONG_TRIP_KM = 10"
+        },
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 3,
+          "end": 3,
+          "excerpt": "3  STUDENT_DISCOUNT_PERCENT = 25"
+        },
+        {
+          "path": "campus-shuttle/fares.py",
+          "start": 4,
+          "end": 4,
+          "excerpt": "4  WEEKEND_SURCHARGE = 10"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/fares.py:1",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/fares.py:3",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "campus-shuttle/fares.py:4",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 1245,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1245,
+      "jev_cost": 4.599e-05,
+      "jev_score": 0.97,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "shuttle-three",
+      "elapsed_s": 0.557,
+      "question": "How many kilometers is the long trip threshold? What is the student discount percentage? What is the weekend surcharge?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines DEFAULT_MODEL as 'gpt-4o-2024-05-13' in eval_main.py:19.\n\nThe source defines DEFAULT_TAG as 'test' in eval_main.py:20.\n\nThe source defines CACHE_SCHEMA_VERSION as 'v2.2' in analysis_utils.py:44.",
+      "sources": [
+        {
+          "path": "eval_main.py",
+          "start": 19,
+          "end": 19,
+          "excerpt": "19  DEFAULT_MODEL = 'gpt-4o-2024-05-13'"
+        },
+        {
+          "path": "eval_main.py",
+          "start": 20,
+          "end": 20,
+          "excerpt": "20  DEFAULT_TAG = 'test'"
+        },
+        {
+          "path": "analysis_utils.py",
+          "start": 44,
+          "end": 44,
+          "excerpt": "44  CACHE_SCHEMA_VERSION = \"v2.2\""
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "eval_main.py:19",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "eval_main.py:20",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "analysis_utils.py:44",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 1335,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 1335,
+      "jev_cost": 4.9014e-05,
+      "jev_score": 1.0,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "evaluation-settings",
+      "elapsed_s": 0.882,
+      "question": "Which model is declared as the default in eval_main.py? What is the DEFAULT_TAG in eval_main.py? What is the cache schema version in analysis_utils.py?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines MAX_WHILE_ITERATIONS as 1000000 in local_python_executor.py:77.\n\nThe source defines TIMEOUT_DURATION as 30 in env.py:22.",
+      "sources": [
+        {
+          "path": "local_python_executor.py",
+          "start": 77,
+          "end": 77,
+          "excerpt": "77  MAX_WHILE_ITERATIONS = 1000000"
+        },
+        {
+          "path": "env.py",
+          "start": 22,
+          "end": 22,
+          "excerpt": "22  TIMEOUT_DURATION = 30"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "local_python_executor.py:77",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "env.py:22",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 921,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 921,
+      "jev_cost": 3.423e-05,
+      "jev_score": 0.93,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "executor-settings",
+      "elapsed_s": 0.839,
+      "question": "What is the maximum number of while iterations? What is the value of TIMEOUT_DURATION in env.py?"
+    },
+    {
+      "graded": true,
+      "status": "done",
+      "answer": "The source defines MAX_OPERATIONS as 10000000 in local_python_executor.py:76.\n\nThe source defines DEFAULT_MAX_LEN_OUTPUT as 50000 in local_python_executor.py:75.",
+      "sources": [
+        {
+          "path": "local_python_executor.py",
+          "start": 76,
+          "end": 76,
+          "excerpt": "76  MAX_OPERATIONS = 10000000"
+        },
+        {
+          "path": "local_python_executor.py",
+          "start": 75,
+          "end": 75,
+          "excerpt": "75  DEFAULT_MAX_LEN_OUTPUT = 50000"
+        }
+      ],
+      "events": [
+        {
+          "tool": "read_file",
+          "label": "local_python_executor.py:76",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "label": "local_python_executor.py:75",
+          "ok": true
+        }
+      ],
+      "peak_tokens": 0,
+      "total_tokens": 939,
+      "model_calls": 0,
+      "compactions": 0,
+      "jev_calls": 1,
+      "jev_tokens": 939,
+      "jev_cost": 3.4986e-05,
+      "jev_score": 1.0,
+      "lookup_status": "answered",
+      "arm": "C4+Jev",
+      "case": "executor-limits",
+      "elapsed_s": 0.727,
+      "question": "What is MAX_OPERATIONS in local_python_executor.py? What is DEFAULT_MAX_LEN_OUTPUT in local_python_executor.py?"
+    }
+  ]
+}

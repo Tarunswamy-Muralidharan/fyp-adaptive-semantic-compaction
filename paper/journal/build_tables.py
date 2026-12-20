@@ -162,7 +162,7 @@ def headtohead(eps: list[dict]) -> dict:
             macro(f"TotalMed{tag}", fmt(tt), "median total_tokens over " + src)
             macro(f"CompMed{tag}", fmt(cp), "median compressor tokens over " + src)
             summary[(task, pol)] = {"pk": pk, "tt": tt, "cp": cp, "passes": passes, "n": n}
-            name = POLICY_NAME[pol] + (" \\textsuperscript{$\\dagger$}" if any(e["retried"] for e in cell) else "")
+            name = POLICY_NAME[pol] + ("\\textsuperscript{*}" if any(e["retried"] for e in cell) else "")
             body.append([name, f"{passes}/{n}", fmt(pk), fmt(tt), fmt(cp), ev])
     tex_table("tab_headtohead.tex",
               "Head-to-head on the two hop-enforced question tasks: one agent model (Codestral), "
@@ -172,9 +172,8 @@ def headtohead(eps: list[dict]) -> dict:
               ["Policy", "Passes", "Peak", "Total", "Compressor", "Evidence read"],
               body,
               note="A pass is counted only when the verifier passes \\emph{and} every required "
-                   "evidence file was read to its end. $^\\dagger$ Seed 2 of this cell ended in an API "
-                   "connection error before producing an answer; it is replaced by its single "
-                   "ledgered re-run (\\S\\ref{sec:validity}).")
+                   "evidence file was read to its end. An asterisk marks the condition whose seed 2 "
+                   "run was replaced after a connection error (Section~\\ref{sec:validity}).")
     # the ratios the abstract uses
     for task in ("T30C", "T31C"):
         o, s = summary[(task, "C4")], summary[(task, "C3")]
@@ -193,7 +192,7 @@ def episode_table(eps: list[dict]) -> None:
         if e["task"] != last:
             body.append(GROUP[e["task"]])
             last = e["task"]
-        body.append([POLICY_NAME[e["pol"]], str(e["seed"]) + ("$^\\dagger$" if e["retried"] else ""),
+        body.append([POLICY_NAME[e["pol"]], str(e["seed"]) + ("\\textsuperscript{*}" if e["retried"] else ""),
                      "pass" if e["counted"] else "fail", f"{e['read']}/{e['req']}", str(e["rereads"]),
                      fmt(e["peak"]), fmt(e["total"]), fmt(e["comp"]), str(e["steps"])])
         PROV.append((f"episode {e['task']}/{e['pol']}/s{e['seed']}", "row",
@@ -202,8 +201,8 @@ def episode_table(eps: list[dict]) -> None:
               "Lccccrrrr",
               ["Policy", "Seed", "Counted", "Evidence", "Re-reads", "Peak", "Total",
                "Compressor", "Steps"], body,
-              note="$^\\dagger$ Ledgered re-run of an episode that ended in an API connection error. "
-                   "Re-reads are reads of a page already read earlier in the same episode.",
+              note="An asterisk marks a rerun after a connection error. A re-read is a return "
+                   "to a page the agent already read in the same run.",
               colsep="3.5pt")
     rr = {}
     for pol in ("C3", "C8", "C4"):
@@ -339,7 +338,7 @@ def t24_oracle() -> None:
               note="Four files copied unmodified from Microsoft's released ACON repository, 3,663 "
                    "lines. A first sweep the same morning failed every arm, including keep-everything, "
                    "because of a defect in the scripted finaliser; it was fixed and the sweep re-run "
-                   "(\\S\\ref{sec:validity}).")
+                   "(Section~\\ref{sec:validity}).")
 
 
 def t24_live() -> None:

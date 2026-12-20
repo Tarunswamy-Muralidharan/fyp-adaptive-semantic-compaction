@@ -1,0 +1,2182 @@
+{
+  "runs": {
+    "matched": {
+      "file": "website_matched_20261219.jsonl",
+      "overall": {
+        "C0": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 2,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 51227,
+          "base_calls": 38,
+          "jev_calls": 0,
+          "median_seconds": 4.893,
+          "max_prompt": 6517,
+          "compactions": 0
+        },
+        "C1": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 2,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 50353,
+          "base_calls": 37,
+          "jev_calls": 0,
+          "median_seconds": 4.172,
+          "max_prompt": 6510,
+          "compactions": 0
+        },
+        "C4": {
+          "cases": 9,
+          "pass": 6,
+          "incorrect": 3,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 110906,
+          "base_calls": 51,
+          "jev_calls": 0,
+          "median_seconds": 4.478,
+          "max_prompt": 4409,
+          "compactions": 55
+        },
+        "C8": {
+          "cases": 9,
+          "pass": 6,
+          "incorrect": 3,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 53805,
+          "base_calls": 41,
+          "jev_calls": 0,
+          "median_seconds": 5.896,
+          "max_prompt": 4087,
+          "compactions": 2
+        },
+        "Website": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 2,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 29804,
+          "base_calls": 15,
+          "jev_calls": 0,
+          "median_seconds": 1.484,
+          "max_prompt": 5935,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 1,
+          "withheld": 1,
+          "provider_error": 0,
+          "tokens": 42093,
+          "base_calls": 6,
+          "jev_calls": 12,
+          "median_seconds": 1.597,
+          "max_prompt": 5935,
+          "compactions": 0
+        }
+      },
+      "by_category": {
+        "single": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.9059999999999997,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.2475,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8479,
+            "base_calls": 8,
+            "jev_calls": 0,
+            "median_seconds": 3.5564999999999998,
+            "max_prompt": 1325,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.5170000000000003,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 6255,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 1.7715,
+            "max_prompt": 1458,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1087,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.726,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "compound": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8855,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 4.0665,
+            "max_prompt": 1270,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8072,
+            "base_calls": 8,
+            "jev_calls": 0,
+            "median_seconds": 3.8469999999999995,
+            "max_prompt": 1270,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 10088,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 4.0665,
+            "max_prompt": 1596,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8890,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 4.9990000000000006,
+            "max_prompt": 1270,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 7331,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 2.373,
+            "max_prompt": 1858,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1840,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.644,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "reasoning": {
+          "C0": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 17965,
+            "base_calls": 15,
+            "jev_calls": 0,
+            "median_seconds": 5.763,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 17986,
+            "base_calls": 15,
+            "jev_calls": 0,
+            "median_seconds": 5.116,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 1,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 21990,
+            "base_calls": 16,
+            "jev_calls": 0,
+            "median_seconds": 8.572,
+            "max_prompt": 2271,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 3,
+            "pass": 0,
+            "incorrect": 3,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 17978,
+            "base_calls": 15,
+            "jev_calls": 0,
+            "median_seconds": 5.896,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 4210,
+            "base_calls": 3,
+            "jev_calls": 0,
+            "median_seconds": 1.835,
+            "max_prompt": 1388,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 1,
+            "withheld": 1,
+            "provider_error": 0,
+            "tokens": 15075,
+            "base_calls": 4,
+            "jev_calls": 6,
+            "median_seconds": 6.694,
+            "max_prompt": 1445,
+            "compactions": 0
+          }
+        },
+        "long": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 16356,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 4.4455,
+            "max_prompt": 6517,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 16244,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 4.8235,
+            "max_prompt": 6510,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 0,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 70349,
+            "base_calls": 18,
+            "jev_calls": 0,
+            "median_seconds": 12.1015,
+            "max_prompt": 4409,
+            "compactions": 55
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 18886,
+            "base_calls": 8,
+            "jev_calls": 0,
+            "median_seconds": 7.583,
+            "max_prompt": 4087,
+            "compactions": 2
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 12008,
+            "base_calls": 2,
+            "jev_calls": 0,
+            "median_seconds": 0.984,
+            "max_prompt": 5935,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 24091,
+            "base_calls": 2,
+            "jev_calls": 2,
+            "median_seconds": 1.621,
+            "max_prompt": 5935,
+            "compactions": 0
+          }
+        }
+      },
+      "lookups": {
+        "C0": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16906,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 4.0665,
+          "max_prompt": 1270,
+          "compactions": 0
+        },
+        "C1": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16123,
+          "base_calls": 17,
+          "jev_calls": 0,
+          "median_seconds": 3.4985,
+          "max_prompt": 1270,
+          "compactions": 0
+        },
+        "C4": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 18567,
+          "base_calls": 17,
+          "jev_calls": 0,
+          "median_seconds": 3.992,
+          "max_prompt": 1596,
+          "compactions": 0
+        },
+        "C8": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16941,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 3.9565,
+          "max_prompt": 1270,
+          "compactions": 0
+        },
+        "Website": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 13586,
+          "base_calls": 10,
+          "jev_calls": 0,
+          "median_seconds": 1.7815,
+          "max_prompt": 1858,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 2927,
+          "base_calls": 0,
+          "jev_calls": 4,
+          "median_seconds": 0.644,
+          "max_prompt": 0,
+          "compactions": 0
+        }
+      },
+      "failures": [
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "Website",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "Website+Jev",
+          "outcome": "incorrect",
+          "issues": [
+            "incorrect or contradictory arithmetic"
+          ],
+          "review_reason": "passed"
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C0",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C1",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through menu.json:4",
+            "incorrect or contradictory arithmetic"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C8",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "shuttle-waitlist",
+          "arm": "Website+Jev",
+          "outcome": "withheld",
+          "issues": [],
+          "review_reason": "weak_support"
+        },
+        {
+          "case": "shuttle-waitlist",
+          "arm": "C8",
+          "outcome": "incorrect",
+          "issues": [
+            "missing short by two"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "shuttle-waitlist",
+          "arm": "Website",
+          "outcome": "incorrect",
+          "issues": [
+            "extra conflicting row for routes.csv"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C0",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C1",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C8",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "long-read-settings",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through local_python_executor.py:75",
+            "missing citation through eval_main.py:20"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "long-read-limits",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through local_python_executor.py:77",
+            "missing citation through eval_main.py:21"
+          ],
+          "review_reason": null
+        }
+      ],
+      "score_changes": [
+        {
+          "arm": "Website+Jev",
+          "case": "cafe-threshold-equality",
+          "before": [],
+          "after": [
+            "incorrect or contradictory arithmetic"
+          ]
+        },
+        {
+          "arm": "C0",
+          "case": "cafe-threshold-equality",
+          "before": [
+            "missing delivery fee 0",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "after": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ]
+        },
+        {
+          "arm": "C1",
+          "case": "cafe-threshold-equality",
+          "before": [
+            "missing delivery fee 0",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "after": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ]
+        },
+        {
+          "arm": "C4",
+          "case": "cafe-threshold-equality",
+          "before": [
+            "missing citation through menu.json:4"
+          ],
+          "after": [
+            "missing citation through menu.json:4",
+            "incorrect or contradictory arithmetic"
+          ]
+        },
+        {
+          "arm": "C8",
+          "case": "cafe-threshold-equality",
+          "before": [
+            "missing delivery fee 0",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "after": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ]
+        },
+        {
+          "arm": "Website",
+          "case": "shuttle-waitlist",
+          "before": [],
+          "after": [
+            "extra conflicting row for routes.csv"
+          ]
+        }
+      ]
+    },
+    "confirm": {
+      "file": "website_confirm_20261219.jsonl",
+      "overall": {
+        "C0": {
+          "cases": 9,
+          "pass": 6,
+          "incorrect": 3,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 51519,
+          "base_calls": 38,
+          "jev_calls": 0,
+          "median_seconds": 5.592,
+          "max_prompt": 6510,
+          "compactions": 0
+        },
+        "C1": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 2,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 52123,
+          "base_calls": 39,
+          "jev_calls": 0,
+          "median_seconds": 4.491,
+          "max_prompt": 6517,
+          "compactions": 0
+        },
+        "C4": {
+          "cases": 9,
+          "pass": 6,
+          "incorrect": 3,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 104482,
+          "base_calls": 47,
+          "jev_calls": 0,
+          "median_seconds": 3.53,
+          "max_prompt": 4409,
+          "compactions": 55
+        },
+        "C8": {
+          "cases": 9,
+          "pass": 8,
+          "incorrect": 1,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 52976,
+          "base_calls": 40,
+          "jev_calls": 0,
+          "median_seconds": 5.368,
+          "max_prompt": 4088,
+          "compactions": 2
+        },
+        "Website": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 2,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 26369,
+          "base_calls": 11,
+          "jev_calls": 0,
+          "median_seconds": 1.907,
+          "max_prompt": 5990,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 9,
+          "pass": 8,
+          "incorrect": 0,
+          "withheld": 1,
+          "provider_error": 0,
+          "tokens": 42467,
+          "base_calls": 7,
+          "jev_calls": 12,
+          "median_seconds": 1.625,
+          "max_prompt": 5990,
+          "compactions": 0
+        }
+      },
+      "by_category": {
+        "single": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 7.058999999999999,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 4.3100000000000005,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 9353,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.2145,
+            "max_prompt": 1315,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.2415000000000003,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 4448,
+            "base_calls": 3,
+            "jev_calls": 0,
+            "median_seconds": 4.2145,
+            "max_prompt": 1904,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1087,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.88,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "compound": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8865,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 4.8635,
+            "max_prompt": 1264,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8860,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.4400000000000004,
+            "max_prompt": 1270,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 9193,
+            "base_calls": 8,
+            "jev_calls": 0,
+            "median_seconds": 3.489,
+            "max_prompt": 1596,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8929,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 5.073499999999999,
+            "max_prompt": 1276,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 5303,
+            "base_calls": 3,
+            "jev_calls": 0,
+            "median_seconds": 1.35,
+            "max_prompt": 2407,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1840,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.5795,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "reasoning": {
+          "C0": {
+            "cases": 3,
+            "pass": 0,
+            "incorrect": 3,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 18235,
+            "base_calls": 15,
+            "jev_calls": 0,
+            "median_seconds": 7.294,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 17978,
+            "base_calls": 15,
+            "jev_calls": 0,
+            "median_seconds": 6.367,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 1,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 15605,
+            "base_calls": 12,
+            "jev_calls": 0,
+            "median_seconds": 4.939,
+            "max_prompt": 2271,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 1,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 18021,
+            "base_calls": 15,
+            "jev_calls": 0,
+            "median_seconds": 5.368,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 4490,
+            "base_calls": 3,
+            "jev_calls": 0,
+            "median_seconds": 1.588,
+            "max_prompt": 1443,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 1,
+            "provider_error": 0,
+            "tokens": 15355,
+            "base_calls": 5,
+            "jev_calls": 6,
+            "median_seconds": 3.611,
+            "max_prompt": 1528,
+            "compactions": 0
+          }
+        },
+        "long": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 16368,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 4.538,
+            "max_prompt": 6510,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 17234,
+            "base_calls": 6,
+            "jev_calls": 0,
+            "median_seconds": 4.871499999999999,
+            "max_prompt": 6517,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 0,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 70331,
+            "base_calls": 18,
+            "jev_calls": 0,
+            "median_seconds": 16.3425,
+            "max_prompt": 4409,
+            "compactions": 55
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 17975,
+            "base_calls": 7,
+            "jev_calls": 0,
+            "median_seconds": 16.929,
+            "max_prompt": 4088,
+            "compactions": 2
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 12128,
+            "base_calls": 2,
+            "jev_calls": 0,
+            "median_seconds": 2.657,
+            "max_prompt": 5990,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 24185,
+            "base_calls": 2,
+            "jev_calls": 2,
+            "median_seconds": 2.3935,
+            "max_prompt": 5990,
+            "compactions": 0
+          }
+        }
+      },
+      "lookups": {
+        "C0": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16916,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 5.741,
+          "max_prompt": 1264,
+          "compactions": 0
+        },
+        "C1": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16911,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 3.4400000000000004,
+          "max_prompt": 1270,
+          "compactions": 0
+        },
+        "C4": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 18546,
+          "base_calls": 17,
+          "jev_calls": 0,
+          "median_seconds": 3.394,
+          "max_prompt": 1596,
+          "compactions": 0
+        },
+        "C8": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16980,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 4.1579999999999995,
+          "max_prompt": 1276,
+          "compactions": 0
+        },
+        "Website": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 9751,
+          "base_calls": 6,
+          "jev_calls": 0,
+          "median_seconds": 1.9295,
+          "max_prompt": 2407,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 2927,
+          "base_calls": 0,
+          "jev_calls": 4,
+          "median_seconds": 0.7115,
+          "max_prompt": 0,
+          "compactions": 0
+        }
+      },
+      "failures": [
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "Website",
+          "outcome": "incorrect",
+          "issues": [
+            "incorrect or contradictory arithmetic"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C0",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C1",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C8",
+          "outcome": "incorrect",
+          "issues": [
+            "missing subtotal 600"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "shuttle-waitlist",
+          "arm": "Website+Jev",
+          "outcome": "withheld",
+          "issues": [],
+          "review_reason": "weak_support"
+        },
+        {
+          "case": "shuttle-waitlist",
+          "arm": "C0",
+          "outcome": "incorrect",
+          "issues": [
+            "missing short by two"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "shuttle-waitlist",
+          "arm": "Website",
+          "outcome": "incorrect",
+          "issues": [
+            "extra conflicting row for routes.csv"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C0",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C1",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "long-read-settings",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through local_python_executor.py:75",
+            "missing citation through eval_main.py:20"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "long-read-limits",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through local_python_executor.py:77",
+            "missing citation through eval_main.py:21"
+          ],
+          "review_reason": null
+        }
+      ],
+      "score_changes": [
+        {
+          "arm": "Website",
+          "case": "cafe-threshold-equality",
+          "before": [],
+          "after": [
+            "incorrect or contradictory arithmetic"
+          ]
+        },
+        {
+          "arm": "C1",
+          "case": "cafe-threshold-equality",
+          "before": [
+            "missing delivery fee 0",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "after": [
+            "missing delivery fee 0",
+            "missing total 600",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ]
+        },
+        {
+          "arm": "Website",
+          "case": "shuttle-waitlist",
+          "before": [],
+          "after": [
+            "extra conflicting row for routes.csv"
+          ]
+        }
+      ]
+    },
+    "release": {
+      "file": "website_release_20261219.jsonl",
+      "overall": {
+        "C0": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 2,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 52615,
+          "base_calls": 39,
+          "jev_calls": 0,
+          "median_seconds": 4.307,
+          "max_prompt": 6510,
+          "compactions": 0
+        },
+        "C1": {
+          "cases": 9,
+          "pass": 7,
+          "incorrect": 2,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 51569,
+          "base_calls": 38,
+          "jev_calls": 0,
+          "median_seconds": 4.417,
+          "max_prompt": 6510,
+          "compactions": 0
+        },
+        "C4": {
+          "cases": 9,
+          "pass": 6,
+          "incorrect": 3,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 108313,
+          "base_calls": 51,
+          "jev_calls": 0,
+          "median_seconds": 7.312,
+          "max_prompt": 4443,
+          "compactions": 46
+        },
+        "C8": {
+          "cases": 9,
+          "pass": 6,
+          "incorrect": 3,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 55081,
+          "base_calls": 42,
+          "jev_calls": 0,
+          "median_seconds": 4.106,
+          "max_prompt": 4118,
+          "compactions": 2
+        },
+        "Website": {
+          "cases": 9,
+          "pass": 8,
+          "incorrect": 1,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 29738,
+          "base_calls": 13,
+          "jev_calls": 0,
+          "median_seconds": 1.082,
+          "max_prompt": 5990,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 9,
+          "pass": 8,
+          "incorrect": 0,
+          "withheld": 1,
+          "provider_error": 0,
+          "tokens": 39170,
+          "base_calls": 6,
+          "jev_calls": 11,
+          "median_seconds": 1.406,
+          "max_prompt": 5990,
+          "compactions": 0
+        }
+      },
+      "by_category": {
+        "single": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 4.5045,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.1055,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 9329,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.186,
+            "max_prompt": 1310,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8051,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.2039999999999997,
+            "max_prompt": 1042,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 4428,
+            "base_calls": 3,
+            "jev_calls": 0,
+            "median_seconds": 1.0875,
+            "max_prompt": 1904,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1087,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.9005,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "compound": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8919,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.8805000000000005,
+            "max_prompt": 1276,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8866,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 3.774,
+            "max_prompt": 1264,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 9229,
+            "base_calls": 8,
+            "jev_calls": 0,
+            "median_seconds": 7.0045,
+            "max_prompt": 1596,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 8929,
+            "base_calls": 9,
+            "jev_calls": 0,
+            "median_seconds": 4.054,
+            "max_prompt": 1276,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 5312,
+            "base_calls": 3,
+            "jev_calls": 0,
+            "median_seconds": 1.416,
+            "max_prompt": 2407,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1840,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.7235,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "reasoning": {
+          "C0": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 19460,
+            "base_calls": 16,
+            "jev_calls": 0,
+            "median_seconds": 4.534,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 3,
+            "pass": 1,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 18475,
+            "base_calls": 15,
+            "jev_calls": 0,
+            "median_seconds": 6.411,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 1,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 21788,
+            "base_calls": 16,
+            "jev_calls": 0,
+            "median_seconds": 7.566,
+            "max_prompt": 2271,
+            "compactions": 0
+          },
+          "C8": {
+            "cases": 3,
+            "pass": 0,
+            "incorrect": 3,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 20087,
+            "base_calls": 17,
+            "jev_calls": 0,
+            "median_seconds": 7.381,
+            "max_prompt": 2120,
+            "compactions": 0
+          },
+          "Website": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 1,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 7875,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 5.724,
+            "max_prompt": 1467,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 1,
+            "provider_error": 0,
+            "tokens": 12050,
+            "base_calls": 4,
+            "jev_calls": 5,
+            "median_seconds": 2.904,
+            "max_prompt": 1467,
+            "compactions": 0
+          }
+        },
+        "long": {
+          "C0": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 16185,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 7.268,
+            "max_prompt": 6510,
+            "compactions": 0
+          },
+          "C1": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 16177,
+            "base_calls": 5,
+            "jev_calls": 0,
+            "median_seconds": 14.171,
+            "max_prompt": 6510,
+            "compactions": 0
+          },
+          "C4": {
+            "cases": 2,
+            "pass": 0,
+            "incorrect": 2,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 67967,
+            "base_calls": 18,
+            "jev_calls": 0,
+            "median_seconds": 19.5125,
+            "max_prompt": 4443,
+            "compactions": 46
+          },
+          "C8": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 18014,
+            "base_calls": 7,
+            "jev_calls": 0,
+            "median_seconds": 9.678,
+            "max_prompt": 4118,
+            "compactions": 2
+          },
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 12123,
+            "base_calls": 2,
+            "jev_calls": 0,
+            "median_seconds": 0.9405,
+            "max_prompt": 5990,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 24193,
+            "base_calls": 2,
+            "jev_calls": 2,
+            "median_seconds": 2.658,
+            "max_prompt": 5990,
+            "compactions": 0
+          }
+        }
+      },
+      "lookups": {
+        "C0": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16970,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 3.8805000000000005,
+          "max_prompt": 1276,
+          "compactions": 0
+        },
+        "C1": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16917,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 3.67,
+          "max_prompt": 1264,
+          "compactions": 0
+        },
+        "C4": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 18558,
+          "base_calls": 17,
+          "jev_calls": 0,
+          "median_seconds": 5.0135000000000005,
+          "max_prompt": 1596,
+          "compactions": 0
+        },
+        "C8": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 16980,
+          "base_calls": 18,
+          "jev_calls": 0,
+          "median_seconds": 3.8674999999999997,
+          "max_prompt": 1276,
+          "compactions": 0
+        },
+        "Website": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 9740,
+          "base_calls": 6,
+          "jev_calls": 0,
+          "median_seconds": 1.278,
+          "max_prompt": 2407,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 2927,
+          "base_calls": 0,
+          "jev_calls": 4,
+          "median_seconds": 0.7235,
+          "max_prompt": 0,
+          "compactions": 0
+        }
+      },
+      "failures": [
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "Website",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0",
+            "missing total 600"
+          ],
+          "review_reason": "disjoint_citation"
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "Website+Jev",
+          "outcome": "withheld",
+          "issues": [],
+          "review_reason": "weak_support"
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C0",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0",
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C1",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4",
+            "incorrect or contradictory arithmetic"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing delivery fee 0"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "C8",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through menu.json:2",
+            "missing citation through menu.json:4",
+            "incorrect or contradictory arithmetic"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "shuttle-waitlist",
+          "arm": "C8",
+          "outcome": "incorrect",
+          "issues": [
+            "missing waitlist status",
+            "missing citation through booking.py:16"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C0",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C1",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "checkout-at-cap",
+          "arm": "C8",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through loans.mjs:31"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "long-read-settings",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through local_python_executor.py:75",
+            "missing citation through env.py:23"
+          ],
+          "review_reason": null
+        },
+        {
+          "case": "long-read-limits",
+          "arm": "C4",
+          "outcome": "incorrect",
+          "issues": [
+            "missing citation through local_python_executor.py:77",
+            "missing citation through eval_main.py:21"
+          ],
+          "review_reason": null
+        }
+      ],
+      "score_changes": [
+        {
+          "arm": "Website",
+          "case": "cafe-threshold-equality",
+          "before": [
+            "missing delivery fee 0"
+          ],
+          "after": [
+            "missing delivery fee 0",
+            "missing total 600"
+          ]
+        },
+        {
+          "arm": "C4",
+          "case": "shuttle-waitlist",
+          "before": [
+            "missing short by two"
+          ],
+          "after": []
+        },
+        {
+          "arm": "Website",
+          "case": "shuttle-waitlist",
+          "before": [
+            "missing short by two"
+          ],
+          "after": []
+        }
+      ]
+    },
+    "guards": {
+      "file": "website_guards_20261219.jsonl",
+      "overall": {
+        "Website": {
+          "cases": 9,
+          "pass": 8,
+          "incorrect": 1,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 28893,
+          "base_calls": 13,
+          "jev_calls": 0,
+          "median_seconds": 1.674,
+          "max_prompt": 5990,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 9,
+          "pass": 8,
+          "incorrect": 0,
+          "withheld": 1,
+          "provider_error": 0,
+          "tokens": 37775,
+          "base_calls": 6,
+          "jev_calls": 10,
+          "median_seconds": 1.812,
+          "max_prompt": 5990,
+          "compactions": 0
+        }
+      },
+      "by_category": {
+        "single": {
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 5415,
+            "base_calls": 4,
+            "jev_calls": 0,
+            "median_seconds": 2.5069999999999997,
+            "max_prompt": 1904,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1087,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.6034999999999999,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "compound": {
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 5303,
+            "base_calls": 3,
+            "jev_calls": 0,
+            "median_seconds": 1.1595,
+            "max_prompt": 2407,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 1840,
+            "base_calls": 0,
+            "jev_calls": 2,
+            "median_seconds": 0.7470000000000001,
+            "max_prompt": 0,
+            "compactions": 0
+          }
+        },
+        "reasoning": {
+          "Website": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 1,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 6052,
+            "base_calls": 4,
+            "jev_calls": 0,
+            "median_seconds": 1.179,
+            "max_prompt": 1467,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 3,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 1,
+            "provider_error": 0,
+            "tokens": 10643,
+            "base_calls": 4,
+            "jev_calls": 4,
+            "median_seconds": 2.668,
+            "max_prompt": 1467,
+            "compactions": 0
+          }
+        },
+        "long": {
+          "Website": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 12123,
+            "base_calls": 2,
+            "jev_calls": 0,
+            "median_seconds": 1.369,
+            "max_prompt": 5990,
+            "compactions": 0
+          },
+          "Website+Jev": {
+            "cases": 2,
+            "pass": 2,
+            "incorrect": 0,
+            "withheld": 0,
+            "provider_error": 0,
+            "tokens": 24205,
+            "base_calls": 2,
+            "jev_calls": 2,
+            "median_seconds": 1.879,
+            "max_prompt": 5990,
+            "compactions": 0
+          }
+        }
+      },
+      "lookups": {
+        "Website": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 10718,
+          "base_calls": 7,
+          "jev_calls": 0,
+          "median_seconds": 1.8559999999999999,
+          "max_prompt": 2407,
+          "compactions": 0
+        },
+        "Website+Jev": {
+          "cases": 4,
+          "pass": 4,
+          "incorrect": 0,
+          "withheld": 0,
+          "provider_error": 0,
+          "tokens": 2927,
+          "base_calls": 0,
+          "jev_calls": 4,
+          "median_seconds": 0.648,
+          "max_prompt": 0,
+          "compactions": 0
+        }
+      },
+      "failures": [
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "Website",
+          "outcome": "incorrect",
+          "issues": [
+            "incorrect or contradictory arithmetic"
+          ],
+          "review_reason": "missing_inputs"
+        },
+        {
+          "case": "cafe-threshold-equality",
+          "arm": "Website+Jev",
+          "outcome": "withheld",
+          "issues": [],
+          "review_reason": "missing_calculation"
+        }
+      ],
+      "score_changes": [
+        {
+          "arm": "Website",
+          "case": "cafe-threshold-equality",
+          "before": [],
+          "after": [
+            "incorrect or contradictory arithmetic"
+          ]
+        }
+      ]
+    }
+  },
+  "upload_sha256": {
+    "delivery-charge": "b2734242c00b7dcd7c49291268350e209ed763580c6a3854c43821cf45548ee2",
+    "evaluation-output": "80aae9717f399f2e7082e20bbea5e5c50641f942a66b0a4979c2954eef1a106d",
+    "loan-limits": "d0147b91a2f920cc3c5284ba1d29d9c8165e3aa44dcfb9f841872417b809d03c",
+    "executor-and-eval": "80aae9717f399f2e7082e20bbea5e5c50641f942a66b0a4979c2954eef1a106d",
+    "cafe-threshold-equality": "b2734242c00b7dcd7c49291268350e209ed763580c6a3854c43821cf45548ee2",
+    "shuttle-waitlist": "eb175593f82c2dc6a8482c753698d5e0eb93a429fdd6462931c6134c65fb1254",
+    "checkout-at-cap": "d0147b91a2f920cc3c5284ba1d29d9c8165e3aa44dcfb9f841872417b809d03c",
+    "long-read-settings": "80aae9717f399f2e7082e20bbea5e5c50641f942a66b0a4979c2954eef1a106d",
+    "long-read-limits": "80aae9717f399f2e7082e20bbea5e5c50641f942a66b0a4979c2954eef1a106d"
+  },
+  "standard_library_pass": 8,
+  "upload_checks_pass": 15
+}

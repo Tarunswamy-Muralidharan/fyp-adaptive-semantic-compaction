@@ -1,0 +1,72 @@
+\subsection{What changes when both website modes can read a small upload?}\label{sec:live-matched}
+
+The current website uses NVIDIA Nemotron 3.5 Super VL for text. Both modes can read a
+small upload in one request or load a specified range of lines. For larger searches, ASCC
+manages the reading history. Comparing Jev only with a tool-based agent would credit Jev
+for work saved by reading small files together.
+
+We repeated the nine questions from Section~\ref{sec:matched-demo} with four tool-based
+workflows and both website modes. The runner rotated their order and checked identical
+upload hashes. Each run used temperature zero, a fresh conversation and the same base model
+across workflows. We kept three development runs while revising the website.
+Table~\ref{tab:website-matched} reports the last complete six-way run. We rescored every
+run under the same rules. The scorer recognises labelled equations, flags incompatible
+answers retained after a correction, and rejects an extra, conflicting row citation.
+The scorer tests specific values and evidence. An untested sentence can still be wrong.
+
+\input{tables/tab_website_matched.tex}
+
+Regular chat passed \SitePassed{} of nine questions using \SiteTokens{} tokens. With Jev
+enabled, the site passed \SiteJevPassed{} using \SiteJevTokens{} tokens. At a delivery
+threshold, the regular answer applied a charge even though the order met the threshold.
+The Jev workflow withheld its reply. Both the model and the workflow changed since
+the earlier experiment, so we cannot attribute the difference between studies to Jev alone.
+
+We then added checks for simple conditional assignments in Python. When an amount equals
+a limit, a strict less-than comparison is false. If the other conditions are joined with
+\code{and}, the program must choose the alternative branch. The checker compares that
+branch with explicitly stated intermediate and final values. It reads syntax without
+running uploaded code. It leaves ambiguous names and more complex expressions unresolved.
+
+\input{tables/tab_website_followup.tex}
+
+Table~\ref{tab:website-followup} reports a separate repeat of the two website modes.
+For four direct lookups, Jev cut token use from \SiteLookupTokens{} to \SiteJevLookupTokens{}
+and avoided all calls to the base model. Reviewing a draft after the model had already
+read the files added enough tokens to outweigh these savings over the full set.
+The site therefore offers separate controls for quick lookups and draft review.
+For large inputs, a review can be restricted to the cited lines and nearby text.
+The interface identifies this narrower check.
+
+In the repeat, regular chat gave the correct zero fee but also said the customer did
+not qualify for free delivery. We counted this contradiction as a failure after inspecting
+the response and added the same consistency check to the site. In a separate rerun of
+that question, regular chat returned the correct total and explanation. The guarded
+workflow again withheld its answer. We retained the original scores in the comparison.
+
+\subsection{Live website acceptance checks}\label{sec:review-acceptance}
+
+The review website adds readers for PDF, DOCX, PPTX and XLSX and local text recognition for
+images and scanned PDF pages. The extraction view retains page, slide, table, or sheet locations.
+For larger uploads, matching terms and named definitions suggest where the agent should
+start reading. Only lines it reads can become evidence. The interface displays the cited
+text, the answer route, and the number of calls to the answering model.
+
+We tested the upload and answer endpoints with a synthetic review packet and the two example
+codebases. Table~\ref{tab:review-acceptance} reports \UploadPassed{} passes across fifteen
+website acceptance checks, including a fact on page
+44 and a first-question Jev shortcut. The fixtures were reused during development to diagnose
+format handling, missing evidence, and follow-up behavior. This is a functional check on a
+small set of known cases. The raw website responses, checks, and input hashes are saved in
+\code{analysis/review\_guards\_20261219.jsonl}.
+
+\input{tables/tab_review_acceptance.tex}
+
+We also asked ordinary file chat eight new questions about seven unmodified modules from
+CPython 3.14.6. They cover duplicate insertion positions, a grey colour conversion, CSV
+column handling, median calculation, leap years, queue accounting, whitespace and one
+question combining two modules. Each check requires the expected answer patterns and
+citations covering the specified implementation lines. Regular chat passed
+\LibraryPassed{} of eight on the repeat. Some modules may be familiar to the model.
+The sample tests retrieval and source attribution on real code, and provides limited
+evidence about behaviour on larger or unfamiliar projects.

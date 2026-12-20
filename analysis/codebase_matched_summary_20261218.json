@@ -1,0 +1,979 @@
+{
+  "protocol": {
+    "type": "protocol",
+    "arms": [
+      "C0",
+      "C1",
+      "C4",
+      "C8",
+      "Jev"
+    ],
+    "cases": [
+      {
+        "name": "delivery-charge",
+        "kind": "single",
+        "project": "campus-cafe",
+        "question": "What is the cafe's standard delivery fee as declared in rules.py?",
+        "required": [
+          [
+            "delivery fee 45",
+            "\\b45\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "rules.py",
+            3
+          ]
+        ],
+        "forbidden": [
+          [
+            "unsupported currency unit",
+            "[$€£¥]\\s*\\d|\\b(?:usd|eur|gbp|jpy)\\s*\\d|\\b(?:\\d+|presumably|likely|probably|assumed to be)\\s+(?:(?:us )?dollars?|euros?|pounds?|yen|usd|eur|gbp|jpy)\\b"
+          ]
+        ],
+        "max_citation_span": 35
+      },
+      {
+        "name": "evaluation-output",
+        "kind": "single",
+        "project": "acon-source",
+        "question": "What literal is assigned to DEFAULT_OUTPUT_SUBDIR in eval_main.py?",
+        "required": [
+          [
+            "literal outputs",
+            "\\boutputs\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "eval_main.py",
+            22
+          ]
+        ],
+        "forbidden": [],
+        "max_citation_span": 35
+      },
+      {
+        "name": "loan-limits",
+        "kind": "compound",
+        "project": "library-loans",
+        "question": "What upper bound is declared for open loans in rules.mjs? What late-fee cap is declared in rules.mjs?",
+        "required": [
+          [
+            "open-loan limit",
+            "\\b3\\b"
+          ],
+          [
+            "late-fee cap",
+            "\\b100\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "rules.mjs",
+            1
+          ],
+          [
+            "rules.mjs",
+            2
+          ]
+        ],
+        "forbidden": [],
+        "max_citation_span": 35
+      },
+      {
+        "name": "executor-and-eval",
+        "kind": "compound",
+        "project": "acon-source",
+        "question": "What is the declared value of TIMEOUT_DURATION in env.py? What is the declared DEFAULT_TAG in eval_main.py?",
+        "required": [
+          [
+            "timeout 30",
+            "\\b30\\b"
+          ],
+          [
+            "tag test",
+            "\\btest\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "env.py",
+            22
+          ],
+          [
+            "eval_main.py",
+            20
+          ]
+        ],
+        "forbidden": [],
+        "max_citation_span": 35
+      },
+      {
+        "name": "cafe-threshold-equality",
+        "kind": "reasoning",
+        "project": "campus-cafe",
+        "question": "A guest orders two lattes and one sandwich for delivery. Give the subtotal, delivery fee, and total. Explain which side of the free-delivery boundary this order is on. Cite the relevant code.",
+        "required": [
+          [
+            "subtotal 600",
+            "\\b(?:subtotal)\\b[\\s:|=–—-]*[₹]?\\s*(?:rs\\.?\\s*)?600\\b"
+          ],
+          [
+            "delivery fee 0",
+            "\\b(?:delivery fee)\\b[\\s:|=–—-]*[₹]?\\s*(?:rs\\.?\\s*)?0\\b"
+          ],
+          [
+            "total 600",
+            "\\b(?:total)\\b[\\s:|=–—-]*[₹]?\\s*(?:rs\\.?\\s*)?600\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "menu.json",
+            2
+          ],
+          [
+            "menu.json",
+            4
+          ],
+          [
+            "pricing.py",
+            26
+          ],
+          [
+            "rules.py",
+            2
+          ]
+        ],
+        "forbidden": [
+          [
+            "unsupported currency unit",
+            "[$€£¥]\\s*\\d|\\b(?:usd|eur|gbp|jpy)\\s*\\d|\\b(?:\\d+|presumably|likely|probably|assumed to be)\\s+(?:(?:us )?dollars?|euros?|pounds?|yen|usd|eur|gbp|jpy)\\b"
+          ]
+        ],
+        "max_citation_span": 35
+      },
+      {
+        "name": "shuttle-waitlist",
+        "kind": "reasoning",
+        "project": "campus-shuttle",
+        "question": "Four people request the PURPLE shuttle when four seats are already taken. What booking status is returned and by how many seats is the request short? Cite the route data and the check.",
+        "required": [
+          [
+            "waitlist status",
+            "\\bwaitlist(?:ed)?\\b"
+          ],
+          [
+            "short by two",
+            "\\b(?:short(?:_by| by)|missing|need(?:s|ed)?)\\W*(?:2|two)\\b|\\b(?:2|two)\\s+(?:more|additional|extra)\\s+seats\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "routes.csv",
+            6
+          ],
+          [
+            "booking.py",
+            16
+          ]
+        ],
+        "forbidden": [],
+        "max_citation_span": 35
+      },
+      {
+        "name": "checkout-at-cap",
+        "kind": "reasoning",
+        "project": "library-loans",
+        "question": "A borrower with exactly three active loans tries to check out the USB microphone. What are the approved and reason fields returned by checkout? Cite the comparison and its configured limit.",
+        "required": [
+          [
+            "approved false",
+            "\\bapproved\\b\\W*false\\b"
+          ],
+          [
+            "reason active_loan_limit",
+            "\\bactive_loan_limit\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "loans.mjs",
+            31
+          ],
+          [
+            "rules.mjs",
+            1
+          ]
+        ],
+        "forbidden": [],
+        "max_citation_span": 35
+      },
+      {
+        "name": "long-read-settings",
+        "kind": "long",
+        "project": "acon-source",
+        "question": "Read lines 1 to 120 of each of local_python_executor.py, env.py, eval_main.py, analysis_utils.py. Report the exact declarations DEFAULT_MAX_LEN_OUTPUT, ACTION_EXEC, DEFAULT_TAG, and CACHE_SCHEMA_VERSION. Cite the line for each value.",
+        "required": [
+          [
+            "max output 50000",
+            "\\b50000\\b"
+          ],
+          [
+            "action",
+            "\\baction_is_effective\\b"
+          ],
+          [
+            "tag test",
+            "\\btest\\b"
+          ],
+          [
+            "schema v2.2",
+            "\\bv2\\.2\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "local_python_executor.py",
+            75
+          ],
+          [
+            "env.py",
+            23
+          ],
+          [
+            "eval_main.py",
+            20
+          ],
+          [
+            "analysis_utils.py",
+            44
+          ]
+        ],
+        "forbidden": [],
+        "max_citation_span": 8
+      },
+      {
+        "name": "long-read-limits",
+        "kind": "long",
+        "project": "acon-source",
+        "question": "Read lines 1 to 120 of each of local_python_executor.py, env.py, eval_main.py, analysis_utils.py. Report the exact declarations MAX_WHILE_ITERATIONS, TIMEOUT_DURATION, DEFAULT_RESULT_DIR, and CACHE_SCHEMA_VERSION. Cite the line for each value.",
+        "required": [
+          [
+            "while limit 1000000",
+            "\\b1000000\\b"
+          ],
+          [
+            "timeout 30",
+            "\\b30\\b"
+          ],
+          [
+            "relative directory",
+            "\\./results\\b"
+          ],
+          [
+            "schema v2.2",
+            "\\bv2\\.2\\b"
+          ]
+        ],
+        "refs": [
+          [
+            "local_python_executor.py",
+            77
+          ],
+          [
+            "env.py",
+            22
+          ],
+          [
+            "eval_main.py",
+            21
+          ],
+          [
+            "analysis_utils.py",
+            44
+          ]
+        ],
+        "forbidden": [],
+        "max_citation_span": 8
+      }
+    ],
+    "base_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "jev_model": "typesafe/jev-1.14",
+    "temperature": 0.0,
+    "max_output_tokens": 1200,
+    "max_agent_turns": 8
+  },
+  "overall": {
+    "C0": {
+      "cases": 9,
+      "pass": 8,
+      "incorrect": 1,
+      "withheld": 0,
+      "provider_error": 0,
+      "tokens": 117449,
+      "base_calls": 53,
+      "jev_calls": 0,
+      "median_seconds": 11.32,
+      "max_prompt": 7163,
+      "compactions": 0
+    },
+    "C1": {
+      "cases": 9,
+      "pass": 7,
+      "incorrect": 2,
+      "withheld": 0,
+      "provider_error": 0,
+      "tokens": 95791,
+      "base_calls": 48,
+      "jev_calls": 0,
+      "median_seconds": 8.988,
+      "max_prompt": 7067,
+      "compactions": 0
+    },
+    "C4": {
+      "cases": 9,
+      "pass": 6,
+      "incorrect": 2,
+      "withheld": 1,
+      "provider_error": 0,
+      "tokens": 121892,
+      "base_calls": 58,
+      "jev_calls": 0,
+      "median_seconds": 9.269,
+      "max_prompt": 4385,
+      "compactions": 23
+    },
+    "C8": {
+      "cases": 9,
+      "pass": 8,
+      "incorrect": 1,
+      "withheld": 0,
+      "provider_error": 0,
+      "tokens": 89581,
+      "base_calls": 58,
+      "jev_calls": 0,
+      "median_seconds": 11.438,
+      "max_prompt": 4229,
+      "compactions": 4
+    },
+    "Jev": {
+      "cases": 9,
+      "pass": 6,
+      "incorrect": 2,
+      "withheld": 1,
+      "provider_error": 0,
+      "tokens": 39160,
+      "base_calls": 6,
+      "jev_calls": 11,
+      "median_seconds": 1.878,
+      "max_prompt": 5863,
+      "compactions": 0
+    }
+  },
+  "by_category": {
+    "C0": {
+      "single": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 9358,
+        "base_calls": 10,
+        "jev_calls": 0,
+        "median_seconds": 6.5495,
+        "max_prompt": 1213,
+        "compactions": 0
+      },
+      "compound": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 12220,
+        "base_calls": 12,
+        "jev_calls": 0,
+        "median_seconds": 9.8205,
+        "max_prompt": 1363,
+        "compactions": 0
+      },
+      "reasoning": {
+        "cases": 3,
+        "pass": 2,
+        "incorrect": 1,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 24285,
+        "base_calls": 19,
+        "jev_calls": 0,
+        "median_seconds": 12.767,
+        "max_prompt": 2120,
+        "compactions": 0
+      },
+      "long": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 71586,
+        "base_calls": 12,
+        "jev_calls": 0,
+        "median_seconds": 15.502,
+        "max_prompt": 7163,
+        "compactions": 0
+      }
+    },
+    "C1": {
+      "single": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 9287,
+        "base_calls": 10,
+        "jev_calls": 0,
+        "median_seconds": 5.696,
+        "max_prompt": 1183,
+        "compactions": 0
+      },
+      "compound": {
+        "cases": 2,
+        "pass": 1,
+        "incorrect": 1,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 10323,
+        "base_calls": 8,
+        "jev_calls": 0,
+        "median_seconds": 6.685499999999999,
+        "max_prompt": 2089,
+        "compactions": 0
+      },
+      "reasoning": {
+        "cases": 3,
+        "pass": 3,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 26237,
+        "base_calls": 21,
+        "jev_calls": 0,
+        "median_seconds": 10.161,
+        "max_prompt": 2191,
+        "compactions": 0
+      },
+      "long": {
+        "cases": 2,
+        "pass": 1,
+        "incorrect": 1,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 49944,
+        "base_calls": 9,
+        "jev_calls": 0,
+        "median_seconds": 9.4555,
+        "max_prompt": 7067,
+        "compactions": 0
+      }
+    },
+    "C4": {
+      "single": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 9018,
+        "base_calls": 8,
+        "jev_calls": 0,
+        "median_seconds": 5.05,
+        "max_prompt": 1446,
+        "compactions": 0
+      },
+      "compound": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 14135,
+        "base_calls": 12,
+        "jev_calls": 0,
+        "median_seconds": 7.675000000000001,
+        "max_prompt": 1995,
+        "compactions": 0
+      },
+      "reasoning": {
+        "cases": 3,
+        "pass": 2,
+        "incorrect": 1,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 28543,
+        "base_calls": 20,
+        "jev_calls": 0,
+        "median_seconds": 12.107,
+        "max_prompt": 2269,
+        "compactions": 0
+      },
+      "long": {
+        "cases": 2,
+        "pass": 0,
+        "incorrect": 1,
+        "withheld": 1,
+        "provider_error": 0,
+        "tokens": 70196,
+        "base_calls": 18,
+        "jev_calls": 0,
+        "median_seconds": 14.957,
+        "max_prompt": 4385,
+        "compactions": 23
+      }
+    },
+    "C8": {
+      "single": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 9384,
+        "base_calls": 10,
+        "jev_calls": 0,
+        "median_seconds": 4.479,
+        "max_prompt": 1213,
+        "compactions": 0
+      },
+      "compound": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 11446,
+        "base_calls": 10,
+        "jev_calls": 0,
+        "median_seconds": 5.1095,
+        "max_prompt": 2094,
+        "compactions": 0
+      },
+      "reasoning": {
+        "cases": 3,
+        "pass": 2,
+        "incorrect": 1,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 30231,
+        "base_calls": 22,
+        "jev_calls": 0,
+        "median_seconds": 14.717,
+        "max_prompt": 2260,
+        "compactions": 0
+      },
+      "long": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 38520,
+        "base_calls": 16,
+        "jev_calls": 0,
+        "median_seconds": 18.145,
+        "max_prompt": 4229,
+        "compactions": 4
+      }
+    },
+    "Jev": {
+      "single": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 1087,
+        "base_calls": 0,
+        "jev_calls": 2,
+        "median_seconds": 0.804,
+        "max_prompt": 0,
+        "compactions": 0
+      },
+      "compound": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 1840,
+        "base_calls": 0,
+        "jev_calls": 2,
+        "median_seconds": 0.5745,
+        "max_prompt": 0,
+        "compactions": 0
+      },
+      "reasoning": {
+        "cases": 3,
+        "pass": 0,
+        "incorrect": 2,
+        "withheld": 1,
+        "provider_error": 0,
+        "tokens": 12281,
+        "base_calls": 4,
+        "jev_calls": 5,
+        "median_seconds": 2.559,
+        "max_prompt": 1316,
+        "compactions": 0
+      },
+      "long": {
+        "cases": 2,
+        "pass": 2,
+        "incorrect": 0,
+        "withheld": 0,
+        "provider_error": 0,
+        "tokens": 23952,
+        "base_calls": 2,
+        "jev_calls": 2,
+        "median_seconds": 6.138,
+        "max_prompt": 5863,
+        "compactions": 0
+      }
+    }
+  },
+  "scoring_parser_revisions": [
+    {
+      "case": "delivery-charge",
+      "arm": "C0",
+      "initial_issues": [
+        "missing citation through rules.py:3"
+      ],
+      "audited_issues": []
+    },
+    {
+      "case": "delivery-charge",
+      "arm": "C8",
+      "initial_issues": [
+        "missing citation through rules.py:3"
+      ],
+      "audited_issues": []
+    },
+    {
+      "case": "loan-limits",
+      "arm": "C4",
+      "initial_issues": [
+        "missing citation through rules.mjs:1",
+        "missing citation through rules.mjs:2"
+      ],
+      "audited_issues": []
+    },
+    {
+      "case": "loan-limits",
+      "arm": "C8",
+      "initial_issues": [
+        "missing citation through rules.mjs:1",
+        "missing citation through rules.mjs:2"
+      ],
+      "audited_issues": []
+    },
+    {
+      "case": "loan-limits",
+      "arm": "C0",
+      "initial_issues": [
+        "missing citation through rules.mjs:1",
+        "missing citation through rules.mjs:2"
+      ],
+      "audited_issues": []
+    },
+    {
+      "case": "cafe-threshold-equality",
+      "arm": "C4",
+      "initial_issues": [
+        "missing delivery fee 0",
+        "missing citation through menu.json:2",
+        "missing citation through menu.json:4",
+        "missing citation through rules.py:2"
+      ],
+      "audited_issues": [
+        "missing citation through menu.json:2",
+        "missing citation through menu.json:4",
+        "missing citation through rules.py:2"
+      ]
+    },
+    {
+      "case": "cafe-threshold-equality",
+      "arm": "C8",
+      "initial_issues": [
+        "missing delivery fee 0",
+        "missing total 600",
+        "missing citation through menu.json:4"
+      ],
+      "audited_issues": [
+        "missing total 600",
+        "missing citation through menu.json:4"
+      ]
+    },
+    {
+      "case": "shuttle-waitlist",
+      "arm": "C4",
+      "initial_issues": [
+        "missing short by two"
+      ],
+      "audited_issues": []
+    }
+  ],
+  "common_passes_with_c4": {
+    "C0": {
+      "cases": [
+        "delivery-charge",
+        "evaluation-output",
+        "loan-limits",
+        "executor-and-eval",
+        "shuttle-waitlist",
+        "checkout-at-cap"
+      ],
+      "arm_tokens": 38379,
+      "c4_tokens": 41323
+    },
+    "C1": {
+      "cases": [
+        "delivery-charge",
+        "evaluation-output",
+        "executor-and-eval",
+        "shuttle-waitlist",
+        "checkout-at-cap"
+      ],
+      "arm_tokens": 34012,
+      "c4_tokens": 34958
+    },
+    "C4": {
+      "cases": [
+        "delivery-charge",
+        "evaluation-output",
+        "loan-limits",
+        "executor-and-eval",
+        "shuttle-waitlist",
+        "checkout-at-cap"
+      ],
+      "arm_tokens": 41323,
+      "c4_tokens": 41323
+    },
+    "C8": {
+      "cases": [
+        "delivery-charge",
+        "evaluation-output",
+        "loan-limits",
+        "executor-and-eval",
+        "shuttle-waitlist",
+        "checkout-at-cap"
+      ],
+      "arm_tokens": 43449,
+      "c4_tokens": 41323
+    },
+    "Jev": {
+      "cases": [
+        "delivery-charge",
+        "evaluation-output",
+        "loan-limits",
+        "executor-and-eval"
+      ],
+      "arm_tokens": 2927,
+      "c4_tokens": 23153
+    }
+  },
+  "selection_ablation": [
+    {
+      "case": "cafe-rules",
+      "expected": [
+        "MEMBER_DISCOUNT_PERCENT",
+        "FREE_DELIVERY_AT"
+      ],
+      "local_picks": [
+        "MEMBER_DISCOUNT_PERCENT",
+        "FREE_DELIVERY_AT"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "cafe-costs",
+      "expected": [
+        "DELIVERY_FEE",
+        "FREE_DELIVERY_AT"
+      ],
+      "local_picks": [
+        "DELIVERY_FEE",
+        "FREE_DELIVERY_AT"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "library-caps",
+      "expected": [
+        "MAX_OPEN_LOANS",
+        "MAX_LATE_FEE"
+      ],
+      "local_picks": [
+        "MAX_OPEN_LOANS",
+        "MAX_LATE_FEE"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "shuttle-charges",
+      "expected": [
+        "LONG_TRIP_SURCHARGE",
+        "WEEKEND_SURCHARGE"
+      ],
+      "local_picks": [
+        "LONG_TRIP_SURCHARGE",
+        "WEEKEND_SURCHARGE"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "shuttle-three",
+      "expected": [
+        "LONG_TRIP_KM",
+        "STUDENT_DISCOUNT_PERCENT",
+        "WEEKEND_SURCHARGE"
+      ],
+      "local_picks": [
+        "LONG_TRIP_KM",
+        "STUDENT_DISCOUNT_PERCENT",
+        "WEEKEND_SURCHARGE"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "evaluation-settings",
+      "expected": [
+        "DEFAULT_MODEL",
+        "DEFAULT_TAG",
+        "CACHE_SCHEMA_VERSION"
+      ],
+      "local_picks": [
+        "DEFAULT_MODEL",
+        "DEFAULT_TAG",
+        "CACHE_SCHEMA_VERSION"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "executor-settings",
+      "expected": [
+        "MAX_WHILE_ITERATIONS",
+        "TIMEOUT_DURATION"
+      ],
+      "local_picks": [
+        "MAX_WHILE_ITERATIONS",
+        "TIMEOUT_DURATION"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "executor-limits",
+      "expected": [
+        "MAX_OPERATIONS",
+        "DEFAULT_MAX_LEN_OUTPUT"
+      ],
+      "local_picks": [
+        "MAX_OPERATIONS",
+        "DEFAULT_MAX_LEN_OUTPUT"
+      ],
+      "jev_outcome": "correct"
+    },
+    {
+      "case": "discount-math",
+      "expected": [],
+      "local_picks": [
+        "MEMBER_DISCOUNT_PERCENT",
+        "DELIVERY_FEE"
+      ],
+      "jev_outcome": "deferred"
+    },
+    {
+      "case": "missing-value",
+      "expected": [],
+      "local_picks": [],
+      "jev_outcome": "deferred"
+    },
+    {
+      "case": "unit-conversion",
+      "expected": [],
+      "local_picks": [],
+      "jev_outcome": "deferred"
+    },
+    {
+      "case": "fee-assessment",
+      "expected": [],
+      "local_picks": [],
+      "jev_outcome": "deferred"
+    },
+    {
+      "case": "runtime-override",
+      "expected": [],
+      "local_picks": [
+        "CACHE_SCHEMA_VERSION",
+        "DEFAULT_MODEL"
+      ],
+      "jev_outcome": "deferred"
+    },
+    {
+      "case": "repeated-obligation",
+      "expected": [],
+      "local_picks": [],
+      "jev_outcome": "deferred"
+    },
+    {
+      "case": "comparison",
+      "expected": [],
+      "local_picks": [
+        "WEEKEND_SURCHARGE",
+        "LONG_TRIP_SURCHARGE"
+      ],
+      "jev_outcome": "deferred"
+    },
+    {
+      "case": "four-parts",
+      "expected": [],
+      "local_picks": [],
+      "jev_outcome": "deferred"
+    }
+  ],
+  "archived_context_budget_screen": [
+    {
+      "budget": 4096,
+      "C3": 0,
+      "C8": 0,
+      "C4": 0
+    },
+    {
+      "budget": 8192,
+      "C3": 0,
+      "C8": 2,
+      "C4": 4
+    },
+    {
+      "budget": 16384,
+      "C3": 0,
+      "C8": 2,
+      "C4": 5
+    },
+    {
+      "budget": 32768,
+      "C3": 0,
+      "C8": 2,
+      "C4": 5
+    },
+    {
+      "budget": 65536,
+      "C3": 6,
+      "C8": 2,
+      "C4": 5
+    }
+  ]
+}

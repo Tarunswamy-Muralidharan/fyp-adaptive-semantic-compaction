@@ -1,7 +1,8 @@
-# Journal manuscript — first full draft (2026-10-21)
+# Journal manuscript
 
-**Title:** *Delete Only With Proof: Certificate-Gated Context Compaction for Long-Horizon LLM Agents*
-**Status:** complete first draft, 17 pages, generic `article` class. Not yet formatted for a venue.
+*Adaptive Semantic Context Compaction for Long-Horizon LLM Agents* includes the certificate
+policy experiments and a Codebase Chat case study with Jev. The manuscript uses the generic
+`article` class for supervisor review and can be adapted to a selected venue.
 Formal guarantee section (§4.5: definitions, three propositions with proofs, one corollary) and an
 explicit list of non-guarantees (§4.6) added 2026-10-21; see the correction in `analysis/SESSION_LOG.md`.
 
@@ -13,14 +14,25 @@ prompt logs are kept separately.
 
 ```
 python build_tables.py     # reads the run artifacts, writes tables/*.tex, tables/numbers.tex, PROVENANCE.md
+python build_jev_tables.py # reads the archived live chat results and writes tables/jev_numbers.tex
+python build_benchmark_tables.py # builds the matched comparison, ablation, budget screen, and website checks
 tectonic main.tex          # writes main.pdf
 ```
 
-**No number in `main.tex` is typed by hand.** Every figure in the prose is a macro from
-`tables/numbers.tex`, and every table is generated, by `build_tables.py`, from each run's own
-`result.json`, the hop-coverage artifacts and the `analysis/*.json` files. `PROVENANCE.md` lists the
-source of every value. To add a number to the paper, add it to `build_tables.py`, never to the `.tex`.
-Design constants (thresholds, window sizes, seed counts) are cited to the config file that sets them.
+Reported metrics in the manuscript come from generated macros. `build_tables.py` reads the
+compaction archives described in `PROVENANCE.md`. `build_jev_tables.py` reads the archived demo
+comparison and compound lookup files listed in the manuscript's reproducibility appendix.
+Configuration constants come from the implementation or the experiment config.
+
+The website acceptance table uses the responses in
+`analysis/review_guards_20261219.jsonl`. The Super VL comparison and retest use
+the three six-workflow runs and the two-workflow rerun listed in
+`analysis/website_matched_summary_20261219.json`. The generator validates the manifest,
+fixture hashes, token accounting and source checks, then applies the current scoring rules
+to every workflow. See the root README for live commands and the separate single-case recheck.
+To run another acceptance check, start the local website with the core and OCR requirements
+installed and run `python -m eval.review_readiness --out analysis/review_readiness_new.jsonl` from the
+repository root. The command uses live provider requests.
 
 The head-to-head run list is read from `demo/compare.py` (`RUNS`, `RETRIES`), so the paper and the
 comparison page cannot disagree about which episodes count.
@@ -50,15 +62,11 @@ ageing out unchecked). Use this manuscript for those points.
 
 ## Before submission — must do
 
-1. **Choose the venue** and move the text into its template (structure is standard and ports directly).
-2. **Fill the red TODOs:** corresponding author and e-mails; data and code availability; acknowledgements.
-3. **Complete the references** marked incomplete in `refs.bib` (Mason; Chen and Liu; Liu; Min et al.;
-   the MemGPT author list; the Codestral URL). Do not guess author names.
-4. **The review deck's slide 11** carries the summariser's seed-0 compressor tokens (3,420 / 11,389)
-   in a column the table implies is a median; the medians are 3,355 / 11,634. Fix if the deck is reused.
-5. **Reconcile the live T24 score.** The manuscript table uses the original recorded verdict. The
-   current verifier accepts all eight saved values in the keep-everything run after a fix to string
-   quote handling. The certificate and ACON verdicts are still failures under the current verifier.
+1. Choose the venue and apply its paper template.
+2. Confirm the corresponding author, contact details, acknowledgements, and any required declarations with the team.
+3. Confirm the T24 scoring protocol for submission. The manuscript labels the original recorded verdicts.
+   A later checker revision accepts the eight saved values in the keep-everything run after a fix to string
+   quote handling. The certificate and ACON runs still fail under the revised checker.
 
 ## What a reviewer will challenge, and what would answer it
 

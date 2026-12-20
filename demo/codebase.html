@@ -93,13 +93,13 @@
 </header>
 <main>
   <h1>Ask your codebase</h1>
-  <p class="intro">Upload source files and ask how the project works. See the evidence the agent reads as it answers.</p>
+  <p class="intro">Upload code or documents and ask questions about their contents. Answers include source references you can check.</p>
   <div class="workspace">
     <aside aria-labelledby="upload-heading">
       <h2 id="upload-heading">Project files</h2>
       <div class="drop" id="drop">
-        <p>Drop a ZIP or source files</p>
-        <small>Up to 32 MiB per upload</small>
+        <p>Drop files, a folder, or a ZIP</p>
+        <small>Code, text, PDF, DOCX, PPTX, XLSX or images with text. Up to 32 MiB total, 1 MiB per text file and 8 MiB per document. Files are read without running code.</small>
         <div class="buttons">
           <button type="button" class="secondary" id="files-button">Choose files</button>
           <button type="button" class="secondary" id="folder-button">Choose folder</button>
@@ -110,12 +110,17 @@
       <p id="upload-status" class="subtle" role="status"></p>
       <div class="files" id="file-panel" hidden>
         <ul id="file-list" class="file-list" aria-label="Uploaded files"></ul>
+        <details id="receipt" hidden>
+          <summary>File reading details</summary>
+          <ul id="receipt-list" class="file-list"></ul>
+        </details>
         <button type="button" id="remove" class="secondary">Remove upload</button>
       </div>
     </aside>
 
     <section class="conversation" aria-label="Codebase conversation">
       <div class="metrics" id="metrics" hidden>
+        <span id="route"></span>
         <span>Peak agent prompt <b id="peak">—</b> tokens</span>
         <span>Total <b id="total">—</b> tokens</span>
         <span>Compaction events <b id="events">—</b></span>
@@ -123,24 +128,27 @@
       </div>
       <div class="thread" id="thread">
         <div class="empty" id="empty">
-          <h2 id="empty-title">Start by adding a codebase</h2>
-          <p id="empty-detail">Choose a ZIP, a folder, or individual text files.</p>
+          <h2 id="empty-title">Start by adding files</h2>
+          <p id="empty-detail">Choose a ZIP, a folder, or individual files.</p>
           <div id="suggestions" hidden>
-            <button type="button" class="suggestion">Where does this app start?</button>
-            <button type="button" class="suggestion">How is this project organized?</button>
+            <button type="button" class="suggestion">What information is in these files?</button>
+            <button type="button" class="suggestion">Summarize the key points.</button>
           </div>
         </div>
       </div>
       <form id="ask-form">
         <div class="composer">
-          <textarea id="question" rows="2" maxlength="4000" aria-label="Question" placeholder="Ask about this codebase…" disabled></textarea>
+          <textarea id="question" rows="2" maxlength="4000" aria-label="Question" placeholder="Ask about the uploaded files…" disabled></textarea>
           <button type="submit" class="primary" id="ask-button" disabled>Ask</button>
         </div>
         <label class="jev-option" id="jev-label" hidden>
-          <input type="checkbox" id="jev-option" aria-describedby="jev-disclosure" disabled> Use Jev for quick facts and answer checks on the first question
+          <input type="checkbox" id="jev-option" aria-describedby="jev-disclosure" disabled> Use Jev for quick facts on the first question
+        </label>
+        <label class="jev-option" id="review-label" hidden>
+          <input type="checkbox" id="review-option" checked> Also ask Jev to check complex answers. This uses extra tokens and may withhold uncertain replies.
         </label>
         <p class="subtle" id="jev-disclosure" hidden>OpenRouter receives your question, source excerpts, and any answer it checks. For small uploads, the check may use the full upload.</p>
-        <p class="subtle">Live answers send relevant source excerpts and questions to the configured model provider.</p>
+        <p class="subtle">The answering model (NVIDIA by default) receives your question and relevant text, which may include the entire contents of small uploads. Remove secrets and private data first.</p>
       </form>
     </section>
   </div>
@@ -150,6 +158,8 @@
   const thread = byId('thread');
   const questionInput = byId('question');
   const jevOption = byId('jev-option');
+  const reviewOption = byId('review-option');
+  jevOption.onchange = () => { byId('review-label').hidden = !jevOption.checked; };
   const form = byId('ask-form');
   const drop = byId('drop');
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -176,6 +186,7 @@
     for (const id of ['files-button', 'folder-button', 'remove']) byId(id).disabled = value;
     questionInput.disabled = value || !project;
     jevOption.disabled = value || !project || hasAnswer;
+    reviewOption.disabled = value || !project || hasAnswer;
     byId('ask-button').disabled = value || !project || !questionInput.value.trim();
   }
 
@@ -188,6 +199,8 @@
   function showProject() {
     hasAnswer = false;
     jevOption.checked = false;
+    reviewOption.checked = true;
+    byId('review-label').hidden = true;
     byId('jev-label').hidden = !project;
     byId('jev-disclosure').hidden = !project;
     thread.querySelectorAll('.turn').forEach(node => node.remove());
@@ -195,16 +208,25 @@
     byId('metrics').hidden = true;
     byId('file-panel').hidden = !project;
     byId('suggestions').hidden = !project;
-    byId('empty-title').textContent = project ? 'What would you like to know?' : 'Start by adding a codebase';
-    byId('empty-detail').textContent = project ? 'Ask about a feature, a file, or how the pieces fit together.' : 'Choose a ZIP, a folder, or individual text files.';
+    byId('empty-title').textContent = project ? 'What would you like to know?' : 'Start by adding files';
+    byId('empty-detail').textContent = project ? 'Ask about one file or compare information across several files.' : 'Choose a ZIP, a folder, or individual files.';
     byId('file-list').replaceChildren(...(project?.files || []).map(name => element('li', '', name)));
+    const details = project?.details || [];
+    byId('receipt').hidden = !details.length;
+    byId('receipt').open = Boolean(project?.skipped);
+    byId('receipt-list').replaceChildren(...details.map(file => element('li', '',
+      [file.path, file.status === 'skipped' ? 'Skipped' : file.kind + ' text read', ...file.notes].join(' · '))));
     questionInput.value = '';
   }
 
-  async function upload(files) {
+  function uploadError(message) {
+    status(message + (project ? ' Your previous files are still active.' : ''), true);
+  }
+
+  async function upload(files, names = []) {
     if (!files.length || busy) return;
     const payload = new FormData();
-    for (const file of files) payload.append('files', file, file.webkitRelativePath || file.name);
+    files.forEach((file, index) => payload.append('files', file, names[index] || file.webkitRelativePath || file.name));
     setBusy(true);
     status('Reading the upload…');
     try {
@@ -215,7 +237,7 @@
       status(project.count + ' readable ' + (project.count === 1 ? 'file' : 'files') +
         (project.skipped ? ' · ' + project.skipped + ' skipped' : ''));
     } catch (error) {
-      status(error.message, true);
+      uploadError(error.message);
     } finally {
       setBusy(false);
     }
@@ -233,11 +255,51 @@
 
   drop.ondragover = event => { event.preventDefault(); if (!busy) drop.classList.add('over'); };
   drop.ondragleave = () => drop.classList.remove('over');
-  drop.ondrop = event => {
+  drop.ondrop = async event => {
     event.preventDefault();
     drop.classList.remove('over');
-    upload(Array.from(event.dataTransfer.files));
+    if (busy) return;
+    const entries = Array.from(event.dataTransfer.items || []).filter(item => item.kind === 'file')
+      .map(item => item.webkitGetAsEntry?.());
+    if (!entries.some(entry => entry?.isDirectory)) return upload(Array.from(event.dataTransfer.files));
+    setBusy(true);
+    status('Reading folder…');
+    const files = [], paths = [];
+    let bytes = 0;
+    async function collect(entry, prefix = '', depth = 0) {
+      if (!entry || depth >= 24) throw new Error('Choose a shallower folder or upload a ZIP.');
+      if (entry.isFile) {
+        const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
+        bytes += file.size;
+        if (files.length >= 2500 || bytes > 32 * 1024 * 1024) throw new Error('Select up to 2,500 files and 32 MiB.');
+        files.push(file);
+        paths.push(prefix + entry.name);
+        return;
+      }
+      const reader = entry.createReader();
+      while (true) {
+        const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+        if (!batch.length) return;
+        for (const child of batch) await collect(child, prefix + entry.name + '/', depth + 1);
+      }
+    }
+    try {
+      for (const entry of entries) await collect(entry);
+      if (!files.length) throw new Error('This folder is empty.');
+    } catch (error) {
+      uploadError(error.message);
+      return;
+    } finally {
+      setBusy(false);
+    }
+    await upload(files, paths);
   };
+
+  window.addEventListener('pagehide', event => {
+    if (project && !event.persisted && !busy) {
+      fetch('/api/codebase/' + project.id, {method: 'DELETE', keepalive: true}).catch(() => {});
+    }
+  });
 
   byId('remove').onclick = async () => {
     if (!project || busy) return;
@@ -272,6 +334,11 @@
 
   function showMetrics(state) {
     byId('metrics').hidden = false;
+    const mode = state.lookup_status === 'answered' ? 'Jev quick lookup' :
+      state.source_mode === 'bounded_snapshot' ? 'Direct file read' :
+      state.source_mode === 'agent_search' ? 'ASCC file search' : '';
+    byId('route').textContent = [mode, state.model_calls == null ? '' :
+      state.model_calls + (state.model_calls === 1 ? ' agent call' : ' agent calls')].filter(Boolean).join(' · ');
     byId('peak').textContent = (state.peak_tokens || 0).toLocaleString();
     byId('total').textContent = (state.total_tokens || 0).toLocaleString();
     byId('events').textContent = (state.compactions || 0).toLocaleString();
@@ -279,9 +346,11 @@
       unavailable: 'Jev unavailable · using the agent', skipped: 'Jev skipped · using the agent'};
     const reviewLabels = {checking: 'Jev is checking the answer', repairing: 'Agent is revising the answer',
       accepted: 'Jev checked the answer', repaired: 'Agent revised the answer and Jev checked it',
-      unavailable: 'Jev answer check unavailable', unverified: 'Jev could not verify the answer'};
+      no_evidence: 'Insufficient evidence', unavailable: 'Jev answer check unavailable',
+      unverified: 'Jev could not verify the answer'};
     byId('jev-metric').hidden = !state.lookup_status;
-    byId('jev-status').textContent = reviewLabels[state.review_status] || labels[state.lookup_status] || '';
+    byId('jev-status').textContent = ((!state.lookup_only && reviewLabels[state.review_status]) || labels[state.lookup_status] || '') +
+      (state.review_scope === 'cited_excerpts' ? ' · cited excerpts only' : '');
     byId('jev-tokens').textContent = (state.jev_tokens || 0).toLocaleString();
   }
 
@@ -313,6 +382,7 @@
       }
       node.append(prose);
     }
+    if (!result.sources?.length) return;
     const sources = element('details', 'sources');
     sources.append(element('summary', '', 'Source evidence (' + result.sources.length + ')'));
     for (const source of result.sources) {
@@ -342,7 +412,7 @@
     try {
       let state = await request(endpoint + '/ask', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({question, use_jev: jevOption.checked && !hasAnswer})
+        body: JSON.stringify({question, use_jev: jevOption.checked && !hasAnswer, review_jev: reviewOption.checked})
       });
       questionInput.value = '';
       let retry = 0;
@@ -364,6 +434,7 @@
       renderAnswer(answer, state);
       hasAnswer = true;
       byId('jev-label').hidden = true;
+      byId('review-label').hidden = true;
       byId('jev-disclosure').hidden = true;
     } catch (error) {
       activity.hidden = true;

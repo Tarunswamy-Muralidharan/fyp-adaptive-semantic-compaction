@@ -1,12 +1,7 @@
 % References for the journal manuscript.
 %
-% Sourcing rule. Author lists marked "read from source" were taken from the paper's own first page
-% or HTML author block, held in refs/papers/ (acon_v3.html, ace.txt, lre2.txt, tracer_v1.html,
-% vista_v5.html). Every other entry carries only what paper/DRAFT_related.md recorded from the
-% arXiv abstract page on 2026-09-15; where the full author list was not recorded, the entry says so
-% in the author field, and it MUST be completed from arXiv before submission. Do not guess.
-% Venues are given only where the source states them; ACON's v3 uses the ICML template, which is
-% not by itself evidence of acceptance, so it is cited as a preprint.
+% Author names and titles for the preprints below come from their arXiv records or first pages.
+% ACON is cited by its preprint identifier. Microsoft Research lists ICML 2026 as the venue.
 
 % ---------------------------------------------------------------- read in full (TIER 2)
 @misc{kang2025acon,
@@ -15,7 +10,7 @@
   year         = {2025},
   eprint       = {2510.00615},
   archivePrefix= {arXiv},
-  note         = {Version 3. Author list read from source.}
+  note         = {Version 3. Published at ICML 2026.}
 }
 
 @misc{liao2026elasticizer,
@@ -24,7 +19,7 @@
   year         = {2026},
   eprint       = {2606.31564},
   archivePrefix= {arXiv},
-  note         = {Version 1. Called ``the Elasticizer'' in the text to avoid a name clash. Author list read from source.}
+  note         = {Version 1}
 }
 
 @misc{lia2026lre,
@@ -33,7 +28,7 @@
   year         = {2026},
   eprint       = {2606.20954},
   archivePrefix= {arXiv},
-  note         = {Version 2. Author list read from source.}
+  note         = {Version 2}
 }
 
 @misc{lin2026tracer,
@@ -42,7 +37,7 @@
   year         = {2026},
   eprint       = {2608.29363},
   archivePrefix= {arXiv},
-  note         = {Version 1. Author list read from source.}
+  note         = {Version 1}
 }
 
 @misc{xu2026vista,
@@ -51,44 +46,44 @@
   year         = {2026},
   eprint       = {2606.30005},
   archivePrefix= {arXiv},
-  note         = {Version 5. Author list read from source.}
+  note         = {Version 5}
 }
 
 % ---------------------------------------------------------------- abstract or partial reading only
 @misc{mason2026demand,
-  author       = {Mason},
-  title        = {Demand Paging for {LLM} Context Windows},
+  author       = {Tony Mason},
+  title        = {The Missing Memory Hierarchy: Demand Paging for {LLM} Context Windows},
   year         = {2026},
   eprint       = {2603.09023},
   archivePrefix= {arXiv},
-  note         = {Abstract only. FIRST NAME AND CO-AUTHORS NOT RECORDED: complete from arXiv before submission.}
+  url          = {https://arxiv.org/abs/2603.09023}
 }
 
 @misc{chen2026neuralpaging,
-  author       = {Chen and Liu},
-  title        = {Neural Paging},
+  author       = {Liang Chen and Qi Liu},
+  title        = {Neural Paging: Learning Context Management Policies for Turing-Complete Agents},
   year         = {2026},
   eprint       = {2603.02228},
   archivePrefix= {arXiv},
-  note         = {Partial reading. FULL TITLE AND FIRST NAMES NOT RECORDED: complete from arXiv before submission.}
+  url          = {https://arxiv.org/abs/2603.02228}
 }
 
 @misc{liu2026cost,
-  author       = {Liu},
-  title        = {What Does Context Compression Cost an Agent?},
+  author       = {Shuyu Liu},
+  title        = {What Does Context Compression Cost an Agent? Interaction Costs Unrevealed by Task-Completion Metrics},
   year         = {2026},
   eprint       = {2608.16370},
   archivePrefix= {arXiv},
-  note         = {Abstract only. FIRST NAME NOT RECORDED: complete from arXiv before submission.}
+  url          = {https://arxiv.org/abs/2608.16370}
 }
 
 @misc{min2026reliable,
-  author       = {Min and others},
-  title        = {Toward Reliable Context Compression for Long-Horizon Agents},
+  author       = {Guanghui Min and Liang Wu and Mayank Darbari and Chen Chen and Liangjie Hong},
+  title        = {Towards Reliable Context Compression for Long-Horizon Agents: An Empirical Study of Execution Instability},
   year         = {2026},
   eprint       = {2608.06503},
   archivePrefix= {arXiv},
-  note         = {Abstract only. AUTHOR LIST NOT RECORDED: complete from arXiv before submission.}
+  url          = {https://arxiv.org/abs/2608.06503}
 }
 
 @misc{packer2023memgpt,
@@ -97,7 +92,7 @@
   year         = {2023},
   eprint       = {2310.08560},
   archivePrefix= {arXiv},
-  note         = {Author list from general knowledge, not from a held copy: verify before submission.}
+  url          = {https://arxiv.org/abs/2310.08560}
 }
 
 % ---------------------------------------------------------------- classical
@@ -125,6 +120,37 @@
   author       = {{Mistral AI}},
   title        = {Codestral},
   year         = {2024},
-  howpublished = {\url{https://mistral.ai/news/codestral}},
-  note         = {Model accessed through the Mistral API as \texttt{codestral-latest}, September 2026. Verify the URL before submission.}
+  howpublished = {\url{https://mistral.ai/news/codestral/}},
+  note         = {Model accessed through the Mistral API as \texttt{codestral-latest}, September 2026.}
+}
+
+@misc{ong2024routellm,
+  author       = {Isaac Ong and Amjad Almahairi and Vincent Wu and Wei-Lin Chiang and Tianhao Wu and Joseph E. Gonzalez and M. Waleed Kadous and Ion Stoica},
+  title        = {{RouteLLM}: Learning to Route {LLMs} with Preference Data},
+  year         = {2024},
+  eprint       = {2406.18665},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2406.18665}
+}
+
+@misc{typesafe2026jev,
+  author       = {{TypeSafe} and {OpenRouter}},
+  title        = {{Jev} 1.14 Model and Decisions {API} Documentation},
+  year         = {2026},
+  howpublished = {\url{https://openrouter.ai/typesafe/jev-1.14}},
+  note         = {Accessed 18 December 2026}
+}
+
+@misc{brownc4notation,
+  author       = {Simon Brown},
+  title        = {{C4 Model}: Diagram Notation},
+  year         = {n.d.},
+  howpublished = {\url{https://c4model.com/diagrams/notation}}
+}
+
+@misc{microsoftarchitecturediagrams,
+  author       = {{Microsoft}},
+  title        = {Architecture Design Diagrams},
+  year         = {n.d.},
+  howpublished = {\url{https://learn.microsoft.com/azure/well-architected/architect-role/design-diagrams}}
 }

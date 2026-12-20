@@ -124,7 +124,7 @@ def test_jev_candidates_exclude_reassigned_and_ambiguous_constants(tmp_path):
     assert codebase_jev.literal_candidates(tmp_path, "MIN_THREADS") == []
 
 
-@pytest.mark.parametrize("decision", ["accepted", "low confidence", "unavailable", "opted out"])
+@pytest.mark.parametrize("decision", ["accepted", "low confidence", "unavailable", "opted out", "lookup only"])
 def test_jev_route_preserves_grounded_fallback(decision, monkeypatch):
     chats = codebase.CodebaseChats()
     archive = make_zip([("settings.py", "MAX_WIDGETS = 7\n")])
@@ -144,12 +144,14 @@ def test_jev_route_preserves_grounded_fallback(decision, monkeypatch):
         return {"candidate": candidates[0], "probability": .99 if decision == "accepted" else .3,
                 "tokens": 100, "cost": .001}
 
-    def create_client():
+    def create_client(*, live):
+        assert live
         agent_calls.append(True)
         return SimpleNamespace(client=SimpleNamespace(close=lambda: None)), {}
 
-    def answer(_, cfg, root, question, previous, update, *, review_key, review_update):
-        assert review_key == ("fake-test-key" if not previous and decision != "opted out" else "")
+    def answer(_, cfg, root, question, previous, update, *, review_key, review_update, file_chat):
+        assert file_chat
+        assert review_key == ("fake-test-key" if not previous and decision not in {"opted out", "lookup only"} else "")
         update([], 200, 220, 1)
         return {"answer": "Agent answer", "model_calls": 2, "total_tokens": 220}
 
@@ -159,7 +161,8 @@ def test_jev_route_preserves_grounded_fallback(decision, monkeypatch):
     # Keep the test synchronous while exercising the service worker and session state.
     monkeypatch.setattr(threading, "Thread", lambda target, daemon: SimpleNamespace(start=target))
     try:
-        chats.ask(ident, "What is the maximum number of widgets?", use_jev=decision != "opted out")
+        chats.ask(ident, "What is the maximum number of widgets?", use_jev=decision != "opted out",
+                  review_jev=decision != "lookup only")
         result = chats.status(ident)
         assert result["status"] == "done"
         if decision == "accepted":
@@ -170,7 +173,7 @@ def test_jev_route_preserves_grounded_fallback(decision, monkeypatch):
         else:
             assert result["answer"] == "Agent answer"
             assert agent_calls == [True]
-            assert result["total_tokens"] == (320 if decision == "low confidence" else 220)
+            assert result["total_tokens"] == (320 if decision in {"low confidence", "lookup only"} else 220)
         assert len(decisions) == (0 if decision == "opted out" else 1)
 
         chats.ask(ident, "And what about MAX_WIDGETS?", use_jev=True)

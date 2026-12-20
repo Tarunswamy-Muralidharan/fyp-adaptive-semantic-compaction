@@ -1,0 +1,86 @@
+\subsection{Earlier comparison with Nemotron Lightning}\label{sec:matched-demo}
+
+The matched experiment uses nine first-question tasks on four codebase fixtures. Two questions
+request one declared value, two request independent values, three require tracing source behavior,
+and two require reading four numbered pages and reporting values with their individual source
+lines. The manifest fixes the questions, reference lines, and scoring requirements before the
+runner sends requests. Each workflow receives the same upload and question. The runner starts a
+fresh agent state and rotates workflow order across questions. It uses the same NVIDIA Nemotron
+model, sampling settings, file tools, and limits for the generative paths. The two Jev operations
+use the previously specified model version.
+
+Full history (C0) carries every observation forward. The C1 baseline retains the most recent
+eight steps. C4 uses the ASCC policy, with the stricter note-based check enabled in the demo.
+C8 uses the released ACON history-compressor port described in the earlier experiments
+\citep{kang2025acon}. The ASCC with Jev workflow adds direct source selection, bounded source
+drafting, and review, so the comparison measures deployed workflows. The routing ablation below
+holds the candidate filter fixed to measure the contribution of Jev's decisions.
+
+A pass requires the specified answer values and citations to numbered lines the workflow
+observed. For the long questions, all lines from each requested page must have been read.
+An answer with wrong values or incomplete evidence counts as incorrect. A workflow can also
+withhold an answer, and the runner records provider errors as a distinct outcome. The
+token totals use recorded provider usage, including ACON compression, Jev decisions, and
+revision. The standalone \code{eval/codebase\_benchmark.py} runner records the raw outputs,
+case manifest, fixture hashes, read receipts, and scores for inspection.
+The comparison uses one attempt per workflow and question, with client retries for transient
+errors. The audit recognizes line labels when the answer identifies a single file, and accepts
+equivalent numeric phrasing. It applies these parser corrections to every raw result under the
+original value, citation, and read requirements.
+
+Read the pass count and token totals together. A pass means the answer met the expected result
+and evidence rules. Total tokens measure the work across all requests, and peak prompt tokens
+measure the largest single request. The method labels C0, C1, C4 and C8 identify the four
+baseline configurations listed above.
+
+\input{tables/tab_jev_matched.tex}
+\input{tables/tab_jev_matched_groups.tex}
+
+On the four declaration lookup requests, the Jev workflow made \BenchLookupJevCalls{} base
+model calls and regular C4 made \BenchLookupCfourCalls{}. Across the full set, Jev passed
+\BenchJevPass{} tasks and C4 passed \BenchCfourPass{}. Their observed totals were
+\BenchJevTokens{} and \BenchCfourTokens{} tokens. A paired view of the \BenchCommonCases{}
+questions that both workflows passed gives \BenchCommonJevTokens{} tokens for Jev and
+\BenchCommonCfourTokens{} for C4. The paired view controls for acceptance on these particular
+questions. Its composition depends on which tasks both workflows completed.
+
+\paragraph{Coverage and context cost.}
+Equal overall pass counts for ASCC and ASCC with Jev conceal a difference in which
+questions succeeded. Jev used bounded source reads and passed both long inventories.
+Regular ASCC missed two required citations on the settings inventory and stopped
+without an accepted answer on the limits inventory. On the three behavior questions,
+the Jev workflow withheld the cafe answer and gave the requested shuttle and library
+values with incomplete citations. The shuttle answer omitted the route data line, and the
+library answer omitted the declaration of the loan limit. The release review therefore
+passed two drafts whose citations still fell short of the benchmark checklist.
+Full history and the ACON history port passed the most cases in this sample. The ACON
+port also had the smallest maximum base-model prompt across the nine questions.
+Both observations are workload-specific.
+
+\paragraph{Routing ablation.}
+On the earlier compound suite, the top-ranked control selects the highest-scoring declaration
+in each supported clause using the same syntax, unit, and ambiguity guards. It releases a
+shortcut whenever each clause has a distinct candidate. This control requires no model call.
+The Jev version uses source choices and checks whole-question coverage in one request.
+Table~\ref{tab:jev-ablation} compares the two rules on the fixed positive and control questions.
+The top-ranked rule took the shortcut on \BenchLexicalOverroutes{} controls with plausible
+declarations, covering conditional arithmetic, a command-line override, and a comparison.
+Jev took the shortcut on \BenchJevOverroutes{} controls. Because both retain the same candidate
+filter, the observed difference comes from checking whether those values answer the request.
+
+\input{tables/tab_jev_ablation.tex}
+
+\paragraph{Prompt budget sensitivity.}
+We also screen the archived Codestral trajectories from the earlier long-horizon
+comparison against a set of fixed prompt budgets. A run counts at a given budget only when
+the original evidence-aware verifier passed and the recorded peak fits in the budget.
+Table~\ref{tab:jev-budget-screen} uses the same six episodes per policy as the earlier
+comparison. The counts characterize the recorded trajectories. A live run subject to a
+hard cap can change its actions and therefore its peak and its result.
+
+At an 8,192-token budget, four ASCC trajectories and two ACON trajectories pass the screen.
+At 16,384 tokens, one additional ASCC trajectory qualifies. The threshold summariser's
+six verified completions qualify at 65,536 tokens. The budget determines which observed
+trajectories are feasible, even for workflows that complete more tasks at their full peak.
+
+\input{tables/tab_jev_budget_screen.tex}

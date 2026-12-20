@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from demo import codebase_jev
 from demo.codebase_jev import literal_candidates, try_jev_lookup
 
 
@@ -96,3 +97,44 @@ def test_declared_unit_preserves_quick_lookup(tmp_path):
     (tmp_path / "settings.py").write_text("LONG_TRIP_KM = 10\n", encoding="utf-8")
     fact, = literal_candidates(tmp_path, "What distance in kilometers defines a long trip?")
     assert (fact.name, fact.value) == ("LONG_TRIP_KM", "10")
+
+
+@pytest.mark.parametrize("mode", ["accept", "read_more", "low_score", "foreign_source", "duplicate", "coverage"])
+def test_multiple_lookups_publish_only_when_all_clauses_are_covered(tmp_path, monkeypatch, mode):
+    (tmp_path / "limits.py").write_text("MAX_WIDGETS = 7\nMAX_LOANS = 3\n", encoding="utf-8")
+    requests = []
+
+    def request(key, question, ids, questions):
+        requests.append(list(questions))
+        source_for = {fact.name: ident for ident, fact in ids.items()}
+        first = source_for["MAX_WIDGETS"]
+        second = source_for["MAX_LOANS"]
+        if mode == "duplicate":
+            second = first
+        elif mode in {"read_more", "foreign_source"}:
+            second = "read_more" if mode == "read_more" else "source_999"
+
+        def verdict(choice, score=1):
+            return {"choice": choice, "probabilities": {choice: score}}
+
+        return {"coverage": verdict("read_more" if mode == "coverage" else "independent"),
+                "part_1": verdict(first),
+                "part_2": verdict(second, .7 if mode == "low_score" else 1)}, 700, 0.0001
+
+    monkeypatch.setattr(codebase_jev, "request_decisions", request)
+    result = try_jev_lookup("fake-key", tmp_path, "What is the maximum number of widgets? What is the maximum number of loans?", [])
+    assert requests == [["coverage", "part_1", "part_2"]]
+    assert result["jev_calls"] == 1 and result["total_tokens"] == 700
+    if mode == "accept":
+        assert [item["start"] for item in result["sources"]] == [1, 2]
+        assert "MAX_WIDGETS as 7" in result["answer"] and "MAX_LOANS as 3" in result["answer"]
+        assert result["model_calls"] == 0
+    else:
+        assert result["lookup_status"] == "read_more" and result["answer"] is None
+
+
+def test_missing_batch_literal_routes_to_agent_without_a_partial_value(tmp_path, monkeypatch):
+    (tmp_path / "limits.py").write_text("MAX_WIDGETS = 7\n", encoding="utf-8")
+    monkeypatch.setattr(codebase_jev, "select_batch", lambda *args: pytest.fail("incomplete lookup called Jev"))
+    result = try_jev_lookup("fake-key", tmp_path, "What is MAX_WIDGETS? What is MAX_LOANS?", [])
+    assert result["answer"] is None and result["jev_calls"] == 0

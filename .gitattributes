@@ -1,4 +1,5 @@
 * text=auto
+*.pdf binary
 
 # Preserve the exact bytes of task inputs, fixtures, and recorded run data.
 /tasks/** -text

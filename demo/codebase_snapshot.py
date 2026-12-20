@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import stat
+from heapq import nsmallest
 from pathlib import Path
+
+from demo.codebase_jev import words
+from demo.file_extract import DOCUMENTS
 
 MAX_SNAPSHOT_FILES = 12
 FULL_SNAPSHOT_BYTES = 14_000
@@ -119,3 +124,42 @@ def source_snapshot(root: Path, question: str) -> dict[str, dict[int, str]] | No
         return _read_packet(files, names, start, end, RANGE_SNAPSHOT_BYTES)
     except (OSError, UnicodeError):
         return None
+
+
+def document_read_hints(root: Path, question: str) -> str:
+    """Rank locations only. The agent must read any evidence before it can cite it."""
+    terms = words(question)
+    names = {s.casefold() for s in re.findall(r"\b[A-Za-z_]\w{2,}\b", question)}
+    if not terms and not names:
+        return ""
+    definition = re.compile(
+        r"^\s*(?:(?:export|public|private|static|async)\s+)*(?:def|function|class|fn|func|const|let|var)\s+(\w+)"
+        r"|^\s*([A-Z][A-Z_0-9]{2,})\s*="
+    )
+
+    def matches():
+        for name, path in _regular_files(root).items():
+            document = path.suffix.casefold() in DOCUMENTS
+            named = path.name.casefold() in question.casefold()
+            with path.open(encoding="utf-8") as stream:
+                for number, line in enumerate(stream, 1):
+                    content = line.partition("] ")[2] if document else line
+                    match = None if document else definition.match(line)
+                    exact = bool(match and (match[1] or match[2]).casefold() in names)
+                    overlap = len(terms & words(content))
+                    if exact or overlap >= 2:
+                        yield -(100 if exact else 0) - overlap - int(named), name, number, exact
+
+    try:
+        ranked = nsmallest(32, matches())
+    except (OSError, UnicodeError):
+        return ""
+    hints = {}
+    for _, name, number, exact in ranked:
+        if any(path == name and abs(number - near) < 7 for path, near in hints):
+            continue
+        hint = {"path": name, "offset": max(1, number - 3), "limit": 40 if exact else 12}
+        hints[name, number] = hint
+        if len(hints) == 4:
+            break
+    return json.dumps(list(hints.values()), ensure_ascii=False) if hints else ""

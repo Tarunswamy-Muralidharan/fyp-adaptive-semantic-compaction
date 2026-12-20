@@ -1,0 +1,123 @@
+\section{Case study in evidence-routed codebase chat}\label{sec:jev}
+
+The local website lets a reviewer upload files and ask questions about them. C4 is the label
+we use for the ASCC policy when the agent needs to read through a larger upload. For questions
+such as \emph{What is the maximum number of open loans?}, the answer may already be written in one
+line of code. We use the TypeSafe Jev 1.14 decision model through OpenRouter to check whether
+one of the candidate lines answers the question \citep{typesafe2026jev}. The site can then show
+the value and its source immediately.
+
+A question about how a program behaves may need several files and a calculation. In that case
+the site reads further, drafts an answer and checks it against the source. Preference-trained
+routing between generative models is a related approach \citep{ong2024routellm}. Here the quick
+path returns the exact values already present in the uploaded code.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=3,width=\linewidth]{../architecture/ASCC_Architecture.pdf}
+\caption{Question routing in the review website. Jev can return a quick cited answer if it finds
+support for every requested value. Regular chat and unresolved lookups read source material,
+draft an answer and check the draft. Jev can also review that draft when enabled.}
+\label{fig:jev-architecture}
+\end{figure}
+
+\subsection{Routing, citations, and release}
+
+Figure~\ref{fig:jev-architecture} shows both paths. The app prepares a temporary reading copy of
+the upload. For an eligible first question, it finds literal
+definitions in Python and simple declarations in JavaScript-family files. Candidate records carry
+the original file, line number, symbol, and value. The candidate filter rejects ambiguous
+definitions and unsupported units. Jev chooses from these records, with a separate read-more choice.
+The user-visible value and citation are formatted directly from the selected record.
+
+For compound requests, a bounded splitter recognizes two or three individually phrased clauses.
+The program indexes declarations once and proposes candidates separately for each clause. One
+Jev request assesses whole-question coverage and asks for a source choice for every clause.
+Publication requires coverage, one distinct allowed source per clause, and a confidence score of
+at least $0.85$ for each decision. Requests with a missing or unresolved clause pass to the agent
+as a whole. The threshold is an operational setting, and the sample is too small to estimate its
+calibration on arbitrary repositories.
+
+A quick lookup can defer to a numbered snapshot for a small upload or for explicitly requested
+file ranges. For open-ended larger reads, the answering agent uses C4 and read-only file tools.
+Local checks compare citations to source lines actually observed, check expressed numerical equations
+within a restricted arithmetic grammar, and reject unsupported common currency claims. Jev
+checks the draft against the source and conditions in the question. The system allows one targeted
+revision. When verification remains unresolved, the site reports that status and withholds the draft.
+The checkbox applies to the first successful question after upload. The lookup and review send
+their source excerpts to OpenRouter, and bounded review can use the full source of a small upload.
+
+\subsection{Evaluation}
+
+We use the public Campus Cafe, Campus Shuttle, and Library Loans projects, and source files
+from the ACON fixture. We report direct lookup coverage, correctness, deferral, complete answers
+with citations, model calls, and provider-reported tokens. The additional live experiments use
+the demo's NVIDIA Nemotron agent, whereas the long-horizon experiments in Section~\ref{sec:results}
+use Codestral. Their measurements address different workloads and are reported independently.
+
+\paragraph{Earlier first-question comparison.}
+Table~\ref{tab:jev-earlier} compares archived regular C4 chat to the Jev workflow before adding the
+compound lookup extension. A pass requires the requested values and source references. Harder
+cases include calculations and a four-file inventory. Totals charge unsuccessful attempts and the
+Jev calls. The direct lookup group used \JevDirectReduction{}\% fewer tokens and the harder group
+used \JevHardReduction{}\% fewer tokens on these runs. The broader checked run contained three
+withheld answers. A separate late-fee rerun documents a correction to a contradictory description
+of an unchanged amount after cap enforcement.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Archived demo comparison on matched first questions. Tokens include agent responses and
+decision traffic. A withheld answer contributes to the token total.}
+\label{tab:jev-earlier}
+\begin{tabularx}{\linewidth}{L l r r r}
+\toprule
+Question group & Workflow & Pass & Withheld & Total tokens \\
+\midrule
+Direct lookups & Regular C4 & \JevDirectCfourPassed & \JevDirectCfourWithheld & \JevDirectCfourTotal \\
+Direct lookups & Checked & \JevDirectCheckedPassed & \JevDirectCheckedWithheld & \JevDirectCheckedTotal \\
+Reasoning and source reads & Regular C4 & \JevHardCfourPassed & \JevHardCfourWithheld & \JevHardCfourTotal \\
+Reasoning and source reads & Checked & \JevHardCheckedPassed & \JevHardCheckedWithheld & \JevHardCheckedTotal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Compound lookups.}
+We fixed a suite of eight supported compound queries and eight controls. Controls cover behavior,
+calculation, missing definitions, conversions, duplicate clauses, and a four-clause query outside
+the configured limit. The previous single-lookup gate returned \JevSingleQuickCorrect{} complete
+correct shortcuts, and the compound gate returned \JevBatchQuickCorrect{}. Deferrals among the
+controls were \JevSingleControlDeferred{} and \JevBatchControlDeferred{}, respectively.
+The duplicate control tests conformance to the distinct-record rule. A shortcut on that control
+does not, by itself, imply that the printed value was false.
+
+On the eight supported requests we also compared both workflows through the normal upload and
+chat entry points (Table~\ref{tab:jev-compound}). End-to-end totals include every recorded attempt.
+The compound workflow reduced observed token use by \JevLiveReduction{}\% on this matched set.
+The earlier workflow withheld two answers after verification and encountered one provider error.
+On the \JevCommonLivePass{} requests that both workflows passed, token use was
+\JevCommonSingleTokens{} and \JevCommonBatchTokens{}, respectively, a
+\JevCommonReduction{}\% reduction on that subset.
+The fixture checks require the requested values and exact source lines. The sample has a single
+run per workflow and query, and the coverage controls probe selected failure modes. The results
+support a scoped recommendation for independent literal lookups. Runtime questions still rely
+on the agent and reviewer, and an unverified result can remain unanswered.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{End-to-end comparison on eight supported compound lookups. Both workflows use the same
+agent model, Jev version and source fixtures. Agent calls exclude Jev decisions.}
+\label{tab:jev-compound}
+\begin{tabular}{lrrrr}
+\toprule
+Workflow & Pass & Withheld & Agent calls & Total tokens \\
+\midrule
+Single-lookup gate & \JevSingleLivePassed & \JevSingleLiveWithheld & \JevSingleLiveCalls & \JevSingleLiveTotal \\
+Compound-lookup gate & \JevBatchLivePassed & \JevBatchLiveWithheld & \JevBatchLiveCalls & \JevBatchLiveTotal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{matched-benchmark.tex}
+\input{review-acceptance.tex}
