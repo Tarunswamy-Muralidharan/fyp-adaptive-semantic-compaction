@@ -14,7 +14,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import httpx
+try:
+    import httpx
+except ModuleNotFoundError:  # optional: only needed for live HTTP probes
+    httpx = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parents[1]
 

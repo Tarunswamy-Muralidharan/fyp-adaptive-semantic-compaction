@@ -24,8 +24,8 @@
   h1,h2,h3,p{margin:0}
   h1{font-size:clamp(28px,5vw,43px);line-height:1.12;font-weight:680;letter-spacing:-.045em}
   .intro{color:var(--muted);margin-top:9px}
-  .workspace{display:grid;grid-template-columns:minmax(220px,278px) minmax(0,1fr);gap:22px;margin-top:27px;align-items:start}
-  aside,.conversation{border:1px solid var(--line);border-radius:14px;min-width:0}
+  .workspace{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr) minmax(285px,340px);gap:16px;margin-top:27px;align-items:start}
+  aside,.conversation,.notepad{border:1px solid var(--line);border-radius:14px;min-width:0}
   aside{padding:16px;background:var(--panel)}
   h2{font-size:16px;font-weight:680}
   .drop{margin-top:13px;border:1px dashed #90aeb8;border-radius:10px;text-align:center;padding:17px 9px 12px;background:#fff}
@@ -73,12 +73,38 @@
   form p{margin-top:6px}
   .jev-option{display:flex;gap:6px;align-items:baseline;margin-top:8px;font-size:13px}
   .jev-option input{margin:0;accent-color:var(--accent-dark)}
+  .notepad{display:flex;flex-direction:column;min-height:min(62vh,590px);max-height:80vh;background:var(--panel)}
+  .notepad-head{padding:12px 13px 10px;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+  .notepad-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:9px}
+  .notepad-tabs button{border:1px solid #bcd0d8;background:#fff;color:var(--accent-dark);padding:3px 8px;
+                       border-radius:7px;font-size:12px;font-weight:600}
+  .notepad-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .notepad-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+  .notepad-actions button{border:1px solid #bcd0d8;background:#fff;color:var(--accent-dark);padding:4px 8px;
+                          border-radius:7px;font-size:12px;font-weight:600}
+  .notepad-actions button:not(:disabled):hover{background:var(--tint)}
+  .notepad-body{flex:1;overflow:auto;padding:10px 13px 14px;font-size:12.5px}
+  .np-section + .np-section{margin-top:13px;padding-top:10px;border-top:1px solid var(--line)}
+  .np-title{font-weight:680;font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--accent-dark);
+            margin-bottom:5px}
+  .np-line{margin:2px 0;font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+  .np-match{background:#e3f3f6;border-left:2px solid var(--accent);padding-left:5px}
+  .np-kind{display:inline-block;min-width:58px;color:var(--muted);font-size:11px}
+  .np-more,.np-empty{color:var(--muted);font-style:italic}
+  .notepad-foot{padding:7px 13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+                border-radius:0 0 14px 14px}
+  @media(max-width:1100px){
+    .workspace{grid-template-columns:minmax(210px,260px) minmax(0,1fr)}
+    .notepad{grid-column:1/-1;max-height:none;min-height:0}
+    .notepad-body{max-height:44vh}
+  }
   @media(max-width:740px){
     nav{padding:10px 15px;gap:10px}
     main{padding:24px 14px}
     .workspace{grid-template-columns:1fr;gap:13px;margin-top:17px}
     .thread{min-height:240px;max-height:60vh;padding:12px}
     .metrics{padding:8px 11px}
+    .notepad{grid-column:auto}
   }
 </style>
 </head>
@@ -145,11 +171,31 @@
           <input type="checkbox" id="jev-option" aria-describedby="jev-disclosure" disabled> Use Jev for quick facts on the first question
         </label>
         <label class="jev-option" id="review-label" hidden>
-          <input type="checkbox" id="review-option" checked> Also ask Jev to check complex answers. This uses extra tokens and may withhold uncertain replies.
+          <input type="checkbox" id="review-option" checked> Ask Jev to check the answer against the source. This uses extra tokens and may withhold uncertain replies.
         </label>
         <p class="subtle" id="jev-disclosure" hidden>OpenRouter receives your question, source excerpts, and any answer it checks. For small uploads, the check may use the full upload.</p>
         <p class="subtle">The answering model (NVIDIA by default) receives your question and relevant text, which may include the entire contents of small uploads. Remove secrets and private data first.</p>
       </form>
+    </section>
+
+    <section class="notepad" id="notepad-panel" aria-labelledby="notepad-heading">
+      <div class="notepad-head">
+        <h2 id="notepad-heading">Context notepad</h2>
+        <div class="notepad-tabs" role="group" aria-label="Notepad view">
+          <button type="button" data-view="live" aria-pressed="true">Live</button>
+          <button type="button" data-view="all" aria-pressed="false">All patterns</button>
+          <button type="button" data-view="compaction" aria-pressed="false">Compaction</button>
+          <button type="button" data-view="answer" aria-pressed="false">Answer</button>
+        </div>
+        <div class="notepad-actions">
+          <button type="button" id="notepad-copy" disabled>Copy</button>
+          <button type="button" id="notepad-download-md" disabled>Download .md</button>
+          <button type="button" id="notepad-download-txt" disabled>Download .txt</button>
+        </div>
+        <p class="subtle" id="notepad-counts">No upload yet.</p>
+      </div>
+      <div class="notepad-body" id="notepad-body" aria-live="polite">Upload files to see the extracted patterns and live context.</div>
+      <p class="notepad-foot" id="notepad-stage">Updates as you type and as the agent reads, compacts, and removes context.</p>
     </section>
   </div>
 </main>
@@ -159,13 +205,15 @@
   const questionInput = byId('question');
   const jevOption = byId('jev-option');
   const reviewOption = byId('review-option');
-  jevOption.onchange = () => { byId('review-label').hidden = !jevOption.checked; };
   const form = byId('ask-form');
   const drop = byId('drop');
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   let project = null;
   let busy = false;
   let hasAnswer = false;
+  let notepad = null;
+  let notepadView = 'live';
+  let notepadKey = '';
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -198,9 +246,10 @@
 
   function showProject() {
     hasAnswer = false;
+    notepad = project?.notepad || null;
     jevOption.checked = false;
     reviewOption.checked = true;
-    byId('review-label').hidden = true;
+    byId('review-label').hidden = !project;
     byId('jev-label').hidden = !project;
     byId('jev-disclosure').hidden = !project;
     thread.querySelectorAll('.turn').forEach(node => node.remove());
@@ -217,6 +266,7 @@
     byId('receipt-list').replaceChildren(...details.map(file => element('li', '',
       [file.path, file.status === 'skipped' ? 'Skipped' : file.kind + ' text read', ...file.notes].join(' · '))));
     questionInput.value = '';
+    renderNotepad(true);
   }
 
   function uploadError(message) {
@@ -324,7 +374,7 @@
     };
   }
 
-  questionInput.oninput = () => setBusy(busy);
+  questionInput.oninput = () => { setBusy(busy); renderNotepad(); };
   questionInput.onkeydown = event => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
@@ -333,6 +383,10 @@
   };
 
   function showMetrics(state) {
+    if (state.notepad) {
+      notepad = state.notepad;
+      renderNotepad();
+    }
     byId('metrics').hidden = false;
     const mode = state.lookup_status === 'answered' ? 'Jev quick lookup' :
       state.source_mode === 'bounded_snapshot' ? 'Direct file read' :
@@ -394,6 +448,163 @@
     node.append(sources);
   }
 
+  const NP_STOP = new Set(`a an and are at be by can could did do does for from get had has have how i if in is it
+    may me of on or our return show so tell than that the their them there these they this to
+    up use was we were what when where which who why will with would you your code file lines
+    cite exact answer assigned project application app explain please`.split(/\s+/));
+  const npTerms = text => {
+    const words = (text || '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z0-9]+/g) || [];
+    return new Set(words.filter(w => !NP_STOP.has(w))
+      .map(w => w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w));
+  };
+  function npPatternText(pattern) {
+    const value = pattern.name ? `${pattern.name} = ${pattern.literal || pattern.value}` : pattern.value;
+    return `${pattern.path}:${pattern.line} · ${value}`;
+  }
+  function npMatches(patterns, question, limit) {
+    const terms = npTerms(question);
+    if (!terms.size) return [];
+    const q = (question || '').toLowerCase();
+    const ranked = [];
+    for (const pattern of patterns) {
+      const text = `${pattern.path} ${pattern.name || ''} ${pattern.value || ''}`
+        .replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+      const hits = [...terms].filter(term => text.includes(term)).length;
+      const nameWords = (pattern.name || '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z0-9]+/g) || [];
+      const nameHits = [...terms].filter(term => nameWords.some(w =>
+        w === term || (w.length > 3 && w.endsWith('s') && w.slice(0, -1) === term))).length;
+      const exact = pattern.name && new RegExp(`\\b${String(pattern.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(question || '') ? 12 : 0;
+      const literal = pattern.kind === 'literal' && (nameHits || exact) ? 6 : 0;
+      const named = q.includes(String(pattern.path).toLowerCase()) ? 2 : 0;
+      const score = hits + 2 * nameHits + exact + named + literal;
+      if (!(hits || nameHits) || score < 2) continue;
+      ranked.push({ score, line: pattern.line, pattern });
+    }
+    ranked.sort((a, b) => b.score - a.score || b.line - a.line);
+    return ranked.slice(0, limit).map(item => item.pattern);
+  }
+  function npSections() {
+    const sections = notepad.sections || {};
+    const patterns = notepad.patterns || [];
+    const question = questionInput.value.trim() || notepad.question || '';
+    const matched = npMatches(patterns, question, patterns.length);
+    const shown = notepadView === 'all' ? patterns : matched.slice(0, 60);
+    const promptLines = question !== notepad.question ? [
+      `Live prompt: ${question}`,
+      `Prompt-matched patterns: ${matched.length} of ${patterns.length}`,
+      ...matched.slice(0, 6).map(p => '  → ' + npPatternText(p)),
+    ] : (sections.prompt || []);
+    const items = shown.map(p => ({text: npPatternText(p), matched: notepadView !== 'all'}));
+    if (notepadView === 'all' && patterns.length > shown.length) {
+      items.push({text: `… ${patterns.length - shown.length} more patterns in the download`, matched: false});
+    } else if (notepadView !== 'all' && matched.length > shown.length) {
+      items.push({text: `… ${matched.length - shown.length} more prompt matches (open All patterns)`, matched: false});
+    }
+    if (!items.length) {
+      items.push({text: notepadView === 'all' ? 'No extracted patterns yet.' :
+        'Type a question to focus the patterns, or open All patterns.', matched: false});
+    }
+    const map = {
+      prompt: {title: 'Prompt focus', lines: promptLines},
+      extracted: {title: notepadView === 'all' ? 'Extracted patterns · all' : 'Extracted patterns · prompt focus', items},
+      active: {title: 'Active context', lines: sections.active || []},
+      compacted: {title: 'Compacted summary', lines: sections.compacted || []},
+      removed: {title: 'Removed / retired', lines: sections.removed || []},
+      answer: {title: 'Answer & evidence', lines: sections.answer || []},
+    };
+    const order = notepadView === 'compaction' ? ['compacted', 'removed', 'active'] :
+      notepadView === 'answer' ? ['answer', 'prompt', 'active'] :
+      ['prompt', 'extracted', 'active', 'compacted', 'removed', 'answer'];
+    const list = order.map(id => ({id, ...map[id]}));
+    return {list, matchedCount: matched.length};
+  }
+  function renderNotepad(force = false) {
+    const question = questionInput.value.trim() || notepad?.question || '';
+    const key = [notepad?.revision || 0, notepadView, question, project?.id || ''].join('|');
+    if (!force && key === notepadKey) return;
+    notepadKey = key;
+    const enabled = Boolean(notepad && project);
+    for (const id of ['notepad-copy', 'notepad-download-md', 'notepad-download-txt']) byId(id).disabled = !enabled;
+    if (!notepad) {
+      byId('notepad-counts').textContent = 'No upload yet.';
+      byId('notepad-stage').textContent = 'Updates as you type and as the agent reads, compacts, and removes context.';
+      byId('notepad-body').textContent = 'Upload files to see the extracted patterns and live context.';
+      return;
+    }
+    const totals = notepad.totals || {};
+    const {list, matchedCount} = npSections();
+    byId('notepad-counts').textContent = `${totals.files || 0} files · ${totals.patterns || 0} patterns · ` +
+      `${matchedCount} matched · ${totals.compactions || 0} compactions · ${totals.removed_steps || 0} removed`;
+    const stageText = {upload: 'Ready after upload', lookup: 'Jev quick lookup', reading: 'Agent reading files',
+      verifying: 'Jev checking the answer', done: 'Answer verified', error: 'Stopped with an error'}[notepad.stage] || notepad.stage;
+    byId('notepad-stage').textContent = `${stageText} · revision ${notepad.revision || 0} · view: ${notepadView}`;
+    const nodes = [];
+    for (const section of list) {
+      const box = element('div', 'np-section');
+      box.append(element('div', 'np-title', section.title));
+      if (section.items) {
+        for (const item of section.items) box.append(element('div', 'np-line' + (item.matched ? ' np-match' : ''), item.text));
+      } else {
+        for (const line of section.lines) box.append(element('div', 'np-line', line));
+      }
+      nodes.push(box);
+    }
+    byId('notepad-body').replaceChildren(...nodes);
+  }
+  function notepadExport(format) {
+    if (!notepad) return '';
+    const {list, matchedCount} = npSections();
+    const totals = notepad.totals || {};
+    const question = questionInput.value.trim() || notepad.question || '';
+    const heading = format === 'md' ? '# ' : '';
+    const lines = [
+      `${heading}Context notepad — ASCC`,
+      `Upload: ${project?.id || ''} · Stage: ${notepad.stage || ''} · Revision: ${notepad.revision || 0} · View: ${notepadView}`,
+      `Prompt: ${question || '(none)'}`,
+      `Files: ${totals.files || 0} · Extracted lines: ${totals.extracted_lines || 0} · Patterns: ${totals.patterns || 0}` +
+        ` · Prompt-matched: ${matchedCount} · Compactions: ${totals.compactions || 0} · Removed steps: ${totals.removed_steps || 0}`,
+    ];
+    for (const section of list) {
+      lines.push('', format === 'md' ? `## ${section.title}` : `[${section.title}]`);
+      if (section.items) for (const item of section.items) lines.push(item.text);
+      else for (const line of section.lines) lines.push(line);
+    }
+    return lines.join('\n') + '\n';
+  }
+  function downloadNotepad(format) {
+    const text = notepadExport(format);
+    if (!text) return;
+    const blob = new Blob([text], {type: (format === 'md' ? 'text/markdown' : 'text/plain') + ';charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = element('a');
+    link.href = url;
+    link.download = `context-notepad-${project?.id || 'ascc'}.${format}`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  for (const button of document.querySelectorAll('.notepad-tabs button')) {
+    button.onclick = () => {
+      notepadView = button.dataset.view;
+      for (const tab of document.querySelectorAll('.notepad-tabs button'))
+        tab.setAttribute('aria-pressed', String(tab === button));
+      renderNotepad(true);
+    };
+  }
+  byId('notepad-download-md').onclick = () => downloadNotepad('md');
+  byId('notepad-download-txt').onclick = () => downloadNotepad('txt');
+  byId('notepad-copy').onclick = async () => {
+    const button = byId('notepad-copy');
+    try {
+      await navigator.clipboard.writeText(notepadExport('md'));
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Copy failed';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; }, 1200);
+  };
+
   form.onsubmit = async event => {
     event.preventDefault();
     const question = questionInput.value.trim();
@@ -412,7 +623,8 @@
     try {
       let state = await request(endpoint + '/ask', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({question, use_jev: jevOption.checked && !hasAnswer, review_jev: reviewOption.checked})
+        body: JSON.stringify({question, use_jev: jevOption.checked && !hasAnswer,
+                              review_jev: reviewOption.checked && !hasAnswer})
       });
       questionInput.value = '';
       let retry = 0;

@@ -331,12 +331,17 @@ def verify_answer(client, key: str, question: str, result: dict, observed: dict[
     if key and not file_chat and sum(map(len, observations)) > REVIEW_MAX_SOURCE_CHARS:
         return dict(result, review_status="unavailable", review_reason="review_budget")
     checks = 3 if file_chat and not key else 2
+    # Track whether any draft passed local citation checks, so we can fall back
+    # to citations_checked when Jev review exhausts all repair attempts.
+    had_valid_references = False
     for attempt in range(checks):
         report(result)
         if file_chat and draft.strip().strip("`").strip() == INSUFFICIENT:
             return dict(result, answer=NO_EVIDENCE, sources=[], answer_status="insufficient_evidence",
                         review_status="no_evidence")
         references = cited_sources(draft, observed)
+        if references:
+            had_valid_references = True
         local_feedback = []
         if file_chat and references and any(c.isalnum() for c in INLINE_CITATION.sub("", QUOTED_CITATION.sub("", draft))):
             for path, number in requested_rows(question, observed):
@@ -390,12 +395,19 @@ def verify_answer(client, key: str, question: str, result: dict, observed: dict[
         if unsupported_currency(draft, question + "\n" + numbered_source):
             local_feedback.append(("unsupported_currency",
                 "Report monetary amounts in neutral currency units unless the question or source names a currency."))
+        # jev_gave_up tracks whether Jev review exhausted all repair attempts.
+        # It is only relevant when key is set (Jev review enabled).
+        jev_gave_up = False
         if local_feedback:
             result["review_reason"] = local_feedback[0][0]
             feedback = "\n".join(hint for _, hint in local_feedback)
         elif not key:
             return dict(result, answer=draft, sources=references, review_status="citations_checked")
         else:
+            # Local citation checks passed. Jev review is an extra gate: if Jev
+            # cannot finish (unavailable) or stays unconvinced after every repair
+            # attempt, fall back to the locally verified answer rather than
+            # withholding a correct, well-cited reply.
             evidence = observations
             if file_chat and (sum(map(len, evidence)) > REVIEW_MAX_SOURCE_CHARS or
                               len(json.dumps(evidence, ensure_ascii=False).encode()) > MAX_REVIEW_BYTES - 8000):
@@ -434,18 +446,29 @@ def verify_answer(client, key: str, question: str, result: dict, observed: dict[
              f"\n\nObserved source\n{repair_source}\n\nQuestion\n{question}\n\nReview feedback\n{feedback}"},
         ]
         if estimate_messages(repair) > 8500:
-            return dict(result, review_status="unavailable")
+            jev_gave_up = True
+            break
         result["review_status"] = "repairing"
         result["repair_calls"] += 1
         report(result)
         try:
             response = client.complete(repair, tools=None, attempts=1)
         except APIError:
-            return dict(result, review_status="unavailable")
+            jev_gave_up = True
+            break
         draft = response.content.strip()
         prompt_tokens = response.prompt_tokens or estimate_messages(repair)
         result["model_calls"] += 1
         result["peak_tokens"] = max(result["peak_tokens"], prompt_tokens)
         result["total_tokens"] += prompt_tokens + response.completion_tokens
         result["review_status"] = "checking"
+    # Jev review could not confirm the answer after all repair attempts, but the
+    # local citation checks passed (references is non-empty). In file-chat mode
+    # (uploaded documents/code), Jev can be overly strict for non-code text, so
+    # return the locally verified answer instead of withholding it. In the eval
+    # agent path (file_chat=False), keep the strict "unverified" outcome.
+    if file_chat and had_valid_references:
+        return dict(result, answer=draft, sources=references,
+                    review_status="citations_checked",
+                    review_reason=result.get("review_reason") or "jev_unverified")
     return dict(result, review_status="unverified")

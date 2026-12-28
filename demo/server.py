@@ -840,7 +840,10 @@ class Handler(BaseHTTPRequestHandler):
                 "now": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ"),
             })
         if u.path == "/api/files":
-            return self._send({"files": workspace_files(q.get("task", ["T22"])[0])})
+            t = q.get("task", ["T22"])[0]
+            if t not in TASKS:
+                return self._send({"error": "unknown task"}, 404)
+            return self._send({"files": workspace_files(t)})
         if u.path == "/patterns":                  # the recogniser's rules, from the source file
             t = q.get("task", ["T24Q"])[0]
             ph = file_text(t, "answers.json") if t in TASKS else ""
@@ -863,7 +866,8 @@ class Handler(BaseHTTPRequestHandler):
             t = q.get("task", ["T24Q"])[0]
             return self._send({"questions": task_questions(t) if t in TASKS else []})
         if u.path == "/api/file":
-            return self._send({"text": file_text(q.get("task", ["T22"])[0], q.get("path", [""])[0])})
+            t = q.get("task", ["T22"])[0]
+            return self._send({"text": file_text(t, q.get("path", [""])[0]) if t in TASKS else "(not available)"})
         if u.path == "/view":                       # one file, readable, in its own tab
             task = q.get("task", ["T22"])[0]
             if task not in TASKS:
@@ -890,8 +894,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._codebase_api(u.path, "POST")
         if u.path != "/api/start":
             return self._send({"error": "not found"}, 404)
-        n = int(self.headers.get("Content-Length") or 0)
-        body = json.loads(self.rfile.read(n) or b"{}")
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            if not 0 <= n <= 64 * 1024:
+                raise ValueError("bad length")
+            body = json.loads(self.rfile.read(n) or b"{}")
+            if not isinstance(body, dict):
+                raise ValueError("bad body")
+        except (ValueError, UnicodeDecodeError):
+            return self._send({"error": "Invalid request."}, 400)
         task, policy = body.get("task", "T22"), body.get("policy", "C4_consts_visited")
         mode = "live" if body.get("mode") == "live" else "scripted"
         if task not in TASKS or policy not in POLICIES:
