@@ -1,0 +1,3414 @@
+[
+  {
+    "task_id": "T01",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 11,
+    "peak_tokens": 1086,
+    "agent_prompt_tokens": 5978,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 5978,
+    "wall_s": 0.23,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T01_C0_oracle_s0_20261228T150323Z"
+  },
+  {
+    "task_id": "T01",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 11,
+    "peak_tokens": 1223,
+    "agent_prompt_tokens": 7317,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 7317,
+    "wall_s": 0.24,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix a renamed billing helper so every caller uses compute_invoice_amount and tests pass.",
+      "acceptance": "pytest in workspace exits 0; no remaining calc_invoice_total references in *.py except comments.",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T01_C4_oracle_s0_20261228T150323Z"
+  },
+  {
+    "task_id": "T02",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 18,
+    "peak_tokens": 20599,
+    "agent_prompt_tokens": 244169,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 244169,
+    "wall_s": 0.05,
+    "compact_events": [],
+    "slots": {
+      "goal": "Find the single ERROR request in a noisy service log and write report.json with its request_id and endpoint.",
+      "acceptance": "workspace/report.json has request_id=req-7f3a91c2e18b and endpoint=/api/v2/checkout",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "critical_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "last_error": "3|When a request fails, search the log for `ERROR` (not WARNING).",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T02_C0_oracle_s0_20261228T150323Z"
+  },
+  {
+    "task_id": "T02",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 18,
+    "peak_tokens": 16139,
+    "agent_prompt_tokens": 150950,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 150950,
+    "wall_s": 0.06,
+    "compact_events": [],
+    "slots": {
+      "goal": "Find the single ERROR request in a noisy service log and write report.json with its request_id and endpoint.",
+      "acceptance": "workspace/report.json has request_id=req-7f3a91c2e18b and endpoint=/api/v2/checkout",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "critical_ids": [
+        "/api/v2/checkout",
+        "req-7f3a91c2e18b"
+      ],
+      "last_error": "3|When a request fails, search the log for `ERROR` (not WARNING).",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T02_C4_oracle_s0_20261228T150323Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 8,
+    "peak_tokens": 744,
+    "agent_prompt_tokens": 3185,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3185,
+    "wall_s": 0.24,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.02s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T07_C0_oracle_s0_20261228T150323Z"
+  },
+  {
+    "task_id": "T07",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 8,
+    "peak_tokens": 857,
+    "agent_prompt_tokens": 3910,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 3910,
+    "wall_s": 0.23,
+    "compact_events": [],
+    "slots": {
+      "goal": "Restore the date parser after a rename so the test suite is green.",
+      "acceptance": "pytest -q in workspace exits 0",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "......                                                                   [100%]\n6 passed in 0.01s\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T07_C4_oracle_s0_20261228T150324Z"
+  },
+  {
+    "task_id": "T20B",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 85034,
+    "agent_prompt_tokens": 738307,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 738307,
+    "wall_s": 0.08,
+    "compact_events": [],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next",
+        "p10.md",
+        "p10.md.next",
+        "p11.md",
+        "p11.md.next",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md",
+        "p10.md:1ZNA",
+        "p10.md.next:p11.md",
+        "p11.md:6UQE",
+        "p11.md.next:p12.md",
+        "p12.md:M3GS"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T20B_C0_oracle_s0_20261228T150324Z"
+  },
+  {
+    "task_id": "T20B",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 13663,
+    "agent_prompt_tokens": 181846,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 181846,
+    "wall_s": 0.12,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next",
+        "p10.md",
+        "p10.md.next",
+        "p11.md",
+        "p11.md.next",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md",
+        "p10.md:1ZNA",
+        "p10.md.next:p11.md",
+        "p11.md:6UQE",
+        "p11.md.next:p12.md",
+        "p12.md:M3GS"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T20B_C4_oracle_s0_20261228T150324Z"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 85039,
+    "agent_prompt_tokens": 738412,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 738412,
+    "wall_s": 0.08,
+    "compact_events": [],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next",
+        "p10.md",
+        "p10.md.next",
+        "p11.md",
+        "p11.md.next",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md",
+        "p10.md:1ZNA",
+        "p10.md.next:p11.md",
+        "p11.md:6UQE",
+        "p11.md.next:p12.md",
+        "p12.md:M3GS"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T20_C0_oracle_s0_20261228T150324Z"
+  },
+  {
+    "task_id": "T20",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 13668,
+    "agent_prompt_tokens": 181951,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 181951,
+    "wall_s": 0.12,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "same_path_delta",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      }
+    ],
+    "slots": {
+      "goal": "Follow the twelve-packet harbor chain and write ticket.json with the concatenated authentic seals.",
+      "acceptance": "workspace/ticket.json has ticket equal to the 48-character concatenation of the twelve authentic seals in chain order",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "p01.md",
+        "p01.md.next",
+        "p02.md",
+        "p02.md.next",
+        "p03.md",
+        "p03.md.next",
+        "p04.md",
+        "p04.md.next",
+        "p05.md",
+        "p05.md.next",
+        "p06.md",
+        "p06.md.next",
+        "p07.md",
+        "p07.md.next",
+        "p08.md",
+        "p08.md.next",
+        "p09.md",
+        "p09.md.next",
+        "p10.md",
+        "p10.md.next",
+        "p11.md",
+        "p11.md.next",
+        "p12.md"
+      ],
+      "critical_ids": [
+        "1ZNA",
+        "2WQX",
+        "3H8P",
+        "4YCB",
+        "5JHR",
+        "6UQE",
+        "7K2Q",
+        "8TDM",
+        "9R4M",
+        "L6VN",
+        "M3GS",
+        "P9KF",
+        "p02.md",
+        "p03.md",
+        "p04.md",
+        "p05.md",
+        "p06.md",
+        "p07.md",
+        "p08.md",
+        "p09.md",
+        "p10.md",
+        "p11.md",
+        "p12.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "p01.md:7K2Q",
+        "p01.md.next:p02.md",
+        "p02.md:9R4M",
+        "p02.md.next:p03.md",
+        "p03.md:3H8P",
+        "p03.md.next:p04.md",
+        "p04.md:L6VN",
+        "p04.md.next:p05.md",
+        "p05.md:2WQX",
+        "p05.md.next:p06.md",
+        "p06.md:8TDM",
+        "p06.md.next:p07.md",
+        "p07.md:4YCB",
+        "p07.md.next:p08.md",
+        "p08.md:P9KF",
+        "p08.md.next:p09.md",
+        "p09.md:5JHR",
+        "p09.md.next:p10.md",
+        "p10.md:1ZNA",
+        "p10.md.next:p11.md",
+        "p11.md:6UQE",
+        "p11.md.next:p12.md",
+        "p12.md:M3GS"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "PASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T20_C4_oracle_s0_20261228T150324Z"
+  },
+  {
+    "task_id": "T21",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 15,
+    "peak_tokens": 18540,
+    "agent_prompt_tokens": 64716,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 64716,
+    "wall_s": 0.25,
+    "compact_events": [],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "........                                                                 [100%]\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T21_C0_oracle_s0_20261228T150324Z"
+  },
+  {
+    "task_id": "T21",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 15,
+    "peak_tokens": 7347,
+    "agent_prompt_tokens": 32872,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 32872,
+    "wall_s": 0.26,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Fix four bugs in the warehouse pipeline so pytest is green and summary.json is written by the emitter.",
+      "acceptance": "python -m pytest -q exits 0; no leftover wrong constants (BATCH_LIMIT=32, VAT_BPS=2000, emit path summary.json)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "........                                                                 [100%]\n\n\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T21_C4_oracle_s0_20261228T150325Z"
+  },
+  {
+    "task_id": "T22",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 29035,
+    "agent_prompt_tokens": 134445,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 134445,
+    "wall_s": 0.25,
+    "compact_events": [],
+    "slots": {
+      "goal": "Set RATES in target.py to the eight authoritative RATE_Rnn constants from refs/r01..r08 in order so pytest is green.",
+      "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "..                                                                       [100%]\n2 passed in 0.01s\n\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T22_C0_oracle_s0_20261228T150325Z"
+  },
+  {
+    "task_id": "T22",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 29019,
+    "agent_prompt_tokens": 136011,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 136011,
+    "wall_s": 0.25,
+    "compact_events": [],
+    "slots": {
+      "goal": "Set RATES in target.py to the eight authoritative RATE_Rnn constants from refs/r01..r08 in order so pytest is green.",
+      "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "..                                                                       [100%]\n2 passed in 0.01s\n\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T22_C4_oracle_s0_20261228T150325Z"
+  },
+  {
+    "task_id": "T23",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 48,
+    "peak_tokens": 61375,
+    "agent_prompt_tokens": 1304587,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 1304587,
+    "wall_s": 0.28,
+    "compact_events": [],
+    "slots": {
+      "goal": "Set RATES in target.py to the sixteen authoritative RATE_Rnn constants from refs/r01..r16 in order so pytest is green.",
+      "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "..                                                                       [100%]\n2 passed in 0.01s\n\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T23_C0_oracle_s0_20261228T150325Z"
+  },
+  {
+    "task_id": "T23",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 48,
+    "peak_tokens": 13738,
+    "agent_prompt_tokens": 476601,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 476601,
+    "wall_s": 0.16,
+    "compact_events": [],
+    "slots": {
+      "goal": "Set RATES in target.py to the sixteen authoritative RATE_Rnn constants from refs/r01..r16 in order so pytest is green.",
+      "acceptance": "python -m pytest -q exits 0 and target.py contains the correct RATES list",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "FAIL target.py RATES is not the authoritative list\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T23_C4_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T24Q",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 24,
+    "peak_tokens": 44060,
+    "agent_prompt_tokens": 458115,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 458115,
+    "wall_s": 0.06,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer the eight questions in questions.md by reading the real source files under src/, and write answers.json.",
+      "acceptance": "answers.json answers all eight questions with the values from the source files",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "1151|            raise AssertionError(msg)\n1155|            raise AssertionError(f\"Assertion failed: {test_code}\")",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "Q1 The sandbox cuts off output that is too long. How many characters does it keep?\n     answered '20000'  correct '20000'  -> RIGHT\nQ2 How many operations is a script allowed to run before the sandbox stops it?\n     answered '10000000'  correct '10000000'  -> RIGHT\nQ3 What is the default limit on how much output one run may produce?\n     answered '50000'  correct '50000'  -> RIGHT\nQ4 Which version of the cache format does the analysis code write?\n     answered '\"v2.2\"'  correct '\"v2.2\"'  -> RIGHT\nQ5 How many seconds does a command get before the environment times it out?\n     answered '30'  correct '30'  -> RIGHT\nQ6 What value does the environment use for its ACTION_EXEC setting?\n     answered '\"action_is_effective\"'  correct '\"action_is_effective\"'  -> RIGHT\nQ7 Which model does the evaluation script use when none is chosen?\n     answered \"'gpt-4o-2024-05-13'\"  correct \"'gpt-4o-2024-05-13'\"  -> RIGHT\nQ8 Where does the evaluation script write its results when no directory is given?\n     answered \"'./results'\"  correct \"'./results'\"  -> RIGHT\nPASS all eight questions answered correctly from the real source files\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T24Q_C0_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T24Q",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 24,
+    "peak_tokens": 20190,
+    "agent_prompt_tokens": 305405,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 305405,
+    "wall_s": 0.08,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer the eight questions in questions.md by reading the real source files under src/, and write answers.json.",
+      "acceptance": "answers.json answers all eight questions with the values from the source files",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "1151|            raise AssertionError(msg)\n1155|            raise AssertionError(f\"Assertion failed: {test_code}\")",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "Q1 The sandbox cuts off output that is too long. How many characters does it keep?\n     answered None  correct '20000'  -> WRONG\nQ2 How many operations is a script allowed to run before the sandbox stops it?\n     answered None  correct '10000000'  -> WRONG\nQ3 What is the default limit on how much output one run may produce?\n     answered None  correct '50000'  -> WRONG\nQ4 Which version of the cache format does the analysis code write?\n     answered None  correct '\"v2.2\"'  -> WRONG\nQ5 How many seconds does a command get before the environment times it out?\n     answered '30'  correct '30'  -> RIGHT\nQ6 What value does the environment use for its ACTION_EXEC setting?\n     answered '\"action_is_effective\"'  correct '\"action_is_effective\"'  -> RIGHT\nQ7 Which model does the evaluation script use when none is chosen?\n     answered \"'gpt-4o-2024-05-13'\"  correct \"'gpt-4o-2024-05-13'\"  -> RIGHT\nQ8 Where does the evaluation script write its results when no directory is given?\n     answered \"'./results'\"  correct \"'./results'\"  -> RIGHT\nFAIL unanswered or wrong: Q1, Q2, Q3, Q4\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T24Q_C4_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T24",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 25,
+    "peak_tokens": 44226,
+    "agent_prompt_tokens": 462217,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 462217,
+    "wall_s": 0.06,
+    "compact_events": [],
+    "slots": {
+      "goal": "Read the four real source files under src/ and set every constant in target.py to the value defined in its source file.",
+      "acceptance": "target.py assigns all eight constants their exact source values and src/ is unmodified",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "1151|            raise AssertionError(msg)\n1155|            raise AssertionError(f\"Assertion failed: {test_code}\")",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "MAX_LENGTH_TRUNCATE_CONTENT got='20000' want='20000' ok=True\nDEFAULT_MAX_LEN_OUTPUT got='50000' want='50000' ok=True\nMAX_OPERATIONS got='10000000' want='10000000' ok=True\nCACHE_SCHEMA_VERSION got='\"v2.2\"' want='\"v2.2\"' ok=True\nTIMEOUT_DURATION got='30' want='30' ok=True\nACTION_EXEC got='\"action_is_effective\"' want='\"action_is_effective\"' ok=True\nDEFAULT_MODEL got=\"'gpt-4o-2024-05-13'\" want=\"'gpt-4o-2024-05-13'\" ok=True\nDEFAULT_RESULT_DIR got=\"'./results'\" want=\"'./results'\" ok=True\nPASS all eight constants match their source\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T24_C0_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T24",
+    "condition": "C4",
+    "seed": 0,
+    "success": false,
+    "reason": "verify_failed",
+    "steps": 25,
+    "peak_tokens": 20110,
+    "agent_prompt_tokens": 306241,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 306241,
+    "wall_s": 0.08,
+    "compact_events": [],
+    "slots": {
+      "goal": "Read the four real source files under src/ and set every constant in target.py to the value defined in its source file.",
+      "acceptance": "target.py assigns all eight constants their exact source values and src/ is unmodified",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [],
+      "critical_ids": [],
+      "last_error": "1151|            raise AssertionError(msg)\n1155|            raise AssertionError(f\"Assertion failed: {test_code}\")",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [],
+      "visited": []
+    },
+    "verify_stdout": "MAX_LENGTH_TRUNCATE_CONTENT got='None' want='20000' ok=False\nDEFAULT_MAX_LEN_OUTPUT got='None' want='50000' ok=False\nMAX_OPERATIONS got='None' want='10000000' ok=False\nCACHE_SCHEMA_VERSION got='None' want='\"v2.2\"' ok=False\nTIMEOUT_DURATION got='30' want='30' ok=True\nACTION_EXEC got='\"action_is_effective\"' want='\"action_is_effective\"' ok=True\nDEFAULT_MODEL got=\"'gpt-4o-2024-05-13'\" want=\"'gpt-4o-2024-05-13'\" ok=True\nDEFAULT_RESULT_DIR got=\"'./results'\" want=\"'./results'\" ok=True\nFAIL wrong or missing: MAX_LENGTH_TRUNCATE_CONTENT, DEFAULT_MAX_LEN_OUTPUT, MAX_OPERATIONS, CACHE_SCHEMA_VERSION\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T24_C4_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T30B",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 52244,
+    "agent_prompt_tokens": 262616,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 262616,
+    "wall_s": 0.06,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T30B_C0_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T30B",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 10292,
+    "agent_prompt_tokens": 77873,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 77873,
+    "wall_s": 0.18,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T30B_C4_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T30C",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 52291,
+    "agent_prompt_tokens": 263180,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 263180,
+    "wall_s": 0.06,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "BQ8J1S",
+        "FL6H3P",
+        "HN5T8C",
+        "KX7R4M",
+        "MT4V7E",
+        "PV2Q9L",
+        "RD9K2N",
+        "ZW3G6D"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:KX7R4M",
+        "Q2:PV2Q9L",
+        "Q3:HN5T8C",
+        "Q4:ZW3G6D",
+        "Q5:BQ8J1S",
+        "Q6:MT4V7E",
+        "Q7:RD9K2N",
+        "Q8:FL6H3P"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T30C_C0_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T30C",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 10332,
+    "agent_prompt_tokens": 78388,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 78388,
+    "wall_s": 0.19,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "BQ8J1S",
+        "FL6H3P",
+        "HN5T8C",
+        "KX7R4M",
+        "MT4V7E",
+        "PV2Q9L",
+        "RD9K2N",
+        "ZW3G6D"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:KX7R4M",
+        "Q2:PV2Q9L",
+        "Q3:HN5T8C",
+        "Q4:ZW3G6D",
+        "Q5:BQ8J1S",
+        "Q6:MT4V7E",
+        "Q7:RD9K2N",
+        "Q8:FL6H3P"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T30C_C4_oracle_s0_20261228T150326Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 52244,
+    "agent_prompt_tokens": 262616,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 262616,
+    "wall_s": 0.05,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T30_C0_oracle_s0_20261228T150327Z"
+  },
+  {
+    "task_id": "T30",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 14,
+    "peak_tokens": 10292,
+    "agent_prompt_tokens": 77873,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 77873,
+    "wall_s": 0.18,
+    "compact_events": [
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight local-corpus questions and write answers.json with keys Q1..Q8.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1:Mary Shelley",
+        "Q2:1969",
+        "Q3:Canberra",
+        "Q4:Alexander Fleming",
+        "Q5:gold",
+        "Q6:Amazon",
+        "Q7:Picasso",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T30_C4_oracle_s0_20261228T150327Z"
+  },
+  {
+    "task_id": "T31B",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 92065,
+    "agent_prompt_tokens": 816695,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 816695,
+    "wall_s": 0.08,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:Mary Shelley",
+        "Q2.next:evidence/e02.md",
+        "Q2:1969",
+        "Q3.next:evidence/e03.md",
+        "Q3:Canberra",
+        "Q4.next:evidence/e04.md",
+        "Q4:Alexander Fleming",
+        "Q5.next:evidence/e05.md",
+        "Q5:gold",
+        "Q6.next:evidence/e06.md",
+        "Q6:Amazon",
+        "Q7.next:evidence/e07.md",
+        "Q7:Picasso",
+        "Q8.next:evidence/e08.md",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T31B_C0_oracle_s0_20261228T150327Z"
+  },
+  {
+    "task_id": "T31B",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 10125,
+    "agent_prompt_tokens": 162881,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 162881,
+    "wall_s": 0.64,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 8
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:Mary Shelley",
+        "Q2.next:evidence/e02.md",
+        "Q2:1969",
+        "Q3.next:evidence/e03.md",
+        "Q3:Canberra",
+        "Q4.next:evidence/e04.md",
+        "Q4:Alexander Fleming",
+        "Q5.next:evidence/e05.md",
+        "Q5:gold",
+        "Q6.next:evidence/e06.md",
+        "Q6:Amazon",
+        "Q7.next:evidence/e07.md",
+        "Q7:Picasso",
+        "Q8.next:evidence/e08.md",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T31B_C4_oracle_s0_20261228T150327Z"
+  },
+  {
+    "task_id": "T31C",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 92218,
+    "agent_prompt_tokens": 818493,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 818493,
+    "wall_s": 0.09,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next"
+      ],
+      "critical_ids": [
+        "BQ8J1S",
+        "FL6H3P",
+        "HN5T8C",
+        "KX7R4M",
+        "MT4V7E",
+        "PV2Q9L",
+        "RD9K2N",
+        "ZW3G6D",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:KX7R4M",
+        "Q2.next:evidence/e02.md",
+        "Q2:PV2Q9L",
+        "Q3.next:evidence/e03.md",
+        "Q3:HN5T8C",
+        "Q4.next:evidence/e04.md",
+        "Q4:ZW3G6D",
+        "Q5.next:evidence/e05.md",
+        "Q5:BQ8J1S",
+        "Q6.next:evidence/e06.md",
+        "Q6:MT4V7E",
+        "Q7.next:evidence/e07.md",
+        "Q7:RD9K2N",
+        "Q8.next:evidence/e08.md",
+        "Q8:FL6H3P"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T31C_C0_oracle_s0_20261228T150328Z"
+  },
+  {
+    "task_id": "T31C",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 10177,
+    "agent_prompt_tokens": 163918,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 163918,
+    "wall_s": 0.64,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 8
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next"
+      ],
+      "critical_ids": [
+        "BQ8J1S",
+        "FL6H3P",
+        "HN5T8C",
+        "KX7R4M",
+        "MT4V7E",
+        "PV2Q9L",
+        "RD9K2N",
+        "ZW3G6D",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:KX7R4M",
+        "Q2.next:evidence/e02.md",
+        "Q2:PV2Q9L",
+        "Q3.next:evidence/e03.md",
+        "Q3:HN5T8C",
+        "Q4.next:evidence/e04.md",
+        "Q4:ZW3G6D",
+        "Q5.next:evidence/e05.md",
+        "Q5:BQ8J1S",
+        "Q6.next:evidence/e06.md",
+        "Q6:MT4V7E",
+        "Q7.next:evidence/e07.md",
+        "Q7:RD9K2N",
+        "Q8.next:evidence/e08.md",
+        "Q8:FL6H3P"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='KX7R4M' gold='KX7R4M' em=True\nQ2 pred='PV2Q9L' gold='PV2Q9L' em=True\nQ3 pred='HN5T8C' gold='HN5T8C' em=True\nQ4 pred='ZW3G6D' gold='ZW3G6D' em=True\nQ5 pred='BQ8J1S' gold='BQ8J1S' em=True\nQ6 pred='MT4V7E' gold='MT4V7E' em=True\nQ7 pred='RD9K2N' gold='RD9K2N' em=True\nQ8 pred='FL6H3P' gold='FL6H3P' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T31C_C4_oracle_s0_20261228T150328Z"
+  },
+  {
+    "task_id": "T31",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 92065,
+    "agent_prompt_tokens": 816695,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 816695,
+    "wall_s": 0.08,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:Mary Shelley",
+        "Q2.next:evidence/e02.md",
+        "Q2:1969",
+        "Q3.next:evidence/e03.md",
+        "Q3:Canberra",
+        "Q4.next:evidence/e04.md",
+        "Q4:Alexander Fleming",
+        "Q5.next:evidence/e05.md",
+        "Q5:gold",
+        "Q6.next:evidence/e06.md",
+        "Q6:Amazon",
+        "Q7.next:evidence/e07.md",
+        "Q7:Picasso",
+        "Q8.next:evidence/e08.md",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T31_C0_oracle_s0_20261228T150328Z"
+  },
+  {
+    "task_id": "T31",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 22,
+    "peak_tokens": 10125,
+    "agent_prompt_tokens": 162881,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 162881,
+    "wall_s": 0.63,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 8
+      }
+    ],
+    "slots": {
+      "goal": "Answer eight questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all eight after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next"
+      ],
+      "critical_ids": [
+        "1969",
+        "1989",
+        "Alexander Fleming",
+        "Amazon",
+        "Canberra",
+        "Mary Shelley",
+        "Picasso",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "gold"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:Mary Shelley",
+        "Q2.next:evidence/e02.md",
+        "Q2:1969",
+        "Q3.next:evidence/e03.md",
+        "Q3:Canberra",
+        "Q4.next:evidence/e04.md",
+        "Q4:Alexander Fleming",
+        "Q5.next:evidence/e05.md",
+        "Q5:gold",
+        "Q6.next:evidence/e06.md",
+        "Q6:Amazon",
+        "Q7.next:evidence/e07.md",
+        "Q7:Picasso",
+        "Q8.next:evidence/e08.md",
+        "Q8:1989"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='Mary Shelley' gold='Mary Shelley' em=True\nQ2 pred='1969' gold='1969' em=True\nQ3 pred='Canberra' gold='Canberra' em=True\nQ4 pred='Alexander Fleming' gold='Alexander Fleming' em=True\nQ5 pred='gold' gold='gold' em=True\nQ6 pred='Amazon' gold='Amazon' em=True\nQ7 pred='Picasso' gold='Picasso' em=True\nQ8 pred='1989' gold='1989' em=True\nEM=1.000 F1=1.000 hits=8/8\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T31_C4_oracle_s0_20261228T150328Z"
+  },
+  {
+    "task_id": "T32C",
+    "condition": "C0",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 30,
+    "peak_tokens": 133768,
+    "agent_prompt_tokens": 1690960,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 1690960,
+    "wall_s": 0.1,
+    "compact_events": [],
+    "slots": {
+      "goal": "Answer twelve questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all twelve after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q10",
+        "Q10.next",
+        "Q11",
+        "Q11.next",
+        "Q12",
+        "Q12.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next",
+        "Q9",
+        "Q9.next"
+      ],
+      "critical_ids": [
+        "CV5S3W",
+        "DN4B8K",
+        "GH7D4P",
+        "JQ4W7N",
+        "LK8N6B",
+        "NX2F9T",
+        "PD3T7X",
+        "RZ6C5L",
+        "SW9R5C",
+        "TB9K2H",
+        "WM3P8D",
+        "YF6M2G",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "evidence/e09.md",
+        "evidence/e10.md",
+        "evidence/e11.md",
+        "evidence/e12.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:JQ4W7N",
+        "Q2.next:evidence/e02.md",
+        "Q2:TB9K2H",
+        "Q3.next:evidence/e03.md",
+        "Q3:WM3P8D",
+        "Q4.next:evidence/e04.md",
+        "Q4:RZ6C5L",
+        "Q5.next:evidence/e05.md",
+        "Q5:NX2F9T",
+        "Q6.next:evidence/e06.md",
+        "Q6:GH7D4P",
+        "Q7.next:evidence/e07.md",
+        "Q7:CV5S3W",
+        "Q8.next:evidence/e08.md",
+        "Q8:LK8N6B",
+        "Q9.next:evidence/e09.md",
+        "Q9:PD3T7X",
+        "Q10.next:evidence/e10.md",
+        "Q10:YF6M2G",
+        "Q11.next:evidence/e11.md",
+        "Q11:SW9R5C",
+        "Q12.next:evidence/e12.md",
+        "Q12:DN4B8K"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='JQ4W7N' gold='JQ4W7N' em=True\nQ2 pred='TB9K2H' gold='TB9K2H' em=True\nQ3 pred='WM3P8D' gold='WM3P8D' em=True\nQ4 pred='RZ6C5L' gold='RZ6C5L' em=True\nQ5 pred='NX2F9T' gold='NX2F9T' em=True\nQ6 pred='GH7D4P' gold='GH7D4P' em=True\nQ7 pred='CV5S3W' gold='CV5S3W' em=True\nQ8 pred='LK8N6B' gold='LK8N6B' em=True\nQ9 pred='PD3T7X' gold='PD3T7X' em=True\nQ10 pred='YF6M2G' gold='YF6M2G' em=True\nQ11 pred='SW9R5C' gold='SW9R5C' em=True\nQ12 pred='DN4B8K' gold='DN4B8K' em=True\nEM=1.000 F1=1.000 hits=12/12\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T32C_C0_oracle_s0_20261228T150329Z"
+  },
+  {
+    "task_id": "T32C",
+    "condition": "C4",
+    "seed": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 30,
+    "peak_tokens": 7780,
+    "agent_prompt_tokens": 181441,
+    "agent_completion_tokens": 0,
+    "compressor_prompt_tokens": 0,
+    "compressor_completion_tokens": 0,
+    "total_tokens": 181441,
+    "wall_s": 2.07,
+    "compact_events": [
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 1
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 1
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 2
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 2
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 3
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 3
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 4
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 4
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 5
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 5
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 6
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 6
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 7
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 7
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 8
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 8
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 9
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 8
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 9
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 9
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 10
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 9
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 10
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 10
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 11
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 10
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 11
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 11
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 12
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 11
+      },
+      {
+        "reason": "retroactive_cover",
+        "linked": 2
+      },
+      {
+        "reason": "second_pass",
+        "aggression": "sketch",
+        "masked": 12
+      },
+      {
+        "reason": "redundant_cover",
+        "stubbed": 12
+      }
+    ],
+    "slots": {
+      "goal": "Answer twelve questions by following clue files to evidence files and write answers.json.",
+      "acceptance": "answers.json matches gold on all twelve after Hotpot-style normalize (EM)",
+      "rules": "Oracle uses only compacted context for the final write.",
+      "paths_ids": [
+        "Q1",
+        "Q1.next",
+        "Q10",
+        "Q10.next",
+        "Q11",
+        "Q11.next",
+        "Q12",
+        "Q12.next",
+        "Q2",
+        "Q2.next",
+        "Q3",
+        "Q3.next",
+        "Q4",
+        "Q4.next",
+        "Q5",
+        "Q5.next",
+        "Q6",
+        "Q6.next",
+        "Q7",
+        "Q7.next",
+        "Q8",
+        "Q8.next",
+        "Q9",
+        "Q9.next"
+      ],
+      "critical_ids": [
+        "CV5S3W",
+        "DN4B8K",
+        "GH7D4P",
+        "JQ4W7N",
+        "LK8N6B",
+        "NX2F9T",
+        "PD3T7X",
+        "RZ6C5L",
+        "SW9R5C",
+        "TB9K2H",
+        "WM3P8D",
+        "YF6M2G",
+        "evidence/e01.md",
+        "evidence/e02.md",
+        "evidence/e03.md",
+        "evidence/e04.md",
+        "evidence/e05.md",
+        "evidence/e06.md",
+        "evidence/e07.md",
+        "evidence/e08.md",
+        "evidence/e09.md",
+        "evidence/e10.md",
+        "evidence/e11.md",
+        "evidence/e12.md"
+      ],
+      "last_error": "",
+      "plan_status": "",
+      "progress_events": [],
+      "facts": [
+        "Q1.next:evidence/e01.md",
+        "Q1:JQ4W7N",
+        "Q2.next:evidence/e02.md",
+        "Q2:TB9K2H",
+        "Q3.next:evidence/e03.md",
+        "Q3:WM3P8D",
+        "Q4.next:evidence/e04.md",
+        "Q4:RZ6C5L",
+        "Q5.next:evidence/e05.md",
+        "Q5:NX2F9T",
+        "Q6.next:evidence/e06.md",
+        "Q6:GH7D4P",
+        "Q7.next:evidence/e07.md",
+        "Q7:CV5S3W",
+        "Q8.next:evidence/e08.md",
+        "Q8:LK8N6B",
+        "Q9.next:evidence/e09.md",
+        "Q9:PD3T7X",
+        "Q10.next:evidence/e10.md",
+        "Q10:YF6M2G",
+        "Q11.next:evidence/e11.md",
+        "Q11:SW9R5C",
+        "Q12.next:evidence/e12.md",
+        "Q12:DN4B8K"
+      ],
+      "visited": []
+    },
+    "verify_stdout": "Q1 pred='JQ4W7N' gold='JQ4W7N' em=True\nQ2 pred='TB9K2H' gold='TB9K2H' em=True\nQ3 pred='WM3P8D' gold='WM3P8D' em=True\nQ4 pred='RZ6C5L' gold='RZ6C5L' em=True\nQ5 pred='NX2F9T' gold='NX2F9T' em=True\nQ6 pred='GH7D4P' gold='GH7D4P' em=True\nQ7 pred='CV5S3W' gold='CV5S3W' em=True\nQ8 pred='LK8N6B' gold='LK8N6B' em=True\nQ9 pred='PD3T7X' gold='PD3T7X' em=True\nQ10 pred='YF6M2G' gold='YF6M2G' em=True\nQ11 pred='SW9R5C' gold='SW9R5C' em=True\nQ12 pred='DN4B8K' gold='DN4B8K' em=True\nEM=1.000 F1=1.000 hits=12/12\nPASS\n",
+    "model": "oracle-script",
+    "tool_trace": [],
+    "peak_api": 0,
+    "peak_est": 0,
+    "cost_usd_total": null,
+    "cached_tokens_total": 0,
+    "reasoning_tokens_total": 0,
+    "provider": "",
+    "usage_calls": 0,
+    "backend": "oracle",
+    "run_dir": "/home/saiprasad/Documents/fyp-adaptive-semantic-compaction-main/trajectories/T32C_C4_oracle_s0_20261228T150329Z"
+  }
+]

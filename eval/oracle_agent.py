@@ -422,8 +422,11 @@ def run_oracle(
     tools = Toolbelt(workspace)
     slots = SlotStore()
     slots.track_visits = bool((cfg.get("adaptive") or {}).get("visited_set", False))
-    slots.code_harvest = bool((cfg.get("adaptive") or {}).get("code_harvest", False))
-    slots.code_harvest_defs = bool((cfg.get("adaptive") or {}).get("code_harvest_defs", True))
+    # C4 (adaptive compaction) needs symbol harvest to preserve const facts
+    # across compaction; harvest const/value facts, not def-only noise.
+    _c4_like = getattr(policy, "name", "").startswith("C4") or getattr(policy, "name", "") == "C7"
+    slots.code_harvest = _c4_like or bool((cfg.get("adaptive") or {}).get("code_harvest", False))
+    slots.code_harvest_defs = False if _c4_like else bool((cfg.get("adaptive") or {}).get("code_harvest_defs", True))
     slots.code_harvest_full_read = bool((cfg.get("adaptive") or {}).get("code_harvest_full_read", False))
     slots.concat_render = bool((cfg.get("adaptive") or {}).get("concat_render", True))
     slots.seed(goal, acceptance, "Oracle uses only compacted context for the final write.")

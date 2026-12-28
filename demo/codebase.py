@@ -12,6 +12,7 @@ import threading
 import time
 import uuid
 import zipfile
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from email import policy as email_policy
 from email.parser import BytesParser
@@ -24,6 +25,7 @@ from compactor.policies import Step, make_policy
 from compactor.summarise import LLMSummariser
 from demo.codebase_jev import try_jev_lookup
 from demo.codebase_snapshot import document_read_hints, source_snapshot
+from demo.context_notepad import build_notepad, extract_patterns
 from demo.codebase_verified import (
     ANSWER_RULE, FILE_ANSWER_RULE, answer_from_snapshot, verify_answer,
 )
@@ -250,15 +252,22 @@ def create_client(*, live: bool = False) -> tuple[LLMClient, dict]:
 
 def answer_question(client, cfg: dict, root: Path, question: str, previous: list, update, *,
                     policy_name: str = "C4", review_key: str = "", review_update=None,
-                    file_chat: bool = False) -> dict:
+                    file_chat: bool = False, context_update: Callable[[dict], None] | None = None) -> dict:
     report = review_update or (lambda _: None)
+    publish_context = context_update or (lambda _: None)
     context = "\n\n".join(f"Q: {q[:1000]}\nA: {a[:2400]}" for q, a in previous[-3:])
     previous_label = "Previous discussion (for reference only)" if file_chat else "Previous discussion"
     request = f"{previous_label}:\n{context}\n\nCurrent question:\n{question}" if context else question
     if file_chat or (review_key and not previous):
         snapshot = source_snapshot(root, question)
         if snapshot:
-            return answer_from_snapshot(client, review_key, request, snapshot, report, file_chat=file_chat)
+            publish_context({"observed": snapshot, "events": [{"tool": "read_file", "label": path, "ok": True}
+                                                             for path in snapshot],
+                             "stage": "verifying"})
+            result = answer_from_snapshot(client, review_key, request, snapshot, report, file_chat=file_chat)
+            publish_context({"observed": snapshot, "events": result.get("events", []),
+                             "stage": "done" if result.get("answer") else "error", "result": result})
+            return result
 
     tools = CodeTools(root)
     cfg = dict(cfg, adaptive={
@@ -285,6 +294,7 @@ def answer_question(client, cfg: dict, root: Path, question: str, previous: list
     peak = total = calls_made = 0
     started = time.monotonic()
     events = []
+    publish_context({"state": state, "observed": observed, "events": events, "stage": "reading"})
 
     for turn in range(MAX_TURNS + 1):
         final = turn == MAX_TURNS or total >= 65000 or time.monotonic() - started >= 90
@@ -310,8 +320,11 @@ def answer_question(client, cfg: dict, root: Path, question: str, previous: list
             result = {"answer": answer, "sources": list(evidence.values()), "events": events,
                       "peak_tokens": peak, "total_tokens": total, "model_calls": calls_made,
                       "compactions": len(state.compact_events), "source_mode": "agent_search"}
+            publish_context({"state": state, "observed": observed, "events": events, "stage": "verifying"})
             if review_key or file_chat:
-                return verify_answer(client, review_key, request, result, observed, report, file_chat=file_chat)
+                result = verify_answer(client, review_key, request, result, observed, report, file_chat=file_chat)
+            publish_context({"state": state, "observed": observed, "events": events,
+                             "stage": "done" if result.get("answer") else "error", "result": result})
             return result
         if final:
             break
@@ -348,11 +361,15 @@ def answer_question(client, cfg: dict, root: Path, question: str, previous: list
             step.fact_keys = list(slots.just_added)
             policy.after_step(state, progressed)
         update(events, peak, total, len(state.compact_events))
+        publish_context({"state": state, "observed": observed, "events": events, "stage": "reading"})
 
     if file_chat:
-        return {"answer": None, "sources": [], "events": events, "peak_tokens": peak,
-                "total_tokens": total, "model_calls": calls_made, "compactions": len(state.compact_events),
-                "answer_status": "search_incomplete", "source_mode": "agent_search"}
+        result = {"answer": None, "sources": [], "events": events, "peak_tokens": peak,
+                  "total_tokens": total, "model_calls": calls_made, "compactions": len(state.compact_events),
+                  "answer_status": "search_incomplete", "source_mode": "agent_search"}
+        publish_context({"state": state, "observed": observed, "events": events,
+                         "stage": "error", "result": result})
+        return result
     raise ChatError("The agent did not produce a grounded answer in this run. Try naming a file, symbol, or feature.")
 
 
@@ -362,6 +379,14 @@ class Upload:
     used: float = field(default_factory=time.monotonic)
     previous: list = field(default_factory=list)
     state: dict = field(default_factory=lambda: {"status": "idle"})
+    details: list[dict] = field(default_factory=list)
+    extraction: dict = field(default_factory=lambda: {"files": [], "patterns": [], "text_lines": 0,
+                                                     "text_chars": 0, "truncated": False})
+    question: str = ""
+    hints: str = ""
+    lookup: dict = field(default_factory=dict)
+    agent: dict = field(default_factory=dict)
+    notepad_revision: int = 0
 
 
 class CodebaseChats:
@@ -388,11 +413,15 @@ class CodebaseChats:
                 if len(self.uploads) >= 8:
                     raise ChatError("The server has eight open uploads. Close one before adding another.", 429)
                 ident = uuid.uuid4().hex
-                self.uploads[ident] = Upload(storage)
+                item = Upload(storage, details=details)
+                item.extraction = extract_patterns(Path(storage.name), files, details)
+                item.state["notepad"] = build_notepad(Path(storage.name), extraction=item.extraction)
+                self.uploads[ident] = item
         except Exception:
             storage.cleanup()
             raise
-        return {"id": ident, "count": len(files), "files": files, "skipped": skipped, "details": details}
+        return {"id": ident, "count": len(files), "files": files, "skipped": skipped,
+                "details": details, "notepad": item.state["notepad"]}
 
     def _find(self, ident: str) -> Upload:
         self._sweep()
@@ -426,30 +455,57 @@ class CodebaseChats:
                 raise ChatError("Two questions are running. Try again when one finishes.", 429)
             initial = {"status": "running", "events": [], "peak_tokens": 0, "total_tokens": 0, "compactions": 0}
             item.state = dict(initial)
+            item.question = question
+            item.hints = document_read_hints(Path(item.storage.name), question)
+            item.lookup = {}
+            item.agent = {}
+
+        root = Path(item.storage.name)
+
+        def publish(stage: str, *, result: dict | None = None, error: str = "") -> None:
+            item.notepad_revision += 1
+            notepad = build_notepad(
+                root, extraction=item.extraction, question=question, previous=item.previous,
+                hints=item.hints, lookup=item.lookup, agent=item.agent, result=result,
+                stage=stage, error=error, revision=item.notepad_revision,
+            )
+            with self.lock:
+                item.state["notepad"] = notepad
+
+        publish("lookup" if use_jev else "reading")
 
         def run():
             client = None
             try:
-                root = Path(item.storage.name)
                 lookup = {}
                 key = ""
-                if use_jev and not item.previous:
+                if (use_jev or review_jev) and not item.previous:
                     load_dotenv(repo_only=True)
                     key = os.environ.get("OPENROUTER_API_KEY", "")
                     if not key:
                         raise ChatError("Jev needs an OpenRouter API key on the server. Uncheck Jev to use regular chat.", 503)
+                if use_jev and not item.previous:
                     lookup = try_jev_lookup(key, root, question, item.previous)
                     if not review_jev:
                         key = ""
                         lookup["lookup_only"] = True
+                    item.lookup = lookup
                     with self.lock:
-                        item.state.update({key: value for key, value in lookup.items() if key != "answer"})
+                        item.state.update({field: value for field, value in lookup.items() if field != "answer"})
+                    publish("lookup")
                 jev_tokens = lookup.get("jev_tokens", 0)
 
                 def update(events, peak, total, compactions):
                     with self.lock:
                         item.state.update(events=list(events), peak_tokens=peak, total_tokens=total + jev_tokens,
                                           compactions=compactions)
+
+                def notepad_update(snapshot):
+                    snapshot = dict(snapshot)
+                    stage = snapshot.pop("stage", "reading")
+                    result = snapshot.pop("result", None)
+                    item.agent = snapshot
+                    publish(stage, result=result)
 
                 def combine(grounded):
                     if not lookup:
@@ -469,9 +525,11 @@ class CodebaseChats:
                 else:
                     client, cfg = create_client(live=True)
                     grounded = answer_question(client, cfg, root, question, item.previous, update,
-                                               review_key=key, review_update=update_review, file_chat=True)
+                                               review_key=key, review_update=update_review, file_chat=True,
+                                               context_update=notepad_update)
                     grounded["model"] = cfg.get("model", {}).get("snapshot")
                     answer = combine(grounded)
+                error = ""
                 with self.lock:
                     if not answer.get("answer"):
                         error = "The answer could not be verified against the source. Try naming the relevant file or symbol."
@@ -480,9 +538,10 @@ class CodebaseChats:
                         elif key and answer.get("review_status") == "unavailable":
                             error = "Jev could not finish checking this answer. Retry or uncheck Jev to use regular chat."
                         item.state = {**answer, "status": "error", "error": error}
-                        return
-                    item.previous = (item.previous + [(question, answer["answer"])])[-3:]
-                    item.state = {"status": "done", **answer}
+                    else:
+                        item.previous = (item.previous + [(question, answer["answer"])])[-3:]
+                        item.state = {"status": "done", **answer}
+                publish("done" if not error else "error", result=answer, error=error)
             except Exception as exc:
                 status = getattr(exc, "status_code", None)
                 if isinstance(exc, ChatError):
@@ -498,6 +557,7 @@ class CodebaseChats:
                 print(f"Codebase question failed: {type(exc).__name__}", flush=True)
                 with self.lock:
                     item.state.update(status="error", error=error)
+                publish("error", error=error)
             finally:
                 if client:
                     client.client.close()

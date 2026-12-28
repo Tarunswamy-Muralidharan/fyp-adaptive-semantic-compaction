@@ -149,10 +149,12 @@ def test_jev_route_preserves_grounded_fallback(decision, monkeypatch):
         agent_calls.append(True)
         return SimpleNamespace(client=SimpleNamespace(close=lambda: None)), {}
 
-    def answer(_, cfg, root, question, previous, update, *, review_key, review_update, file_chat):
+    def answer(_, cfg, root, question, previous, update, *, review_key, review_update, file_chat, **kwargs):
         assert file_chat
-        assert review_key == ("fake-test-key" if not previous and decision not in {"opted out", "lookup only"} else "")
+        assert review_key == ("fake-test-key" if not previous and decision != "lookup only" else "")
         update([], 200, 220, 1)
+        if kwargs.get("context_update"):
+            kwargs["context_update"]({"stage": "done", "result": {"answer": "Agent answer"}})
         return {"answer": "Agent answer", "model_calls": 2, "total_tokens": 220}
 
     monkeypatch.setattr(codebase_jev, "select_literal", select)

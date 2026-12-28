@@ -54,7 +54,10 @@ from bench.metrics.hop_coverage import norm_path, read_trace  # noqa: E402
 
 # Same locations as eval/acon_nq.py (the acon checkout is read, never modified).
 ACON_TEST = Path(r"C:\Users\tmswa\Projects\acon\experiments\smolagents\data\nq_multi_8\test.jsonl")
-ACON_EVAL = ACON_TEST.parents[2]
+try:
+    ACON_EVAL = ACON_TEST.parents[2]
+except IndexError:  # Windows path is not parseable as a multi-part path on Linux
+    ACON_EVAL = Path(__file__).resolve().parent
 N_Q = 8
 RUN_RE = re.compile(r"^ACONNQ_(?P<acon_id>nq_multi8_test_\d+)_(?P<cond>[A-Za-z0-9]+)_(?P<backend>[a-z]+)_(?P<stamp>\d{8}T\d{6}Z)$")
 _HDR = re.compile(r"lines (\d+)-(\d+) of (\d+)")

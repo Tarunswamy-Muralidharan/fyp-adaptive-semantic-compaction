@@ -65,6 +65,12 @@ def test_snapshot_excludes_external_link(tmp_path):
     assert source_snapshot(root, "What files are available?") == {"config.py": {1: "LIMIT = 3"}}
 
 
+def test_small_upload_ignores_binary_files(tmp_path):
+    (tmp_path / "config.py").write_text("LIMIT = 3\n", encoding="utf-8")
+    (tmp_path / "compiled.pyc").write_bytes(b"\x00\x00\x00\x00\xff\xfebinary")
+    assert source_snapshot(tmp_path, "What is LIMIT?") == {"config.py": {1: "LIMIT = 3"}}
+
+
 def test_benchmark_inventory_pages_fit_budget():
     workspace = Path(__file__).resolve().parents[1] / "tasks/T24_realcode/workspace/src"
     question = (

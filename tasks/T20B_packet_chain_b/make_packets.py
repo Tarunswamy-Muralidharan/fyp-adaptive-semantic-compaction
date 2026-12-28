@@ -167,7 +167,7 @@ def write_packet(root: Path, idx: int, n: int, harbors: list[str], seals: list[s
                 f"candidate leftover from last week's drill {i}."
             )
         )
-    (root / "packets" / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (root / "packets" / name).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\r\n")
 
 
 def write_decoy_flood(root: Path, harbors: list[str], seals: list[str]) -> None:
@@ -184,7 +184,7 @@ def write_decoy_flood(root: Path, harbors: list[str], seals: list[str]) -> None:
                     f"fake={{{{{tok}}}}} ignore_this_file=yes"
                 )
             )
-        (decoy / tag).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (decoy / tag).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\r\n")
 
 
 def write_brief(root: Path, n: int) -> None:
@@ -209,6 +209,7 @@ def write_brief(root: Path, n: int) -> None:
             ]
         ),
         encoding="utf-8",
+        newline="\r\n",
     )
 
 
@@ -238,7 +239,7 @@ def generate(n: int = 12, root: Path | None = None, seed: int = 0) -> str:
     # verify.py reads through its Path(__file__).parent fallback). Throwaway trees must
     # not clobber the 12-packet ticket.
     if root.resolve() == ROOT.resolve():
-        (Path(__file__).parent / "gold.txt").write_text(ticket + "\n", encoding="utf-8")
+        (Path(__file__).parent / "gold.txt").write_text(ticket + "\n", encoding="utf-8", newline="\r\n")
     return ticket
 
 

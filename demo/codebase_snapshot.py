@@ -90,10 +90,21 @@ def _read_packet(
 ) -> dict[str, dict[int, str]] | None:
     snapshot = {}
     for name in names:
-        with files[name].open("r", encoding="utf-8", newline=None) as stream:
-            limit = budget if end is None else MAX_SOURCE_CHARS
-            text = stream.read(limit + 1)
-        if not text or len(text) > limit or "\x00" in text:
+        try:
+            with files[name].open("r", encoding="utf-8", newline=None) as stream:
+                limit = budget if end is None else MAX_SOURCE_CHARS
+                text = stream.read(limit + 1)
+        except (OSError, UnicodeError):
+            if end is None:
+                continue
+            return None
+        if "\x00" in text:
+            if end is None:
+                continue
+            return None
+        if not text or len(text) > limit:
+            if end is None and not text:
+                continue
             return None
         lines = text.removesuffix("\n").split("\n")
         if end is not None and end > len(lines):
